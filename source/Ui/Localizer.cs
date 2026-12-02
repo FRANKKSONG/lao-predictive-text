@@ -64,6 +64,12 @@ namespace PredictiveText.Ui
         /// <summary>Show <paramref name="root"/> (a window and everything in it) in the current language.</summary>
         public static void Apply(DependencyObject root)
         {
+            // The switches' On / Off are inside their template, out of the walk's reach: they read these.
+            if (Application.Current != null)
+            {
+                Application.Current.Resources["SwitchOnText"] = T("On");
+                Application.Current.Resources["SwitchOffText"] = T("Off");
+            }
             var seen = new HashSet<DependencyObject>();
             Walk(root, seen);
         }

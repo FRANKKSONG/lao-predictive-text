@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -15,6 +15,8 @@ namespace PredictiveText.Setup
         [STAThread]
         static void Main(string[] args)
         {
+            var lang = args.FirstOrDefault(a => a == "--lang=lo" || a == "--lang=en");
+            if (lang != null) Installer.ForcedLanguage = lang.Substring(7);
             bool uninstall = args.Contains("--uninstall") || Path.GetFileName(Installer.Me).StartsWith("Uninstall", StringComparison.OrdinalIgnoreCase);
             if (args.Contains("--quiet"))
             {

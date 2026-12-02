@@ -1,7 +1,12 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <!-- Windows 11 (Fluent) look for plain WPF. Colors are DynamicResources filled in by Fluent.cs
          so the whole UI flips with Windows light/dark mode. -->
+
+    <!-- The switch's On / Off words (setup puts Lao ones in). -->
+    <sys:String x:Key="SwitchOnText">On</sys:String>
+    <sys:String x:Key="SwitchOffText">Off</sys:String>
 
     <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI, ./fonts/#Noto Sans Lao, Leelawadee UI</FontFamily>
     <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI, ./fonts/#Noto Sans Lao</FontFamily>
@@ -143,7 +148,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
                     <StackPanel Orientation="Horizontal" Background="Transparent">
-                        <TextBlock x:Name="state" Text="Off" Width="28" Margin="0,0,10,0" FontSize="14" VerticalAlignment="Center"
+                        <TextBlock x:Name="state" Text="{DynamicResource SwitchOffText}" Width="28" Margin="0,0,10,0" FontSize="14" VerticalAlignment="Center"
                                    TextAlignment="Right" Foreground="{DynamicResource TextPrimary}"/>
                         <Grid Width="40" Height="20">
                             <Border x:Name="track" CornerRadius="10" BorderThickness="1"
@@ -167,7 +172,7 @@
                             <Setter TargetName="track" Property="Background" Value="{DynamicResource Accent}"/>
                             <Setter TargetName="track" Property="BorderBrush" Value="{DynamicResource Accent}"/>
                             <Setter TargetName="knob" Property="Fill" Value="{DynamicResource OnAccent}"/>
-                            <Setter TargetName="state" Property="Text" Value="On"/>
+                            <Setter TargetName="state" Property="Text" Value="{DynamicResource SwitchOnText}"/>
                             <Trigger.EnterActions>
                                 <BeginStoryboard>
                                     <Storyboard>

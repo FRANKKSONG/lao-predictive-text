@@ -658,6 +658,8 @@ namespace PredictiveText
                         int start;
                         string word, fixedText = LaoSuggest.MaiMuan(lex, text, "", out start, out word);
                         if (fixedText != null) text = text.Substring(0, start) + fixedText;
+                        fixedText = LaoSuggest.MaiMalai(lex, text, out start, out word);
+                        if (fixedText != null) text = text.Substring(0, start) + fixedText;
                     }
                     return text;
                 };
@@ -686,6 +688,8 @@ namespace PredictiveText
                         text += ch;
                         int start;
                         string word, fixedText = LaoSuggest.MaiMuan(lex, text, "", out start, out word);
+                        if (fixedText != null) { text = text.Substring(0, start) + fixedText; steps += " [" + (text.Length) + ": " + word + "]"; }
+                        fixedText = LaoSuggest.MaiMalai(lex, text, out start, out word);
                         if (fixedText != null) { text = text.Substring(0, start) + fixedText; steps += " [" + (text.Length) + ": " + word + "]"; }
                     }
                     lines.Add(q + "  =>  " + text + (text == q ? "   (unchanged)" : "") + steps);
@@ -827,7 +831,8 @@ namespace PredictiveText
             if (args[0] == "--dev-bar") // --dev-bar Style Mode x y out.png
             {
                 var s = new Settings { Style = args[1], Mode = args[2], Corners = args.Contains("square") ? "Square" : "Round",
-                                       ShadowStyle = args.Contains("winshadow") ? "Windows" : args.Contains("noshadow") ? "None" : "Soft" };
+                                       ShadowStyle = args.Contains("winshadow") ? "Windows" : args.Contains("noshadow") ? "None" : "Soft",
+                                       BarFont = args.Contains("serif") ? "Serif" : args.Contains("noto") ? "Noto" : "Standard" };
                 // Plain white page behind the bar, so its edges and shadow are easy to judge.
                 var backdrop = new Window
                 {
@@ -842,6 +847,7 @@ namespace PredictiveText
                 bar.SetItems(new[]
                 {
                     new Suggestion { Kind = SuggestionKind.Word, Text = "tomorrow" },
+                    new Suggestion { Kind = SuggestionKind.Word, Text = "ສະບາຍດີ ຂອບໃຈ" },
                     new Suggestion { Kind = SuggestionKind.Word, Text = "สวัสดีครับ" },
                     new Suggestion { Kind = SuggestionKind.Snippet, Text = "you@example.com" },
                 }, 1);

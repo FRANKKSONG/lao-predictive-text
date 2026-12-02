@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -15,8 +15,8 @@
     <!-- -p:UiAccess=true: may draw above Start/Search. Windows only runs it signed (trusted) and from Program Files. -->
     <ApplicationManifest Condition="'$(UiAccess)' == 'true'">app.uiaccess.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>0.38.62</Version>
-    <InformationalVersion>0.38.62-beta</InformationalVersion>
+    <Version>0.38.64</Version>
+    <InformationalVersion>0.38.64-beta</InformationalVersion>
     <Product>ຄໍານໍາ - Lao Predictive Text</Product>
     <StartupObject>PredictiveText.Program</StartupObject>
     <TieredPGO>true</TieredPGO>
@@ -52,6 +52,8 @@
     <Resource Include="Ui\wordmark-light.png" />
     <!-- Noto Sans Lao (SIL Open Font License 1.1, notice inside the font files) for every Lao letter in the app. -->
     <Resource Include="Ui\fonts\NotoSansLao-*.ttf" />
+    <!-- Noto Serif Lao (SIL Open Font License 1.1), a choice for the bar's Lao letters. -->
+    <Resource Include="Ui\fonts\NotoSerifLao.ttf" />
     <Resource Include="Ui\wordmark-dark.png" />
   </ItemGroup>
 

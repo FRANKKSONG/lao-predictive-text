@@ -1,10 +1,10 @@
-﻿# ຄໍານໍາ - Lao Predictive Text (Beta 0.38.62)
+﻿# ຄໍານໍາ - Lao Predictive Text (Beta 0.38.64)
 
 Word suggestions and inline completion for all of Windows, in English, Thai and Lao. It learns how you write and keeps everything on your PC.
 
 ## Install
 
-1. Run `installer\PredictiveText-Setup-0.38.62-beta.exe` and click **Yes** on the admin prompt (it installs to Program Files).
+1. Run `installer\PredictiveText-Setup-0.38.64-beta.exe` and click **Yes** on the admin prompt (it installs to Program Files).
    If Windows says "Windows protected your PC", click **More info → Run anyway** (the app isn't signed by a known publisher).
    Setup works on any Windows 10/11 PC; if the PC doesn't have Microsoft's .NET 8 Desktop Runtime yet, setup downloads
    it from Microsoft and installs it first (about 55 MB, needs internet once).
@@ -90,7 +90,7 @@ These languages have no spaces between words, so it uses the word breaker built 
 
 **Check Lao spelling**: when what you've written in Lao has a mistake, the last item in the bar fixes it (ໃປ → ໄປ, ນ່າຮັກ → ໜ້າຮັກ, ຕົ່ດ → ຕົດ, ມວ່ນ → ມ່ວນ, ຫນ → ໜ, ລາຄາ100ກີບ → ລາຄາ 100 ກີບ). Click a Lao word or select Lao text to fix just that. The rules come from the Ministry of Education textbook ໄວຍາກອນລາວປັດຈຸບັນ (2022): the 30 words with ໃ, tone marks on ກ ດ ບ endings, letters typed in pieces (ເເ, ໍ + າ), its list of common misspellings, spacing around numbers and punctuation, and ບໍ່? / ບໍ? at the end of a question. It can be turned off in Settings.
 
-**Fix ໄ → ໃ as you type**: the everyday ໃ words get ໃ right away when typed with ໄ (ໄຈ → ໃຈ, ຢູ່ໄນ → ຢູ່ໃນ): ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໃບ only once the next letters show a ໃບ word: ໃບໄມ້, ໃບຂັບຂີ່; ໄບເດັນ, ໄບເບິນ stay). It waits while the letters could still be a real ໄ word (ໄດ → ໄດ້), never touches words that are right with ໄ (ໄຂ່, ໄຂ້, ໄຫຼ, ໄໝ, ໄຕ້, ຮ້ອງໄຫ້), and a fix you change back by hand stays. Tests: `tools\maimuan-tests.txt`.
+**Fix ໄ / ໃ as you type**: ໃ in a word that isn't one of the 30 ໃ words becomes ໄ once the word is typed (ໃປ → ໄປ, ໃດ້ → ໄດ້; ໃຈ, ໃຫ້, ໃຫຍ່ stay). And the everyday ໃ words get ໃ right away when typed with ໄ (ໄຈ → ໃຈ, ຢູ່ໄນ → ຢູ່ໃນ): ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໃບ only once the next letters show a ໃບ word: ໃບໄມ້, ໃບຂັບຂີ່; ໄບເດັນ, ໄບເບິນ stay). It waits while the letters could still be a real ໄ word (ໄດ → ໄດ້), never touches words that are right with ໄ (ໄຂ່, ໄຂ້, ໄຫຼ, ໄໝ, ໄຕ້, ຮ້ອງໄຫ້), and a fix you change back by hand stays. Tests: `tools\maimuan-tests.txt`.
 
 In Lao text the bar stays out of the way: no suggestions while the cursor is inside Lao text (only at the end of a sentence or paragraph), and a correct Lao word gets no tone options when you click it; only mistakes get a fix. An empty box's grey hint ("Aa", "Message…") is ignored.
 

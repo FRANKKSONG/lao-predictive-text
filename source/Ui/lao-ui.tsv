@@ -1,4 +1,4 @@
-# English text<TAB>Lao text, one per line. The app shows the Lao when Settings → General → App language is ລາວ.
+﻿# English text<TAB>Lao text, one per line. The app shows the Lao when Settings → General → App language is ລາວ.
 # Fix any line here and rebuild (tools\build.ps1). Lines starting with # are notes. Keep the English exactly as in the app.
 General	ທົ່ວໄປ
 Languages	ພາສາ
@@ -74,8 +74,8 @@ Karaoke to Lao	ຄາລາໂອເກະເປັນລາວ
 Type Lao in English letters (khob jai lai lai): the bar offers each word in Lao with every tone; select a sentence to rewrite it all (ຂອບໃຈຫຼາຍໆ)	ພິມລາວດ້ວຍຕົວອັກສອນອັງກິດ (khob jai lai lai): ແຖບຈະສະເໜີແຕ່ລະຄຳເປັນພາສາລາວພ້ອມທຸກວັນນະຍຸດ; ເລືອກທັງປະໂຫຍກເພື່ອປ່ຽນທັງໝົດ (ຂອບໃຈຫຼາຍໆ)
 Check Lao spelling	ກວດການສະກົດຄຳລາວ
 Finds spelling mistakes in Lao (ໃ/ໄ, tone marks, ຫນ → ໜ, letters typed in pieces, common misspellings, spacing) by the official textbook rules; the last item in the bar fixes them	ຊອກຫາຄຳສະກົດຜິດໃນພາສາລາວ (ໃ/ໄ, ວັນນະຍຸດ, ຫນ → ໜ, ຕົວອັກສອນທີ່ພິມແຍກກັນ, ຄຳທີ່ມັກສະກົດຜິດ, ການເວັ້ນຍະຫວ່າງ) ຕາມຫຼັກໄວຍາກອນທາງການ; ລາຍການສຸດທ້າຍໃນແຖບຈະແກ້ໃຫ້
-Fix ໄ → ໃ as you type	ແກ້ ໄ → ໃ ໃນຂະນະພິມ
-The everyday ໃ words get ໃ right away when typed with ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). Change one back by hand and it stays as you typed it. Words that are right with ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) are never touched	ຄຳທີ່ໃຊ້ ໃ ປະຈຳ ຈະປ່ຽນເປັນ ໃ ທັນທີ ເມື່ອພິມດ້ວຍ ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). ຖ້າທ່ານປ່ຽນກັບຄືນເອງ ມັນຈະຄົງໄວ້ຕາມທີ່ທ່ານພິມ. ຄຳທີ່ຖືກກັບ ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) ຈະບໍ່ຖືກແຕະຕ້ອງ
+Fix ໄ / ໃ as you type	ແກ້ ໄ / ໃ ໃນຂະນະພິມ
+The everyday ໃ words get ໃ right away when typed with ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). And ໃ in any other word becomes ໄ once the word is typed (ໃປ → ໄປ). Change one back by hand and it stays as you typed it. Words that are right with ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) are never touched	ຄຳທີ່ໃຊ້ ໃ ປະຈຳ ຈະປ່ຽນເປັນ ໃ ທັນທີ ເມື່ອພິມດ້ວຍ ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). ແລະ ໃ ໃນຄຳອື່ນໆ ຈະປ່ຽນເປັນ ໄ ເມື່ອພິມຄຳນັ້ນແລ້ວ (ໃປ → ໄປ). ຖ້າທ່ານປ່ຽນກັບຄືນເອງ ມັນຈະຄົງໄວ້ຕາມທີ່ທ່ານພິມ. ຄຳທີ່ຖືກກັບ ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) ຈະບໍ່ຖືກແຕະຕ້ອງ
 Preview	ຕົວຢ່າງ
 Acrylic	ອາຄຣິລິກ
 Blur	ມົວ

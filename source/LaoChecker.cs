@@ -37,6 +37,9 @@ namespace PredictiveText
             "ໃຕ", "ໃຕ້", "ໃນ", "ໃບ", "ໃບ້", "ໃຜ", "ໃຝ່", "ໃພ້", "ໃຫ້", "ໃຮ່", "ໃຫງ່", "ໃຫຍ່", "ໃໝ", "ໃໝ່", "ໃຫຼ",
         };
 
+        /// <summary>One of the 30 syllables written with ໃ (ໃຈ, ໃຫ້, ໃຫຍ່ …).</summary>
+        public static bool IsMaiMuanSyllable(string s) { return MaiMuan.Contains(s); }
+
         // Common misspellings, wrong → right (textbook ch. 12), and Thai spellings in Lao.
         static readonly Dictionary<string, string> Misspelled = new Dictionary<string, string>
         {

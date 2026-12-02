@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -34,6 +34,25 @@ namespace PredictiveText.Setup
         const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PredictiveText";
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         const string RunName = "PredictiveText";
+
+        /// <summary>Setup's language: "lo" Lao (the default) or "en" English (when run from the project folder).</summary>
+        public static string Language = "lo";
+        /// <summary>"--lang=lo" / "--lang=en" on the command line (for checking the window in either language).</summary>
+        public static string ForcedLanguage;
+        /// <summary>The words for the setup's language.</summary>
+        public static string L(string english, string lao) { return Language == "lo" ? lao : english; }
+
+        /// <summary>Started from inside the source project (development on this PC): English.</summary>
+        public static bool RunFromProject()
+        {
+            try
+            {
+                for (var d = new DirectoryInfo(Path.GetDirectoryName(Me)); d != null; d = d.Parent)
+                    if (File.Exists(Path.Combine(d.FullName, "source", "PredictiveText.csproj"))) return true;
+            }
+            catch { }
+            return false;
+        }
 
         public static string Version { get { return Assembly.GetExecutingAssembly().GetName().Version.ToString(3); } }
         public static bool IsInstalled { get { return File.Exists(AppExe) || File.Exists(Path.Combine(OldDir, "PredictiveText.exe")); } }
@@ -155,7 +174,7 @@ namespace PredictiveText.Setup
             string file = Path.Combine(folder, "windowsdesktop-runtime-8-win-x64.exe");
             try
             {
-                if (status != null) status("Getting .NET from Microsoft…");
+                if (status != null) status(L("Getting .NET from Microsoft…", "ກຳລັງດາວໂຫຼດ .NET ຈາກ Microsoft…"));
                 System.Net.ServicePointManager.SecurityProtocol |= System.Net.SecurityProtocolType.Tls12;
                 using (var web = new System.Net.WebClient()) web.DownloadFile(RuntimeUrl, file);
                 // Locked against changes from here until it has run, so the file that was checked is the one that runs.
@@ -165,7 +184,7 @@ namespace PredictiveText.Setup
                     var signer = new X509Certificate2(X509Certificate.CreateFromSignedFile(file));
                     if (!SignatureIntact(file) || !signer.Subject.Contains("O=Microsoft Corporation"))
                         throw new Exception("The .NET download wasn't signed by Microsoft, so it wasn't run. Install the .NET 8 Desktop Runtime from dotnet.microsoft.com, then run setup again.");
-                    if (status != null) status("Installing .NET…");
+                    if (status != null) status(L("Installing .NET…", "ກຳລັງຕິດຕັ້ງ .NET…"));
                     using (var p = Process.Start(new ProcessStartInfo(file, "/install /quiet /norestart") { UseShellExecute = false, CreateNoWindow = true }))
                     {
                         p.WaitForExit();
@@ -228,7 +247,9 @@ namespace PredictiveText.Setup
         public static bool Install(bool startWithWindows, Action<string> status = null, bool word = false, bool excel = false, bool powerPoint = false)
         {
             if (!HasRuntime()) InstallRuntime(status);
-            if (status != null) status("Installing…");
+            if (status != null) status(L("Installing…", "ກຳລັງຕິດຕັ້ງ…"));
+            // The app's own windows start in the language chosen here (until settings exist).
+            try { Directory.CreateDirectory(DataDir); File.WriteAllText(Path.Combine(DataDir, "setup-language.txt"), Language); } catch { }
             StopRunning();
             RemoveOldPerUserInstall();
             Directory.CreateDirectory(Dir);

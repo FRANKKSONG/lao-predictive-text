@@ -67,7 +67,7 @@ namespace PredictiveText
         public string Corners { get { return corners; } set { Set(ref corners, value); } }
         /// <summary>System, or #RRGGBB.</summary>
         public string Accent { get { return accent; } set { Set(ref accent, value ?? "System"); } }
-        string uiLanguage = "en";
+        string uiLanguage = "lo";
         /// <summary>Language of the app's own windows: "en" English or "lo" Lao.</summary>
         public string UiLanguage { get { return uiLanguage; } set { Set(ref uiLanguage, value == "lo" ? "lo" : "en"); } }
         /// <summary>The welcome screen has been shown (and its language choices applied).</summary>
@@ -80,8 +80,8 @@ namespace PredictiveText
         public int FixOff { get; set; } = 1;
         public double FontSize { get { return fontSize; } set { Set(ref fontSize, Math.Max(10, Math.Min(22, Math.Round(value)))); } }
         string barFont = "Standard";
-        /// <summary>Font of the suggestion bar: Standard (Segoe UI, Lao in Leelawadee UI) or Noto (Noto Sans Lao).</summary>
-        public string BarFont { get { return barFont; } set { Set(ref barFont, value == "Noto" ? "Noto" : "Standard"); } }
+        /// <summary>Font of the suggestion bar: Standard (Segoe UI, Lao in Leelawadee UI), Noto (Noto Sans Lao) or Serif (Noto Serif Lao).</summary>
+        public string BarFont { get { return barFont; } set { Set(ref barFont, value == "Noto" || value == "Serif" ? value : "Standard"); } }
         public int GhostOpacity { get { return ghostOpacity; } set { Set(ref ghostOpacity, Math.Max(15, Math.Min(100, value))); } }
         bool ghostHint = true, autocorrect = false; // "Fix English mistakes": off unless you turn it on (Frank)
         string density = "Standard";
@@ -264,7 +264,15 @@ namespace PredictiveText
                 }
             }
             catch { }
-            return new Settings();
+            // First start: Lao, or what was picked in setup.
+            var first = new Settings();
+            try
+            {
+                string f = Path.Combine(Path.GetDirectoryName(Paths.Settings), "setup-language.txt");
+                if (File.Exists(f)) first.UiLanguage = File.ReadAllText(f).Trim();
+            }
+            catch { }
+            return first;
         }
 
         public void Save()
@@ -308,7 +316,7 @@ namespace PredictiveText
         public string Backdrop;
         public Color Tint, Text, Selected, Accent, Border, Divider, Ghost;
         public double FontSize, CornerRadius;
-        public bool Dark, GhostHint, NotoLao;
+        public bool Dark, GhostHint, NotoLao, SerifLao;
         public string AcceptLabel = "→";
         public string Density;
         /// <summary>none | soft | windows.</summary>
@@ -390,6 +398,7 @@ namespace PredictiveText
                 Gap = s.BarGap,
                 FontSize = s.FontSize,
                 NotoLao = s.BarFont == "Noto",
+                SerifLao = s.BarFont == "Serif",
                 CornerRadius = s.Corners == "Square" ? 0 : s.Corners == "Small" ? 4 : 8,
             };
         }

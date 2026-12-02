@@ -457,8 +457,8 @@
                             <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LaoAutoFix}"/>
                             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-                                <TextBlock Style="{StaticResource CardTitle}" Text="Fix ໄ → ໃ as you type"/>
-                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="The everyday ໃ words get ໃ right away when typed with ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). Change one back by hand and it stays as you typed it. Words that are right with ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) are never touched"/>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Fix ໄ / ໃ as you type"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="The everyday ໃ words get ໃ right away when typed with ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). And ໃ in any other word becomes ໄ once the word is typed (ໃປ → ໄປ). Change one back by hand and it stays as you typed it. Words that are right with ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) are never touched"/>
                             </StackPanel>
                         </DockPanel>
                     </Border>
@@ -700,6 +700,8 @@
                                                  IsChecked="{Binding BarFont, Converter={StaticResource Eq}, ConverterParameter=Standard}"/>
                                     <RadioButton Style="{StaticResource Segment}" GroupName="barfont" Content="Noto Sans Lao" Tag="keep"
                                                  IsChecked="{Binding BarFont, Converter={StaticResource Eq}, ConverterParameter=Noto}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="barfont" Content="Noto Serif Lao" Tag="keep"
+                                                 IsChecked="{Binding BarFont, Converter={StaticResource Eq}, ConverterParameter=Serif}"/>
                                 </StackPanel>
                             </Border>
                             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">

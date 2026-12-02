@@ -282,8 +282,10 @@ namespace PredictiveText
                 default:
                     if (k.Text == null || k.Text.Any(char.IsControl)) return; // F-keys, media keys, dead keys...
                     typedLao = k.Text.Any(TextBuffer.IsThaiLao);
+                    // A space or punctuation ends the Lao word: ໃ → ໄ first, so the word learned is the right one.
+                    if (!typedLao && MaiMalaiAsYouType(k.Text)) break;
                     buf.Append(k.Text);
-                    if (typedLao) { AmAsYouType(); MaiMuanAsYouType(); }
+                    if (typedLao) { AmAsYouType(); MaiMuanAsYouType(); MaiMalaiAsYouType(null); }
                     break;
             }
             Update();
@@ -332,6 +334,36 @@ namespace PredictiveText
             buf.Append(fixedText);
             maiFixAt = at;
             maiFixWord = word;
+        }
+
+        /// <summary>
+        /// ໃປ → ໄປ once the word (syllable) is finished (LaoSuggest.MaiMalai): people unsure which of the two to use
+        /// get the right one at once. <paramref name="ending"/>: the space or punctuation just typed (not yet in the
+        /// buffer), or null after a Lao letter. A fix you change back by hand stays as you typed it.
+        /// </summary>
+        bool MaiMalaiAsYouType(string ending)
+        {
+            if (!Settings.LaoAutoFix || Model.Lex == null || hooks.TypedShown) return false;
+            string all = buf.Slice(0);
+            if (ending != null && (all.Length == 0 || !TextBuffer.IsThaiLao(all[all.Length - 1]))) return false;
+            int from = Math.Max(0, all.Length - 12);
+            string tail = all.Substring(from) + (ending ?? "");
+            int i;
+            string word, fixedText = LaoSuggest.MaiMalai(Model.Lex, tail, out i, out word);
+            if (fixedText == null) return false;
+            int at = from + i;
+            string key = "malai|" + at + "|" + word;
+            if (maiKept.Contains(key)) return false;
+            if (maiFixAt == at && maiFixWord == word) { maiKept.Add(key); return false; } // you put ໃ back: keep it
+            string typed = tail.Substring(i);
+            Trace.Log("mai malai: " + typed + " -> " + fixedText);
+            Keyboard.Send(new System.Globalization.StringInfo(typed).LengthInTextElements, fixedText, old: typed);
+            string inBuf = ending == null ? typed : typed.Substring(0, typed.Length - ending.Length);
+            for (int n = 0; n < inBuf.Length; n++) buf.Backspace();
+            buf.Append(fixedText); // with the ending, which completes the (fixed) word
+            maiFixAt = at;
+            maiFixWord = word;
+            return true;
         }
 
         void OnWordCompleted(string word, string prev1, string prev2, int casing)

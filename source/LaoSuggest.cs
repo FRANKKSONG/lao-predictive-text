@@ -371,6 +371,37 @@ namespace PredictiveText
             return null;
         }
 
+        // A syllable written with ໃ/ໄ: the vowel, one consonant (or ຫ + ງ ຍ ນ ມ ລ ວ), maybe ◌ຼ, maybe a tone mark. It has
+        // no final consonant, so the next letter (or a space) shows where it ends.
+        static readonly System.Text.RegularExpressions.Regex AiSyllable =
+            new System.Text.RegularExpressions.Regex(@"\Gໃ(ຫ[ງຍນມລວ]|[ກ-ຮໜໝ])ຼ?[່-໋]?");
+
+        /// <summary>
+        /// ໃ typed where ໄ belongs (ໃປ → ໄປ, ໃດ້ → ໄດ້): once the syllable after the ໃ is finished and it isn't one of the
+        /// 30 written with ໃ (textbook ch. 13), while its ໄ spelling is a real word. Returns the fixed text from that ໃ
+        /// to the end of <paramref name="text"/> (what follows stays), or null. <paramref name="start"/> = where the ໃ is.
+        /// </summary>
+        public static string MaiMalai(Lexicon lex, string text, out int start, out string word)
+        {
+            start = -1;
+            word = null;
+            for (int i = text.LastIndexOf('ໃ'); i >= 0 && text.Length - i <= 10; i = i > 0 ? text.LastIndexOf('ໃ', i - 1) : -1)
+            {
+                var m = AiSyllable.Match(text, i);
+                if (!m.Success) continue;
+                string syl = m.Value, after = text.Substring(i + syl.Length);
+                if (after.Length == 0 || !SyllableStart(after[0])) continue; // still being typed
+                if (syl.EndsWith("ຫ") && "ງຍນມລວ".IndexOf(after[0]) >= 0) continue; // ໃຫ + ຍ: could still be ໃຫຍ່
+                if (LaoChecker.IsMaiMuanSyllable(syl)) continue;
+                string mai = "ໄ" + syl.Substring(1);
+                if (lex.Frequency(mai) < 30) continue; // no ໄ word either: leave it
+                word = mai;
+                start = i;
+                return mai + after;
+            }
+            return null;
+        }
+
         /// <summary>Starts a new syllable (a consonant, a leading vowel, a space…), not a mark of the one before.</summary>
         static bool SyllableStart(char c) { return !((c >= '\u0EB0' && c <= '\u0EBD') || (c >= '\u0EC8' && c <= '\u0ECD')); }
 

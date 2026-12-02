@@ -25,3 +25,7 @@ handoff/
 *.env
 .claude/settings.local.json
 graphify-out/
+
+# Promo videos (big) and the background texture (not ours to publish)
+promo/launch*.mp4
+promo/paper-texture.png

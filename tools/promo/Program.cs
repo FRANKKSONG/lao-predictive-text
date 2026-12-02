@@ -15,7 +15,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-static class Promo
+static partial class Promo
 {
     // ---------------- COPY ----------------
     const string Name = "ຄໍານໍາ - Lao Predictive Text";
@@ -24,7 +24,7 @@ static class Promo
     const string S4Chip = "ENGLISH · ไทย", S4Title = "ຊ່ວຍພິມອັງກິດ ແລະ ໄທ ນຳ", S4Sub = "Also helps you type English and Thai";
     static readonly string[] S5Lines = { "ສຳລັບຄອມພິວເຕີ Windows 10 / 11", "ພິມ karaoke ໄດ້ພາສາລາວ", "ແນະນຳຄຳ ລາວ · English · ไทย", "ໃຊ້ໄດ້ທຸກແອັບ: Messenger, Chrome, Word" };
     const string Cta = "ສົນໃຈລອງໃຊ້? ທັກມາເລີຍ", CtaSmall = "Free beta for Windows · Mac coming later";
-    const string ForPc = "ສຳລັບ Windows · Mac ຈະມາພາຍຫຼັງ";
+    const string ForPc = "ສຳລັບ Windows 10 / 11";
     // the caption under the screen, step by step (time in the demo's own seconds, before slowing down)
     static readonly Step[] Steps2 = { new Step(0.4, "ພິມຕາມສຽງ ດ້ວຍຕົວອັງກິດ"), new Step(1.3, "ຄຳລາວ ຂຶ້ນມາໃຫ້ເລືອກເລີຍ"),
         new Step(2.6, "ກົດ ↑ ແລ້ວ Space ເພື່ອເລືອກ"), new Step(3.45, "✓ ໄດ້ພາສາລາວທັນທີ", true) };
@@ -48,7 +48,7 @@ static class Promo
         { "English · ไทย", "Suggestions in English and Thai too" } };
     static readonly string[] PostBadges = { "ໃຊ້ໄດ້ທຸກແອັບ", "ຮຽນຮູ້ຄຳຂອງທ່ານ", "ຂໍ້ມູນຢູ່ໃນເຄື່ອງທ່ານ" };
     const string PostCta = "ຟຣີ Beta ສຳລັບ Windows · ສົນໃຈທັກມາເລີຍ";
-    const string Version = "BETA 0.38.7";
+    const string Version = "BETA 0.38.64";
 
     // ---------------- look ----------------
     const int W = 1080, H = 1920, Fps = 30;
@@ -73,6 +73,7 @@ static class Promo
         string say = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "Windows", "Fonts");
         Logo = File.Exists(Path.Combine(say, "SaysetthaOT.ttf")) ? new FontFamily(new Uri(say + "\\"), "./#Saysettha OT") : new FontFamily("Saysettha OT");
         BuildHello();
+        if (LaunchMain(args)) return 0;
 
         if (args.Length >= 2 && args[0] == "frames")
         {
@@ -414,8 +415,8 @@ static class Promo
 
     // ---------------- the Windows desktop the demos type on ----------------
 
-    static readonly Rect Scr = new Rect(80, 650, 920, 575);
-    const double KeysY = 1468, CapY = 1388;
+    static readonly Rect Scr = new Rect(100, 625, 880, 560); // inside a phone's safe zone (story video)
+    const double KeysY = 1468, CapY = 1330;
 
     /// <summary>The step caption under the screen: the current step fades and rises in; a done step is green.</summary>
     static void Caption(DrawingContext dc, double v, Step[] steps)
@@ -438,10 +439,10 @@ static class Promo
     {
         double z = 0;
         for (int i = 0; i + 1 < spans.Length; i += 2) z = Math.Max(z, Expo((v - spans[i]) / 0.4) * (1 - Expo((v - spans[i + 1]) / 0.4)));
-        return 1 + 0.12 * z;
+        return 1 + 0.07 * z;
     }
 
-    static void PushZoom(DrawingContext dc, double z) { dc.PushTransform(new ScaleTransform(z, z, W / 2.0, 1100)); }
+    static void PushZoom(DrawingContext dc, double z) { dc.PushTransform(new ScaleTransform(z, z, W / 2.0, 1130)); }
 
     /// <summary>
     /// A monitor with a Windows 11-style desktop (wallpaper, taskbar, a chat window with one message received).

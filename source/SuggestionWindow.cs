@@ -213,7 +213,7 @@ namespace PredictiveText
                 edge.BorderBrush = null;
                 pad = 0;
             }
-            TextElement.SetFontFamily(this, t.NotoLao ? Ui.Fluent.LaoUiFont : StandardFont);
+            TextElement.SetFontFamily(this, t.SerifLao ? Ui.Fluent.LaoSerifFont : t.NotoLao ? Ui.Fluent.LaoUiFont : StandardFont);
             TextElement.SetFontSize(this, t.FontSize);
             ApplyBackdrop();
             Rebuild();

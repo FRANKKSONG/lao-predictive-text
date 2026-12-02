@@ -13,8 +13,8 @@
     <!-- Admin: installs to Program Files, which Windows requires for the Start-menu (uiAccess) build. -->
     <ApplicationManifest Condition="'$(NoAdmin)' != 'true'">setup.manifest</ApplicationManifest>
     <ApplicationIcon>..\source\app.ico</ApplicationIcon>
-    <Version>0.38.62</Version>
-    <InformationalVersion>0.38.62-beta</InformationalVersion>
+    <Version>0.38.64</Version>
+    <InformationalVersion>0.38.64-beta</InformationalVersion>
     <Product>ຄໍານໍາ - Lao Predictive Text Setup</Product>
     <StartupObject>PredictiveText.Setup.Program</StartupObject>
   </PropertyGroup>

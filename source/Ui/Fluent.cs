@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -34,6 +34,21 @@ namespace PredictiveText.Ui
                     laoUiFont = new FontFamily(new Uri("pack://application:,,,/"), "Segoe UI Variable Text, Segoe UI, ./Ui/fonts/#Noto Sans Lao, Leelawadee UI");
                 }
                 return laoUiFont;
+            }
+        }
+
+        /// <summary>Segoe UI with Noto Serif Lao (packed in the app) for Lao letters: the bar's serif choice.</summary>
+        static FontFamily laoSerifFont;
+        public static FontFamily LaoSerifFont
+        {
+            get
+            {
+                if (laoSerifFont == null)
+                {
+                    string unused = System.IO.Packaging.PackUriHelper.UriSchemePack;
+                    laoSerifFont = new FontFamily(new Uri("pack://application:,,,/"), "Segoe UI Variable Text, Segoe UI, ./Ui/fonts/#Noto Serif Lao, Leelawadee UI");
+                }
+                return laoSerifFont;
             }
         }
 
