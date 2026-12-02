@@ -1,0 +1,1177 @@
+﻿<Window x:Class="PredictiveText.SettingsWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:PredictiveText.Ui"
+        xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+        Title="ຄໍານໍາ - Lao Predictive Text" Width="1040" Height="740" MinWidth="800" MinHeight="540"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        FontFamily="{StaticResource TextFont}" Foreground="{DynamicResource TextPrimary}"
+        TextOptions.TextFormattingMode="Ideal">
+    <Window.Resources>
+        <ui:EqualsConverter x:Key="Eq"/>
+    </Window.Resources>
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="48" GlassFrameThickness="-1" ResizeBorderThickness="6" UseAeroCaptionButtons="True"/>
+    </WindowChrome.WindowChrome>
+
+    <Grid x:Name="Root">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- Title bar (caption buttons are drawn by Windows) -->
+        <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center">
+            <Image x:Name="AppIcon" Width="16" Height="16"/>
+            <Image Source="{DynamicResource Wordmark}" Height="15" Margin="12,0,0,0" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <TextBlock Text="Lao Predictive Text" Tag="keep" FontSize="12" Margin="8,0,0,1" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+            <Border Margin="8,0,0,0" Padding="6,1" CornerRadius="6" Background="#F5C842" VerticalAlignment="Center">
+                <TextBlock Text="Beta" Tag="keep" FontSize="10" FontWeight="SemiBold" Foreground="#1F1D19"/>
+            </Border>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Navigation -->
+            <ListBox x:Name="Nav" Style="{StaticResource Nav}" Margin="8,4,8,12" SelectionChanged="Nav_SelectionChanged">
+                <ListBoxItem Tag="General" IsSelected="True">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE713;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="General"/>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="Languages">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE909;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Languages"/>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="Appearance">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE790;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Appearance"/>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="Snippets">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE77F;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Snippets"/>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="Ai">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE945;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="AI"/>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="Words">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE82D;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Learned words"/>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="Lao">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE774;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Lao words"/>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="Report">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xED15;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Report a problem"/>
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="About">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE946;" FontSize="16" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="About"/>
+                    </StackPanel>
+                </ListBoxItem>
+            </ListBox>
+
+            <!-- ===================== General ===================== -->
+            <ScrollViewer x:Name="PageGeneral" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="General"/>
+
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xF2B7;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="uilang" Tag="keep" Content="English" IsChecked="{Binding UiLanguage, Converter={StaticResource Eq}, ConverterParameter=en}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="uilang" Tag="keep" Content="ລາວ" IsChecked="{Binding UiLanguage, Converter={StaticResource Eq}, ConverterParameter=lo}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="App language"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The language of these settings and the welcome screen"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE789;"/>
+                            <Button DockPanel.Dock="Right" Content="Open" Click="Welcome_Click"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Show the welcome screen again"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Choose your languages and see how it works"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D3;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding Enabled}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Predictive text"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Suggest words while you type in any app"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE7E8;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding StartWithWindows}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Start with Windows"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Runs quietly in the background when you sign in"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE9F5;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowTrayIcon}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Show icon in the system tray"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="When off it runs hidden. Open ຄໍານໍາ from Start to get back here."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="Typing"/>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8A1;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="pos" Content="Below text"
+                                                 IsChecked="{Binding Position, Converter={StaticResource Eq}, ConverterParameter=Below}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="pos" Content="Above text"
+                                                 IsChecked="{Binding Position, Converter={StaticResource Eq}, ConverterParameter=Above}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Suggestion bar position"/>
+                                <TextBlock x:Name="PositionHint" Style="{StaticResource CardDesc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="inline" Content="Ghost text"
+                                                 IsChecked="{Binding InlineChoice, Converter={StaticResource Eq}, ConverterParameter=Overlay}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="inline" Content="Typed in"
+                                                 IsChecked="{Binding InlineChoice, Converter={StaticResource Eq}, ConverterParameter=Typed}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="inline" Content="Off"
+                                                 IsChecked="{Binding InlineChoice, Converter={StaticResource Eq}, ConverterParameter=Off}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Inline completion"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The rest of the word after the cursor. Ghost text: drawn in grey on top of the app. Typed in: the app writes it itself, selected. Off: only the suggestion bar."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE765;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="accept" Content="→ or ↓"
+                                                 IsChecked="{Binding AcceptKey, Converter={StaticResource Eq}, ConverterParameter=RightDown}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="accept" Content="→"
+                                                 IsChecked="{Binding AcceptKey, Converter={StaticResource Eq}, ConverterParameter=Right}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="accept" Content="Shift + →"
+                                                 IsChecked="{Binding AcceptKey, Converter={StaticResource Eq}, ConverterParameter=ShiftRight}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="accept" Content="Tab"
+                                                 IsChecked="{Binding AcceptKey, Converter={StaticResource Eq}, ConverterParameter=Tab}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Finish the word with"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The key that keeps the grey rest of the word. ↓ works when the suggestion bar is above the text (below it, ↓ moves into the bar)."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE790;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding GreySelection}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Grey selection color"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="With Typed in: the typed-in rest of the word looks faded, so you can tell it isn't yours yet (a light layer over it, in every app, browsers too), and the Windows selection color turns grey. Your old color comes back when the app quits."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE751;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding PredictNextWord}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Predict the next word"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="After a space (or a picked Thai/Lao word), guess what usually comes next. Each language can be turned off in Languages"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8B0;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ClickSuggestions}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Suggestions when you click a word"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="Click or arrow onto a word and the bar offers its fixes (English spelling, Lao tones, karaoke in Lao). Off: the bar only shows while you type, so it never covers text you're reading or editing. Selecting text still offers to rewrite it"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8FD;"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource ValueLabel}" Text="{Binding MaxSuggestions}"/>
+                                <Slider Minimum="1" Maximum="5" TickFrequency="1" Value="{Binding MaxSuggestions}"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Number of suggestions"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="Privacy"/>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE7FC;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding DisableInFullscreen}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Pause in fullscreen apps and games"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Password boxes are always skipped"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,16,16,14">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE72E;"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource CardTitle}" Text="Ignored apps"/>
+                                    <TextBlock Style="{StaticResource CardDesc}" Text="It never shows or learns anything in these apps"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <ItemsControl x:Name="ExcludedList" Margin="40,12,0,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource ControlFill}" BorderBrush="{DynamicResource ControlStroke}" BorderThickness="1"
+                                                CornerRadius="14" Padding="12,0,2,0" Margin="0,0,6,6" Height="28">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding}" FontSize="13" VerticalAlignment="Center"/>
+                                                <Button Style="{StaticResource SubtleButton}" Content="&#xE711;" FontSize="10" MinWidth="24" MinHeight="24"
+                                                        Padding="6,2" Margin="4,0,0,0" Tag="{Binding}" Click="RemoveExcluded_Click" ToolTip="Remove"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel Orientation="Horizontal" Margin="40,6,0,0">
+                                <TextBox x:Name="ExcludeBox" Width="240" Tag="App name, e.g. Discord" KeyDown="ExcludeBox_KeyDown"/>
+                                <Button Content="Add" Margin="8,0,0,0" Click="AddExcluded_Click"/>
+                                <Button Content="Browse…" Margin="8,0,0,0" Click="BrowseExcluded_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===================== Appearance ===================== -->
+            <!-- ===================== Languages ===================== -->
+            <ScrollViewer x:Name="PageLanguages" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Languages"/>
+                    <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="1,0,0,6"
+                               Text="Each language on its own. Next word and the grey inline word also need their switches in General to be on."/>
+
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="English"/>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding EnglishWords}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Word suggestions"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Words that finish what you are typing (prob → probably)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE751;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding EnglishNextWord}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Next word"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="After a word, what usually comes next (thank → you)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8AC;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding EnglishInline}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Grey inline word"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The rest of the word drawn in grey where you type (tomor → row)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8FB;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding Autocorrect}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Offer to fix the sentence"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="When it spots spelling or grammar mistakes, the bar shows each fix (could of → could have) to pick one by one, or all at once"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D3;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="enspell" Content="British" IsChecked="{Binding EnglishSpelling, Converter={StaticResource Eq}, ConverterParameter=en-GB}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="enspell" Content="American" IsChecked="{Binding EnglishSpelling, Converter={StaticResource Eq}, ConverterParameter=en-US}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="English spelling"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="British (colour, organise) or American (color, organize)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="ไทย · Thai"/>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ThaiWords}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Word suggestions"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Words that finish what you are typing (สวัส → สวัสดี)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE751;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ThaiNextWord}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Next word"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="After a word, what usually comes next (ขอบคุณ → ครับ)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8AC;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ThaiInline}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Grey inline word"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The rest of the word drawn in grey where you type (ขอบ → คุณ)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="ລາວ · Lao"/>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LaoWords}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Word suggestions"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Words that finish what you are typing (ວຸ້ → ວຸ້ນ)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE751;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LaoNextWord}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Next word"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="After a word, what usually comes next (ວຸ້ນ → ວາຍ)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8AC;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LaoInline}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Grey inline word"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The rest of the word drawn in grey where you type (ສະບາ → ຍດີ)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8C1;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding KaraokeToLao}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Karaoke to Lao"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Type Lao in English letters (khob jai lai lai): the bar offers each word in Lao with every tone; select a sentence to rewrite it all (ຂອບໃຈຫຼາຍໆ)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8FB;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LaoCheck}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Check Lao spelling"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Finds spelling mistakes in Lao (ໃ/ໄ, tone marks, ຫນ → ໜ, letters typed in pieces, common misspellings, spacing) by the official textbook rules; the last item in the bar fixes them"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding LaoAutoFix}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Fix ໄ → ໃ as you type"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="The everyday ໃ words get ໃ right away when typed with ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). Change one back by hand and it stays as you typed it. Words that are right with ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) are never touched"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="PageAppearance" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" ScrollChanged="AppearanceScroll_ScrollChanged">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Appearance"/>
+
+                    <!-- Preview: the real bar floats over this colorful card so you can see the glass -->
+                    <Border x:Name="PreviewHost" Height="170" CornerRadius="8" Margin="0,0,0,16" BorderThickness="1" BorderBrush="{DynamicResource CardStroke}">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FF1E3A8A" Offset="0"/>
+                                <GradientStop Color="#FF7C3AED" Offset="0.45"/>
+                                <GradientStop Color="#FFDB2777" Offset="0.8"/>
+                                <GradientStop Color="#FFF59E0B" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid>
+                            <Border CornerRadius="8">
+                                <Border.Background>
+                                    <RadialGradientBrush Center="0.18,0.9" GradientOrigin="0.18,0.9" RadiusX="0.35" RadiusY="0.8">
+                                        <GradientStop Color="#9922D3EE" Offset="0"/>
+                                        <GradientStop Color="#0022D3EE" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <Border CornerRadius="8">
+                                <Border.Background>
+                                    <RadialGradientBrush Center="0.75,0.15" GradientOrigin="0.75,0.15" RadiusX="0.3" RadiusY="0.7">
+                                        <GradientStop Color="#88FFFFFF" Offset="0"/>
+                                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                                    </RadialGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <StackPanel Orientation="Horizontal" Margin="28,26,0,0" VerticalAlignment="Top" HorizontalAlignment="Left">
+                                <TextBlock Text="see you to" FontSize="20" Foreground="White"/>
+                                <Rectangle Width="1.5" Height="24" Fill="White" Margin="1,2,1,0"/>
+                                <TextBlock x:Name="GhostSample" Text="morrow" FontSize="20"/>
+                                <Border x:Name="GhostHint" CornerRadius="3" BorderThickness="1" Padding="4,0,4,1" Margin="6,4,0,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="GhostHintText" Text="Shift →" FontSize="10"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock x:Name="PreviewNote" Text="Preview" FontSize="12" Foreground="#CCFFFFFF"
+                                       HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,14,10"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xF4A5;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="style" Content="Acrylic"
+                                                 IsChecked="{Binding Style, Converter={StaticResource Eq}, ConverterParameter=Acrylic}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="style" Content="Blur"
+                                                 IsChecked="{Binding Style, Converter={StaticResource Eq}, ConverterParameter=Blur}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="style" Content="Solid"
+                                                 IsChecked="{Binding Style, Converter={StaticResource Eq}, ConverterParameter=Solid}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Material"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Acrylic is frosted like Windows menus, Blur is clear glass"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE793;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="mode" Content="Auto"
+                                                 IsChecked="{Binding Mode, Converter={StaticResource Eq}, ConverterParameter=Auto}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="mode" Content="Light"
+                                                 IsChecked="{Binding Mode, Converter={StaticResource Eq}, ConverterParameter=Light}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="mode" Content="Dark"
+                                                 IsChecked="{Binding Mode, Converter={StaticResource Eq}, ConverterParameter=Dark}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Light or dark"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Auto follows your Windows setting"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,14">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE2B1;"/>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Tint color"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The color laid over the glass"/>
+                                <WrapPanel Margin="0,10,0,0">
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="{DynamicResource WindowFill}" ToolTip="Windows default"
+                                                 IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter={x:Static sys:String.Empty}}">
+                                        <TextBlock Text="A" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                    </RadioButton>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="#202020" ToolTip="Graphite" IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter=#202020}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="#161625" ToolTip="Midnight" IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter=#161625}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="#0E2A47" ToolTip="Navy" IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter=#0E2A47}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="#113524" ToolTip="Forest" IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter=#113524}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="#3A1A2B" ToolTip="Wine" IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter=#3A1A2B}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="#F3F3F3" ToolTip="Light" IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter=#F3F3F3}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="#E9E3F7" ToolTip="Lavender" IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter=#E9E3F7}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="tint" Background="#E2F0EA" ToolTip="Mint" IsChecked="{Binding Tint, Converter={StaticResource Eq}, ConverterParameter=#E2F0EA}"/>
+                                    <TextBox Width="110" Margin="8,0,0,0" Tag="#RRGGBB" Text="{Binding Tint, UpdateSourceTrigger=PropertyChanged}"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xEF1F;"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource ValueLabel}" Text="{Binding Opacity, StringFormat={}{0}%}"/>
+                                <Slider Minimum="0" Maximum="100" TickFrequency="5" Value="{Binding Opacity}"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Tint opacity"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Lower shows more of the glass"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,14">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE790;"/>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Accent color"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The little bar under the picked suggestion"/>
+                                <WrapPanel Margin="0,10,0,0">
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="{DynamicResource WindowsAccent}" ToolTip="Windows accent"
+                                                 IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=System}">
+                                        <TextBlock Text="A" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource OnAccent}"/>
+                                    </RadioButton>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#B89B5E" ToolTip="ຄໍານໍາ brass" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#B89B5E}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#A88446" ToolTip="Antique gold" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#A88446}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#4CC2FF" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#4CC2FF}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#A78BFA" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#A78BFA}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#F472B6" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#F472B6}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#F87171" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#F87171}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#FB923C" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#FB923C}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#FACC15" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#FACC15}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#4ADE80" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#4ADE80}"/>
+                                    <RadioButton Style="{StaticResource Swatch}" GroupName="accent" Background="#FFFFFF" IsChecked="{Binding Accent, Converter={StaticResource Eq}, ConverterParameter=#FFFFFF}"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE739;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="corners" Content="Square"
+                                                 IsChecked="{Binding Corners, Converter={StaticResource Eq}, ConverterParameter=Square}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="corners" Content="Small"
+                                                 IsChecked="{Binding Corners, Converter={StaticResource Eq}, ConverterParameter=Small}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="corners" Content="Round"
+                                                 IsChecked="{Binding Corners, Converter={StaticResource Eq}, ConverterParameter=Round}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Corners"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE9A6;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="density" Content="Compact"
+                                                 IsChecked="{Binding Density, Converter={StaticResource Eq}, ConverterParameter=Compact}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="density" Content="Standard"
+                                                 IsChecked="{Binding Density, Converter={StaticResource Eq}, ConverterParameter=Standard}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="density" Content="Roomy"
+                                                 IsChecked="{Binding Density, Converter={StaticResource Eq}, ConverterParameter=Roomy}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Spacing"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="How much room around each suggestion"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8C9;"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource ValueLabel}" Text="{Binding BarGap, StringFormat={}{0} px}"/>
+                                <Slider Minimum="0" Maximum="40" TickFrequency="1" Value="{Binding BarGap}"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Distance from the text"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Gap between the line you're typing and the suggestion bar"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE81E;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="shadow" Content="None"
+                                                 IsChecked="{Binding ShadowStyle, Converter={StaticResource Eq}, ConverterParameter=None}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="shadow" Content="Soft"
+                                                 IsChecked="{Binding ShadowStyle, Converter={StaticResource Eq}, ConverterParameter=Soft}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="shadow" Content="Windows"
+                                                 IsChecked="{Binding ShadowStyle, Converter={StaticResource Eq}, ConverterParameter=Windows}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Shadow"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Soft is a light shadow that stays off your text; Windows is the system's bigger one"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8E9;"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource ValueLabel}" Text="{Binding FontSize}"/>
+                                <Slider Minimum="10" Maximum="22" TickFrequency="1" Value="{Binding FontSize}"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Text size"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="barfont" Content="Standard"
+                                                 IsChecked="{Binding BarFont, Converter={StaticResource Eq}, ConverterParameter=Standard}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="barfont" Content="Noto Sans Lao" Tag="keep"
+                                                 IsChecked="{Binding BarFont, Converter={StaticResource Eq}, ConverterParameter=Noto}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Lao font in the bar"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Standard is Windows' own Lao font"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource ValueLabel}" Text="{Binding GhostOpacity, StringFormat={}{0}%}"/>
+                                <Slider Minimum="15" Maximum="100" TickFrequency="5" Value="{Binding GhostOpacity}"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Inline completion strength"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="How visible the grey rest-of-word is"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE72A;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ShowGhostHint}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Show the key hint"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="The small arrow box after the grey completion"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===================== Snippets ===================== -->
+            <ScrollViewer x:Name="PageSnippets" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Snippets"/>
+                    <Border Style="{StaticResource Card}" Padding="16,14">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE82F;"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Type a trigger, pick the suggestion, and the full text is filled in"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Use {date}, {time} or {clipboard} anywhere in the text. Press Enter in the text box for a new line."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Grid Margin="17,16,58,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="176"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Trigger" Style="{StaticResource CardDesc}"/>
+                        <TextBlock Grid.Column="1" Text="Text" Style="{StaticResource CardDesc}"/>
+                    </Grid>
+                    <ItemsControl x:Name="SnippetList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Card}" MinHeight="0" Padding="12,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="168"/>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox Text="{Binding Trigger, UpdateSourceTrigger=PropertyChanged}" Tag=";trigger" VerticalAlignment="Top"/>
+                                        <TextBox Grid.Column="1" Margin="8,0" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" Tag="Text to fill in"
+                                                 AcceptsReturn="True" TextWrapping="Wrap" MaxHeight="140" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
+                                        <Button Grid.Column="2" Style="{StaticResource SubtleButton}" Content="&#xE74D;" VerticalAlignment="Center"
+                                                Click="RemoveSnippet_Click" ToolTip="Delete"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Style="{StaticResource AccentButton}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="AddSnippet_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE710;" FontSize="12" VerticalAlignment="Center" Margin="0,1,8,0"/>
+                            <TextBlock Text="Add snippet"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===================== AI ===================== -->
+            <ScrollViewer x:Name="PageAi" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="AI"/>
+                    <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,0,0,4" Text="Two separate helpers, both optional: an online one (uses your Claude / Jev keys, needs internet) and a local one that runs on this PC (uses about 1 GB of memory)."/>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="Online · Claude and Jev"/>
+                    <Border Style="{StaticResource Card}" Padding="16,14" Margin="0,0,0,12">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE753;"/>
+                                <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CloudLearning}" Checked="Cloud_Toggled" Unchecked="Cloud_Toggled"/>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock Style="{StaticResource CardTitle}" Text="Learn online with Claude / Jev"/>
+                                    <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="While you type karaoke Lao, an online model ranks the Lao options by how sure it is (its pick is marked ✦), and Claude learns from the words you pick: other spellings and words that go together, saved into your Lao words. Only when you're online; offline it all works on this PC as before. Sent: only the karaoke word, its Lao options and the few words before it. Never English text, password boxes or ignored apps. Uses your own API keys (billed to your accounts; Claude Pro / ChatGPT Plus / Gemini plans don't include API use)."/>
+                                </StackPanel>
+                            </DockPanel>
+                            <Grid Margin="56,12,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="130"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition Height="8"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="Claude API key" Style="{StaticResource CardDesc}" VerticalAlignment="Center"/>
+                                <PasswordBox Grid.Column="1" x:Name="CloudKey" Height="32" VerticalContentAlignment="Center" Padding="8,0" Background="{DynamicResource InputFill}" Foreground="{DynamicResource TextPrimary}" BorderBrush="{DynamicResource ControlStroke}" CaretBrush="{DynamicResource TextPrimary}" ToolTip="From console.anthropic.com → API keys. Stored encrypted for your Windows account."/>
+                                <Button Grid.Column="2" Content="Save" Margin="8,0,0,0" Click="CloudKey_Save" Tag="claude"/>
+                                <TextBlock Grid.Row="2" Text="Jev API key" Style="{StaticResource CardDesc}" VerticalAlignment="Center"/>
+                                <PasswordBox Grid.Row="2" Grid.Column="1" x:Name="JevKey" Height="32" VerticalContentAlignment="Center" Padding="8,0" Background="{DynamicResource InputFill}" Foreground="{DynamicResource TextPrimary}" BorderBrush="{DynamicResource ControlStroke}" CaretBrush="{DynamicResource TextPrimary}" ToolTip="From console.typesafe.ai (TypeSafe AI). Stored encrypted for your Windows account."/>
+                                <Button Grid.Row="2" Grid.Column="2" Content="Save" Margin="8,0,0,0" Click="CloudKey_Save" Tag="jev"/>
+                            </Grid>
+                            <DockPanel Margin="56,12,0,0">
+                                <TextBlock Text="Ranking with" Width="130" Style="{StaticResource CardDesc}" VerticalAlignment="Center"/>
+                                <Border Style="{StaticResource SegmentHost}" HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton x:Name="RankJev" Style="{StaticResource Segment}" GroupName="rank" Content="Jev" Checked="Cloud_Choice" Tag="rank:Jev" ToolTip="Fastest and cheapest (about $0.00004 a word)"/>
+                                        <RadioButton x:Name="RankHaiku" Style="{StaticResource Segment}" GroupName="rank" Content="Claude Haiku 5.5" Checked="Cloud_Choice" Tag="rank:Haiku" ToolTip="Fast and cheap (about $0.0002 a word)"/>
+                                        <RadioButton x:Name="RankOpus" Style="{StaticResource Segment}" GroupName="rank" Content="Claude Opus 5.5" Checked="Cloud_Choice" Tag="rank:Opus" ToolTip="Best, slower and dearer (about $0.008 a word)"/>
+                                    </StackPanel>
+                                </Border>
+                            </DockPanel>
+                            <DockPanel Margin="56,8,0,0">
+                                <TextBlock Text="Learning with" Width="130" Style="{StaticResource CardDesc}" VerticalAlignment="Center"/>
+                                <Border Style="{StaticResource SegmentHost}" HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton x:Name="LearnHaiku" Style="{StaticResource Segment}" GroupName="learn" Content="Claude Haiku 5.5" Checked="Cloud_Choice" Tag="learn:Haiku" ToolTip="Cheaper (about $0.0005 a batch of 10 picks)"/>
+                                        <RadioButton x:Name="LearnOpus" Style="{StaticResource Segment}" GroupName="learn" Content="Claude Opus 5.5" Checked="Cloud_Choice" Tag="learn:Opus" ToolTip="More careful (about $0.02 a batch of 10 picks)"/>
+                                    </StackPanel>
+                                </Border>
+                            </DockPanel>
+                            <DockPanel Margin="56,12,0,0">
+                                <Button DockPanel.Dock="Right" Click="Cloud_Undo" Margin="8,0,0,0">
+                                    <TextBlock Text="Undo what it learned" Foreground="{DynamicResource Danger}"/>
+                                </Button>
+                                <TextBlock x:Name="CloudStatus" Style="{StaticResource CardDesc}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="On this PC · local AI"/>
+                    <Border Style="{StaticResource Card}" Padding="16,16">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE945;"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Local AI model (SeaLLMs v3, 1.5B)"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="A small AI made for Southeast Asian languages including Thai and Lao. It reads the sentence you're writing and suggests how the word ends or what comes next; its picks are marked ✦. It runs only on this PC, nothing is sent anywhere. While active it uses about 1 GB of memory and some CPU; it unloads after 5 minutes without typing."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,14">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE896;"/>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="AiDownload" Style="{StaticResource AccentButton}" Content="Download (about 1 GB)" Click="AiDownload_Click"/>
+                                    <Button x:Name="AiRemove" Margin="8,0,0,0" Click="AiRemove_Click">
+                                        <TextBlock Text="Remove" Foreground="{DynamicResource Danger}"/>
+                                    </Button>
+                                </StackPanel>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <TextBlock x:Name="AiStatus" Style="{StaticResource CardTitle}"/>
+                                    <TextBlock x:Name="AiDetail" Style="{StaticResource CardDesc}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <ProgressBar x:Name="AiProgress" Margin="40,12,0,2" Maximum="1" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D3;"/>
+                            <CheckBox x:Name="AiToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding AiEnabled}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Use the local AI"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="Off frees its memory (about 1 GB) right away; the download stays so you can turn it back on. On: instant word suggestions still appear first, the local AI's join a moment later. The online helper above has its own switch."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xF2B7;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="aiscope" Content="Thai &amp; Lao"
+                                                 IsChecked="{Binding AiScope, Converter={StaticResource Eq}, ConverterParameter=ThaiLao}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="aiscope" Content="All languages"
+                                                 IsChecked="{Binding AiScope, Converter={StaticResource Eq}, ConverterParameter=All}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Use the local AI for"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="It helps most with Thai. Its Lao is basic, and for English the built-in word list is usually better."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===================== Learned words ===================== -->
+            <ScrollViewer x:Name="PageWords" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Learned words"/>
+                    <Border Style="{StaticResource Card}" Padding="16,14">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE82D;"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Teach from a file…" Click="Teach_Click"/>
+                                <Button Margin="8,0,0,0" Click="ForgetAll_Click">
+                                    <TextBlock Text="Forget everything" Foreground="{DynamicResource Danger}"/>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock x:Name="WordCount" FontFamily="{StaticResource DisplayFont}" FontSize="24" FontWeight="SemiBold"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="words learned from your typing (English, Thai, Lao and more)"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,14" Margin="0,8,0,4">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8BD;"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button x:Name="ChatImportButton" Content="Choose chat download…" Click="ChatImport_Click"/>
+                                <Button x:Name="ChatUndoButton" Margin="8,0,0,0" Click="ChatUndo_Click">
+                                    <TextBlock Text="Take it back" Foreground="{DynamicResource Danger}"/>
+                                </Button>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Learn from your chats"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="Pick the folder of your Instagram or Facebook data download (the one with messages\inbox). It counts which words you and your friends use and which word comes after which (English, karaoke, Lao, Thai), for better word endings and next words. Only those counts are kept; the messages aren't stored or sent anywhere. Words need 3 uses to count, so one-off typos stay out."/>
+                                <TextBlock x:Name="ChatStatus" Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,14" Margin="0,4,0,4">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8F7;"/>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="Back up…" Click="Backup_Click"/>
+                                <Button Margin="8,0,0,0" Content="Restore…" Click="Restore_Click"/>
+                            </StackPanel>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Move to another PC"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="Back up saves everything it learned and you taught (words, Lao teachings, chat counts, settings) into one file. On the other PC, install Predictive Text, then Restore that file. Your Claude/Jev keys aren't in it: paste them again there. The file has counts from your chats, so keep it to yourself."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <TextBox x:Name="WordSearch" Margin="0,16,0,8" Tag="Search your words" TextChanged="WordSearch_TextChanged"/>
+                    <Border Style="{StaticResource Card}" Padding="4" MinHeight="0">
+                        <StackPanel>
+                            <ItemsControl x:Name="WordList">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Height="40" Margin="12,0,4,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Key}" FontSize="14" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Value, StringFormat={}{0}×}" Style="{StaticResource ValueLabel}"/>
+                                            <Button Grid.Column="2" Style="{StaticResource SubtleButton}" Content="&#xE74D;" Tag="{Binding Key}"
+                                                    Click="ForgetWord_Click" ToolTip="Forget this word"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="WordsEmpty" Text="Nothing yet. Words show up here as you type." Style="{StaticResource CardDesc}"
+                                       Margin="12,12" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===================== Lao words ===================== -->
+            <ScrollViewer x:Name="PageLao" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Lao words"/>
+                    <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="1,0,0,14"
+                               Text="Your Lao as a tech tree, from left to right. Start from your most used words, or type a spelling or Lao letters in the box. Click a word and its branches open in a new column: what comes next, longer words, or what a spelling means. Keep clicking to go as far as you like; the path you took glows gold. Hover a branch to rank it (▲ ▼) or remove it (✕), + add to add one. Mouse wheel: scroll left/right (Shift: up/down); drag to look around; Backspace closes the last column."/>
+                    <DockPanel Margin="0,0,0,10" LastChildFill="True">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SubtleButton}" Margin="4,0,0,0" Click="MapCenter_Click" VerticalAlignment="Center" ToolTip="Overview: your most used words">
+                            <TextBlock FontFamily="{StaticResource IconFont}" Text="&#xE80F;" FontSize="13"/>
+                        </Button>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,0,4,0" VerticalAlignment="Center">
+                            <TextBlock Text="Built-in" Style="{StaticResource CardDesc}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <CheckBox x:Name="MapBuiltIn" Style="{StaticResource ToggleSwitch}" Checked="MapFilter_Changed" Unchecked="MapFilter_Changed"/>
+                        </StackPanel>
+                        <Border/>
+                    </DockPanel>
+                    <TextBox x:Name="MapSearch" Margin="0,0,0,10" Tag="Find a spelling (Enter), or type Lao letters to see and rank what the bar suggests for them" KeyDown="MapSearch_KeyDown" TextChanged="MapSearch_TextChanged"/>
+                    <Border Style="{StaticResource Card}" Padding="0" Height="600" MinHeight="0">
+                        <Grid>
+                            <ScrollViewer x:Name="MapScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                <ui:LaoMapView x:Name="Map" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            </ScrollViewer>
+                            <TextBlock x:Name="MapEmpty" Style="{StaticResource CardDesc}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       TextAlignment="Center" TextWrapping="Wrap" MaxWidth="360" IsHitTestVisible="False"
+                                       Text="Nothing here yet. Type Lao in English letters (kin khao y) and pick the Lao, and your words show up here. Turn on Built-in words to see everything it knows."/>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="MapDetail" Style="{StaticResource Card}" Padding="16,14" Margin="0,12,0,4" Visibility="Collapsed">
+                        <StackPanel x:Name="MapDetailBody"/>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,14" Margin="0,8,0,4">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Teach it"/>
+                            <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,2,0,10"
+                                       Text="What you type, and the Lao it should be: one word (haeng → ແຫ້ງ) or a whole sentence (ph muk kin y hun → ເພິ່ນມັກກິນຫຍັງຫັ້ນ). It learns each word and which words go together. Doesn't mean it: unlearn a wrong one (saphai ≠ ສະໄພ້). Everything you teach shows in the tree above, and the bar uses it at once."/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="TeachSpelling" Tag="What you type"/>
+                                <TextBlock Grid.Column="1" Text="→" Margin="10,0" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+                                <TextBox Grid.Column="2" x:Name="TeachLao" Tag="The Lao (it should be, or isn't)" KeyDown="TeachLao_KeyDown"/>
+                                <Button Grid.Column="3" Style="{StaticResource AccentButton}" Content="Teach" Margin="10,0,0,0" Click="Teach_Add_Click"/>
+                                <Button Grid.Column="4" Content="Doesn't mean it" Margin="8,0,0,0" Click="Unteach_Click" ToolTip="What you type is not this Lao: it stops offering it"/>
+                            </Grid>
+                            <TextBlock x:Name="TeachResult" Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,10">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Click="MapForget_Click" VerticalAlignment="Center">
+                                <TextBlock Text="Forget it all" Foreground="{DynamicResource Danger}"/>
+                            </Button>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Start over"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Forget what it learned from your picks and every change you made here."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===================== Report a problem ===================== -->
+            <ScrollViewer x:Name="PageReport" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="Report a problem"/>
+                    <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,0,0,8" Text="Something odd? Export a report, then send the file to the developer. The app never sends anything by itself."/>
+                    <Border Style="{StaticResource Card}" Padding="16,14">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="What happened? (optional)"/>
+                            <TextBox x:Name="ReportWhat" Margin="0,6,0,4" Height="96" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Tag="Which app, what you typed, and what you saw"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="ReportMessengerButton" Style="{StaticResource AccentButton}" Content="Send on Messenger" Click="ReportMessenger_Click" Margin="0,0,8,0"/>
+                                <Button Content="Export report" Click="ReportExport_Click"/>
+                                <Button Content="Copy email address" Click="ReportCopyEmail_Click" Margin="8,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Then send the file to" Margin="0,12,0,2"/>
+                            <TextBlock Text="anousone.singsouvong@gmail.com" Tag="keep" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
+                            <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,4,0,0" Text="By Gmail, Messenger or any way you like. The report has the app version, your settings (no snippets, no learned words) and the app's error log. It never has what you typed."/>
+                            <TextBlock x:Name="ReportStatus" Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{DynamicResource Accent}"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===================== About ===================== -->
+            <ScrollViewer x:Name="PageAbout" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="24,0,36,36">
+                    <TextBlock Style="{StaticResource PageTitle}" Text="About"/>
+                    <Border Style="{StaticResource Card}" Padding="16,16">
+                        <DockPanel>
+                            <Image x:Name="BigIcon" DockPanel.Dock="Left" Width="48" Height="48" Margin="0,0,16,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <Image Source="{DynamicResource Wordmark}" Height="34" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="Lao Predictive Text" Tag="keep" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                                <TextBlock Text="Type naturally. Write beautifully." Style="{StaticResource CardDesc}"/>
+                                <TextBlock x:Name="VersionText" Style="{StaticResource CardDesc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Padding="16,14">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Made by"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Border Width="34" Height="34" CornerRadius="17" Background="{DynamicResource Accent}">
+                                    <TextBlock Text="F" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource OnAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Frankk Anousone Singsouvong" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardDesc}" Text="Idea, Lao language and design"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <Border Width="34" Height="34" CornerRadius="17" Background="#D97757">
+                                    <TextBlock Text="✳" FontSize="18" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,1"/>
+                                </Border>
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Claude" FontWeight="SemiBold"/>
+                                    <TextBlock Style="{StaticResource CardDesc}" Text="Code, by Anthropic's AI"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE721;"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock x:Name="StartSupportTitle" Style="{StaticResource CardTitle}"/>
+                                <TextBlock x:Name="StartSupportDesc" Style="{StaticResource CardDesc}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE895;"/>
+                            <Button DockPanel.Dock="Right" Content="Check now" Click="UpdateCheck_Click" Margin="8,0,0,0"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CheckForUpdates}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Updates"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="Checks for a new version twice a day and asks before updating. Only the version number is sent."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8B7;"/>
+                            <Button DockPanel.Dock="Right" Content="Open folder" Click="OpenData_Click"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Your data"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="Built-in word data: Leipzig Corpora Collection (CC BY), Wikipedia (CC BY-SA), SEA-CommonCrawl (ODC-BY), Google language-resources (Apache-2.0), the Lao-English dictionary of the Ministry of Posts and Telecommunications of Laos (MIT), PyThaiNLP (CC0)"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Everything it learns stays on this PC"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xEBE8;"/>
+                            <Button x:Name="DiagButton" DockPanel.Dock="Right" Content="Record 2 minutes" Click="Diagnostics_Click"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Diagnostics"/>
+                                <TextBlock x:Name="DiagText" Style="{StaticResource CardDesc}"
+                                           Text="Records what the app sees (positions, timings and what you type) to a log on this PC for 2 minutes, to track down glitches. Type a test sentence where the problem happens."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE7E8;"/>
+                            <Button DockPanel.Dock="Right" Content="Quit" Click="Quit_Click"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Stop ຄໍານໍາ"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Closes the background app until you open it again or sign in"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE74D;"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Uninstall"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Settings › Apps › Installed apps › ຄໍານໍາ - Lao Predictive Text › Uninstall"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

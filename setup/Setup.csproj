@@ -1,0 +1,42 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <!-- .NET Framework 4.8 is part of every Windows 10/11, so setup runs anywhere; it installs .NET 8 for the app if needed. -->
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>PredictiveText-Setup</AssemblyName>
+    <RootNamespace>PredictiveText.Setup</RootNamespace>
+    <!-- Admin: installs to Program Files, which Windows requires for the Start-menu (uiAccess) build. -->
+    <ApplicationManifest Condition="'$(NoAdmin)' != 'true'">setup.manifest</ApplicationManifest>
+    <ApplicationIcon>..\source\app.ico</ApplicationIcon>
+    <Version>0.38.51</Version>
+    <InformationalVersion>0.38.51-beta</InformationalVersion>
+    <Product>ຄໍານໍາ - Lao Predictive Text Setup</Product>
+    <StartupObject>PredictiveText.Setup.Program</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Same Windows 11 styles as the app. -->
+    <Page Include="..\source\Ui\Fluent.xaml" Link="Ui\Fluent.xaml" />
+    <Compile Include="..\source\Ui\Fluent.cs" Link="Ui\Fluent.cs" />
+    <Resource Include="..\source\app.ico" Link="app.ico" />
+    <Resource Include="..\source\Ui\wordmark-light.png" Link="Ui\wordmark-light.png" />
+    <Resource Include="..\source\Ui\fonts\NotoSansLao-Regular.ttf" Link="Ui\fonts\NotoSansLao-Regular.ttf" />
+    <Resource Include="..\source\Ui\fonts\NotoSansLao-SemiBold.ttf" Link="Ui\fonts\NotoSansLao-SemiBold.ttf" />
+    <Resource Include="..\source\Ui\fonts\NotoSansLao-Bold.ttf" Link="Ui\fonts\NotoSansLao-Bold.ttf" />
+    <Resource Include="..\source\Ui\wordmark-dark.png" Link="Ui\wordmark-dark.png" />
+    <!-- The app (normal + signed uiAccess build) and its certificate, made first by tools\build.ps1. -->
+    <EmbeddedResource Include="..\release\PredictiveText.exe" LogicalName="app.exe" />
+    <EmbeddedResource Include="..\release\uiaccess\PredictiveText.exe" LogicalName="app-uiaccess.exe" />
+    <EmbeddedResource Include="..\installer\PredictiveText-Certificate.cer" LogicalName="cert.cer" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+release/
+*.user
+.vs/
+
+# Installers go to GitHub Releases, not the code. The folder also holds private chat exports (messages/).
+installer/
+
+# Big third-party text collections used to build the word lists (re-downloadable; licenses in source/Lexicon notes)
+tools/corpora/
+
+# Experiments and hand-off notes that aren't part of the app
+tools/lao-pairs-experiment/
+handoff/
+
+# Stray screenshots at the top level
+/en
+/samakhom nuk don tee
+
+# Keys, secrets, local tool settings
+*.key
+*.pfx
+*.env
+.claude/settings.local.json
+graphify-out/

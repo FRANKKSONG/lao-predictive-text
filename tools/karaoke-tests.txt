@@ -1,0 +1,312 @@
+﻿# Karaoke → Lao sentences confirmed by Frank (native Lao speaker). One per line:
+#   karaoke => expected Lao | another acceptable reading
+# A test passes if the converter's reading or its second option matches (spaces ignored).
+# Run: PredictiveText.exe --dev-karaoke results.txt --test=tools\karaoke-tests.txt
+# Never change an expected answer without asking Frank.
+
+# people, pronouns, kh / ph
+khob jai lai lai => ຂອບໃຈຫຼາຍໆ
+kh huk ph der => ຂ້ອຍຮັກເພິ່ນເດີ້ | ເຂົາຮັກເພິ່ນເດີ້
+kh khit wa => ຂ້ອຍຄິດວ່າ
+kh jao => ເຂົາເຈົ້າ
+ph yu sh => ເພິ່ນຢູ່ໃສ
+u sh => ຢູ່ໃສ
+man ph ka br hu => ແມ່ນໃຜກະບໍ່ຮູ້ | ແມ່ນໃຜກໍບໍ່ຮູ້
+phc wa jao br huk kh => ເພາະວ່າເຈົ້າບໍ່ຮັກຂ້ອຍ
+louk ph => ລູກໃຜ
+pai num ph wa => ໄປນຳໃຜຫວາ | ໄປນຳເພິ່ນຫວາ
+nrng saiy => ນ້ອງຊາຍ
+mia aiy eng => ເມຍອ້າຍເອງ
+kin khao la war babii kh huk babii nah => ກິນເຂົ້າລະຫວາ babii ເຂົາຮັກ babii ນະ
+yoh hyu hun kin khao la war => ໂຢເຮັດຫຍັງຢູ່ຫັ້ນກິນເຂົ້າລະຫວາ
+
+# little words, endings, questions
+khg kh => ຂອງຂ້ອຍ
+hg hn => ໂຮງຮຽນ
+wa jg dh => ວ່າຈັ່ງໃດ
+jg dh ka dh => ຈັ່ງໃດກະໄດ້ | ຈັ່ງໃດກໍໄດ້
+ka daih => ກະໄດ້
+me fan la wa? => ມີແຟນລະຫວາ?
+j pai sh => ຈະໄປໃສ
+la j h y => ລະຈະເຮັດຫຍັງ
+kin khao y => ກິນເຂົ້າຍັງ
+kh y bah hrd barn => ຂ້ອຍຍັງບໍ່ຮອດບ້ານ
+br pen y => ບໍ່ເປັນຫຍັງ
+kin khao num kun nc => ກິນເຂົ້ານຳກັນເນາະ
+ph day => ເພິ່ນເດ
+jao dey => ເຈົ້າເດ
+jao pai load => ເຈົ້າໄປໂລດ
+ka pen jg sun lae => ກະເປັນຈັ່ງຊັ້ນແຫຼະ | ກໍເປັນຈັ່ງຊັ້ນແຫຼະ
+jao br ao un nee br => ເຈົ້າບໍ່ເອົາອັນນີ້ບໍ | ເຈົ້າບໍ່ເອົາອັນນີ້ບໍ່
+Kin beer br? => ກິນເບຍບໍ່?
+ph muk kin y hun => ເພິ່ນມັກກິນຫຍັງຫັ້ນ
+sai ngern jao krn du => ໃຊ້ເງິນເຈົ້າກ່ອນດຸ
+br un ta lai bc hun => ບໍ່ອັນຕະລາຍເບາະຫັ້ນ | ອັນຕະລາຍເບາະຫັ້ນ
+un nee wao ttherng z kup agent nue => ອັນນີ້ເວົ້າເຖິງແຊັດກັບ agent ນຶ | ອັນນີ້ເວົ້າເຖິງແຊັດກັບ agent ນື້
+babii ja taeng toh pen penguin ler => babii ຈະແຕ່ງໂຕເປັນ penguin ຫວາ
+oukie phu dh hun => oukie ຜູ້ໃດຫັ້ນ
+khj kar kin tr sei wa => ເຂົາເຈົ້າກ້າກິນຕໍ່ເສີຍຫວາ | ຂະເຈົ້າກ້າກິນຕໍ່ເສີຍຫວາ
+I sus nw nun ka vw => ໄອ້ສັດແນວນັ້ນກະເວົ້າ | ໄອ້ສັດແນວນັ້ນກໍເວົ້າ
+
+# context picks the meaning
+phuk phrn nae h pheng nae => ພັກຜ່ອນແນ່ເຮັດເພງແນ່
+thom toh => ຖ່ອມໂຕ
+thom din => ຖົມດິນ
+thom nee => ຖົມໜີ້
+thom brn nee => ຖົມບ່ອນນີ້
+kh pen nee => ຂ້ອຍເປັນໜີ້
+gon hin => ກ້ອນຫິນ
+pai num phor mae => ໄປນຳພໍ່ແມ່
+pai num por mae => ໄປນຳພໍ່ແມ່
+par kun pai sai => ພາກັນໄປໃສ
+huay num => ຫ້ວຍນ້ຳ | ຫວຍນ້ຳ
+suay kh nae => ຊ່ວຍຂ້ອຍແນ່
+soy kh nae => ຊ່ວຍຂ້ອຍແນ່ | ຊ່ອຍຂ້ອຍແນ່
+pert hong nrn => ເປີດຫ້ອງນອນ
+piw pai kai => ປິວໄປໄກ
+arf num num kun => ອາບນ້ຳນຳກັນ
+dao ka jai => ດາວກະຈາຍ
+jong haeng waih pai office => ຈົ່ງແຮງໄວ້ໄປ office
+Tae khao ban br daii => ແຕ່ເຂົ້າບ້ານບໍ່ໄດ້
+Ta loung pha larn thw => ຕາລຸງພາຫຼານທ່ຽວ
+Tha phai ma leo ka pha khao ban => ຖ້າໃຜມາແລ້ວກະພາເຂົ້າບ້ານ | ຖ້າໃຜມາແລ້ວກໍພາເຂົ້າບ້ານ
+Kh brk harn pen 9mh leo => ຂ້ອຍບອກຮ້ານເປັນ 9 ໂມງແລ້ວ | ເຂົາບອກຮ້ານເປັນ 9 ໂມງແລ້ວ
+Br mii leo mh nii => ບໍ່ມີແລ້ວໂມງນີ້
+jao ka y ja ma yu tee mue ni kh la khit hrd jao c tai => ເຈົ້າກະຍັງຈະມາຢູ່ຕິມື້ນີ້ຂ້ອຍລະຄິດຮອດເຈົ້າຊິຕາຍ | ເຈົ້າກະຍັງຈະມາຢູ່ຕີ້ມື້ນີ້ຂ້ອຍລະຄິດຮອດເຈົ້າຊິຕາຍ
+jao ka y c ma har kh yu tee mue ni kh la yark hen nar jao yu => ເຈົ້າກະຍັງຊິມາຫາຂ້ອຍຢູ່ຕີ້ມື້ນີ້ຂ້ອຍລະຢາກເຫັນໜ້າເຈົ້າຢູ່ | ເຈົ້າກະຍັງຊິມາຫາຂ້ອຍຢູ່ຕິມື້ນີ້ຂ້ອຍລະຢາກເຫັນໜ້າເຈົ້າຢູ່
+pai jer kun yu t harn lery ka dh => ໄປເຈິກັນຢູ່ທີ່ຮ້ານເລີຍກະໄດ້
+kha num thao dh? => ຄ່ານ້ຳເທົ່າໃດ?
+tarng kun yu => ຕ່າງກັນຢູ່
+ton maih => ຕົ້ນໄມ້
+trn ton => ຕອນຕົ້ນ
+luern khun => ເລື່ອນຂັ້ນ
+khor moun => ຂໍ້ມູນ
+hua khor => ຫົວຂໍ້
+lue wa => ຫຼືວ່າ
+thun yu => ທັນຢູ່
+khao pai sou => ເຂົ້າໄປສູ່
+thaharn => ທະຫານ
+
+# shortcuts, slang, spelling habits
+jmz => ຈັ່ງແມ່ນຊາດ
+sati loud => ສະຕິຫຼຸດ
+laiy jai => ຫຼາຍໃຈ
+thuea nee => ເທື່ອນີ້
+duean nee => ເດືອນນີ້
+khitua => ຂີ້ຕົວະ
+khee tua => ຂີ້ຕົວະ
+Niz noii niz dww => ນິດໜ້ອຍນິດດຽວ
+phor hai juk ka jy => ພໍໃຫ້ຈັກກະຈີ້ | ພໍ່ໃຫ້ຈັກກະຈີ້
+Trng pai sia eik 100yuan => ຕ້ອງໄປເສຍອີກ 100ຢວນ | ຕ້ອງໄປເສຍອີກ 100 ຢວນ
+2py lw bor daii lin py maii u laos => 2 ປີແລ້ວບໍ່ໄດ້ຫຼິ້ນປີໃໝ່ຢູ່ລາວ
+lin game dh 3 tar la => ຫຼິ້ນເກມໄດ້ 3 ຕາລະ
+dh lom num lg idea noi 1 => ໄດ້ລົມນຳເລື່ອງ idea ໜ້ອຍ 1
+Mv br pai kup phg => Mv ບໍ່ໄປກັບເພງ
+vun t 2 => ວັນທີ 2
+suki teenoy => ສຸກີ້ ຕີນ້ອຍ
+
+# answers to the Gemini questions
+ti ni => ທີ່ນີ້ | ຕິນີ້
+khuet hrd jao => ຄຶດຮອດເຈົ້າ
+khued hrd jao => ຄຶດຮອດເຈົ້າ
+naruk => ໜ້າຮັກ
+suay ngam => ສວຍງາມ
+
+# colors
+see khao => ສີຂາວ
+see orn => ສີອອນ
+see fa orn => ສີຟ້າອ່ອນ
+see num ngern => ສີນ້ຳເງິນ
+
+# ---- from Gemini (not yet confirmed by Frank) ----
+jao khao jai br => ເຈົ້າເຂົ້າໃຈບໍ່ | ເຈົ້າເຂົ້າໃຈບໍ
+kh br khao jai => ຂ້ອຍບໍ່ເຂົ້າໃຈ | ເຂົາບໍ່ເຂົ້າໃຈ
+j mi br pai ty => ເຈ້ມິບໍ່ໄປຕີ້ | ເຈ້ມິບໍ່ໄປຕິ
+aiy ton yu sh => ອ້າຍຕົ້ນຢູ່ໃສ
+euay fon ma lw => ເອື້ອຍຝົນມາແລ້ວ
+yar faw pai tha kh krn => ຢ່າຟ້າວໄປຖ້າຂ້ອຍກ່ອນ
+lor tha krn der => ລໍຖ້າກ່ອນເດີ້
+jao jue kh dh br => ເຈົ້າຈື່ຂ້ອຍໄດ້ບໍ່ | ເຈົ້າຈື່ຂ້ອຍໄດ້ບໍ
+kh yan fon tok nuk => ຂ້ອຍຢ້ານຝົນຕົກໜັກ
+yar khiad hai kh der babii => ຢ່າຄຽດໃຫ້ເຂົາເດີ້ babii | ຢ່າຄຽດໃຫ້ຂ້ອຍເດີ້ babii
+babii ngorn kh wa => babii ງອນເຂົາຫວາ
+laeng ni pai kin sin dard num kun br => ແລງນີ້ໄປກິນຊີ້ນດາດນຳກັນບໍ່ | ແລງນີ້ໄປກິນຊີ້ນດາດນຳກັນບໍ
+tam mak houng ping kai saeb lai => ຕຳໝາກຮຸ່ງປີ້ງໄກ່ແຊບຫຼາຍ
+saeb phod khuk lai => ແຊບໂພດຄັກຫຼາຍ
+hiw khao lw pai kin fer kun thc => ຫິວເຂົ້າແລ້ວໄປກິນເຝີກັນເທາະ
+kin im lw ngao nrn lery => ກິນອີ່ມແລ້ວເຫງົານອນເລີຍ
+mue khuen nrn deuk tuen suay => ມື້ຄືນນອນເດິກຕື່ນສວຍ
+mue uen jer kun yu harn ka fe der => ມື້ອື່ນເຈິກັນຢູ່ຮ້ານກາເຟເດີ້
+harn pid lw pai lc lin brn uen sa => ຮ້ານປິດແລ້ວໄປເລາະຫຼິ້ນບ່ອນອື່ນຊະ
+ao sai thung hai nae => ເອົາໃສ່ຖົງໃຫ້ແນ່
+sai suea see khiew ngam lai => ໃສ່ເສື້ອສີຂຽວງາມຫຼາຍ
+kh br suea jao dork => ຂ້ອຍບໍ່ເຊື່ອເຈົ້າດອກ
+su2 der nrng => ສູ້ໆເດີ້ ນ້ອງ | ສູ້ໆເດີ້ນ້ອງ
+ohn ngern hai lw 50 phan kip der => ໂອນເງິນໃຫ້ແລ້ວ 50 ພັນກີບເດີ້
+baet mod fai dub eik => ແບັດໝົດໄຟດັບອີກ
+arn z lw khue br trb => ອ່ານແຊັດແລ້ວຄືບໍ່ຕອບ
+fak sue khao jee kup ka fe yen nae => ຝາກຊື້ເຂົ້າຈີ່ກັບກາເຟເຢັນແນ່
+yu huean sue2 br dh pai sh => ຢູ່ເຮືອນຊື່ໆບໍ່ໄດ້ໄປໃສ
+khn sun kh kup huean krn der => ຄັນຊັ້ນຂ້ອຍກັບເຮືອນກ່ອນເດີ້
+tui khuen nc tae ka y ngam khue kao => ຕຸ້ຍຂຶ້ນເນາະແຕ່ກະຍັງງາມຄືເກົ່າ
+
+# open ເ written "ay" (Frank)
+phay => ເພ
+pay => ເປ | ເປ້
+lolay => ໂລເລ
+so say => ໂຊເຊ
+thay => ເທ | ເທ້
+khrng kay => ຂອງເກ້
+khrng ae => ຂອງເອ້
+khrng aey => ຂອງເອ້
+kh pai tha lay => ຂ້ອຍໄປທະເລ
+kin ka fay => ກິນກາເຟ
+khai => ໄຂ່
+khaiy => ຂາຍ
+kh khai khrng => ຂ້ອຍຂາຍຂອງ
+ngai => ໄງ່
+ngaiy => ງ່າຍ
+khee ngai => ຂີ້ໄງ່
+ae => ເອ້
+or air => ອໍ້ແອ້
+
+# ---- from the grammar book (not yet confirmed by Frank) ----
+jao br pai br => ເຈົ້າບໍ່ໄປບໍ
+kin khao laew br => ກິນເຂົ້າແລ້ວບໍ
+lai2 der => ຫຼາຍໆ ເດີ້
+# Frank 2026-11-24: a 2 after a word = said twice (ໆ)
+thouk2 => ທຸກໆ
+# Frank 2026-11-24: the common word wins (ລຳໂພງ, loudspeaker)
+lum phong => ລຳໂພງ
+lum phoang => ລຳໂພງ
+# Frank 2026-11-24: three typed words, one Lao word or phrase
+saeng sa wang => ແສງສະຫວ່າງ
+saeng ta wen => ແສງຕາເວັນ
+# Frank 2026-11-24 (video): one long word typed as four karaoke words
+sa tha na karn => ສະຖານະການ
+sathanakarn => ສະຖານະການ
+# Frank 2026-11-24 (word recheck answers)
+pa soum => ປະຊຸມ
+pa man => ປະມານ
+sa som => ສະສົມ
+pa som => ປະສົມ | ປາສົ້ມ
+nam khong => ນ້ຳຂອງ
+ok br => ໂອເຄບໍ່
+mun khod special lery => ມັນໂຄດ special ເລີຍ
+mg ka yar hesitate laiy => ມຶງກະຢ່າ hesitate ຫຼາຍ
+# Frank 2026-11-24: thuk thaiy is ທັກທາຍ (greet); ແຕ່ລະ typed spaced or joined
+thuk thaiy => ທັກທາຍ
+taela => ແຕ່ລະ
+tae la => ແຕ່ລະ
+tae la thuer => ແຕ່ລະເທື່ອ
+ma vaeh thuk thaiy kun nae thar hao dh jer => ມາແວ່ທັກທາຍກັນແນ່ຖ້າເຮົາໄດ້ເຈິ | ມາແວທັກທາຍກັນແນ່ຖ້າເຮົາໄດ້ເຈິ
+# Frank 2026-11-24: ພິກໄທ (pepper); thai = ໄທ
+phik thai => ພິກໄທ
+phikthai => ພິກໄທ
+phick thai => ພິກໄທ
+# Frank 2026-11-24: whole-sentence context; -aih = ໄ/ໃ + ້
+khn thai => ຄົນໄທ
+kaih c taiy lw => ໃກ້ຊິຕາຍແລ້ວ
+kaih ja taiy lw => ໃກ້ຈະຕາຍແລ້ວ
+# Frank 2026-11-25: tongue twister (maih twice: ໄມ້ wood, ໄໝ້ burn); mic = ໄມ
+mic maih mai maih br => ໄມໄມ້ໃໝ່ໄໝ້ບໍ່
+fai maih => ໄຟໄໝ້
+# Frank 2026-11-25: no suggestions in the app (your own ma = ມາ split samakhom; ດົນ + ending ຕີ້ beat ດົນຕີ)
+samakhom nuk don tee => ສະມາຄົມນັກດົນຕີ
+# Frank 2026-11-25: 23 hard sentences (from Thai examples), his own typing
+# ask Frank (gives ຂ້ອຍ for kh): kh khao pai kin khao khao => ເຂົາເຂົ້າໄປກິນເຂົ້າຂາວ
+# ask Frank (gives ຂ້ອຍ for kh): kh khao pai kin khao khaow => ເຂົາເຂົ້າໄປກິນເຂົ້າຂາວ
+barn kh yu kai tae harn yu kaih => ບ້ານເຂົາຢູ່ໄກແຕ່ຮ້ານຢູ່ໃກ້
+suer toh mai sai br dh => ເສື້ອໂຕໃໝ່ໃສ່ບໍ່ໄດ້
+# ask Frank (gives ມາໆ): ma ma har mar => ມ້າມາຫາໝາ
+mah ma har mar => ມ້າມາຫາໝາ
+nam nai mor merd lw => ນ້ຳໃນໝໍ້ເໝິດແລ້ວ
+num nai mor merd lw => ນ້ຳໃນໝໍ້ເໝິດແລ້ວ
+larn sao lup yu nai hong => ຫຼານສາວຫຼັບຢູ່ໃນຫ້ອງ
+nu nee pai lung barn => ໜູໜີໄປຫຼັງບ້ານ
+yark pai thiow luangprabang => ຢາກໄປທ່ຽວຫຼວງພະບາງ
+ma har vi tha ya lai haeng sard => ມະຫາວິທະຍາໄລແຫ່ງຊາດ
+ka suang suek sar thi karn => ກະຊວງສຶກສາທິການ
+ka suang suek sar thi garn => ກະຊວງສຶກສາທິການ
+sathalanalud pasathipatai pasason lao => ສາທາລະນະລັດປະຊາທິປະໄຕປະຊາຊົນລາວ
+khuam sumphun lawarng pathed => ຄວາມສຳພັນລະຫວ່າງປະເທດ
+hong mor => ໂຮງໝໍ
+pai sai ma => ໄປໃສມາ
+kin kh la wa => ກິນເຂົ້າລະຫວາ
+kin khao la wa => ກິນເຂົ້າລະຫວາ
+br pen y drk => ບໍ່ເປັນຫຍັງດອກ
+thae wa => ແທ້ຫວາ
+thae br => ແທ້ບໍ | ແທ້ບໍ່
+dw krn der => ດຽວກ່ອນເດີ້
+mue eun me pasoum online trn kao mong => ມື້ອື່ນມີປະຊຸມonlineຕອນເກົ້າໂມງ
+mue eun me pasoum online trn gao mong => ມື້ອື່ນມີປະຊຸມonlineຕອນເກົ້າໂມງ
+song file hai nae => ສົ່ງfileໃຫ້ແນ່
+song file haih nae => ສົ່ງfileໃຫ້ແນ່
+sue khai sam nuay gai song toh => ຊື້ໄຂ່ສາມໜ່ວຍໄກ່ສອງໂຕ
+# ask Frank (gives ໄກ for kai): sue khai sam nuay kai song tua => ຊື້ໄຂ່ສາມໜ່ວຍໄກ່ສອງຕົວ | ຊື້ໄຂ່ສາມໜ່ວຍໄກ່ສອງໂຕ
+thouk2 mue => ທຸກໆມື້
+thae br? => ແທ້ບໍ? | ແທ້ບໍ່?
+computer => computer
+application => application
+mue laeng thar fon br tok ja thaiy content yu talard mued => ມື້ແລງຖ້າຝົນບໍ່ຕົກຈະຖ່າຍ content ຢູ່ຕະຫຼາດມືດ
+# Frank 2026-11-25: a word starting with plain t (no h) is ຕ; t alone is ທີ່ / ທີ
+tam jai => ຕາມໃຈ
+tor pai => ຕໍ່ໄປ
+tam => ຕາມ
+tuk => ຕຶກ | ຕຸກ
+# Frank 2026-11-25: the same for p: plain p is ປ, ph is ພ / ຜ
+pak lao => ປາກລາວ
+pai phob kun => ໄປພົບກັນ
+pung => ປຸງ
+# Frank 2026-11-25: j = ຈະ by context; d alone = ດີ or ໂດຍ (lazy typing)
+kl j pai => ກຳລັງຈະໄປ
+d lai => ດີຫຼາຍ
+bor d => ບໍ່ດີ
+d karn => ໂດຍການ
+doi saphor => ໂດຍສະເພາະ
+d saphor => ໂດຍສະເພາະ
+d sa phor => ໂດຍສະເພາະ
+saphor => ສະເພາະ
+# Frank 2026-11-25: ມີບໍ່ is a question at the end; before a verb it's ມິບໍ່ (after a person)
+mi br => ມີບໍ່
+mi br mi => ມີບໍ່ມີ
+mi br pai => ມິບໍ່ໄປ
+jao mi br pai => ເຈົ້າມິບໍ່ໄປ
+mung mi br kin => ມຶງມິບໍ່ກິນ
+j mi ngern => ຈະມີເງິນ
+mi ngern br => ມີເງິນບໍ່
+# Frank's Lao rules check (2026-11-26, Vte9 Life reels)
+kh khit wa fon c tok => ຂ້ອຍຄິດວ່າຝົນຊິຕົກ
+kh pai saih nee lw => ຂ້ອຍໄປໄຊ້ໜີ້ແລ້ວ
+kh lin internet => ຂ້ອຍຫຼິ້ນ internet
+khao lar sud => ຂ່າວຫຼ້າສຸດ
+lek ti 15 => ເລກທີ 15
+ao pha hom hai nae => ເອົາຜ້າຫົ່ມໃຫ້ແນ່
+khuean fai fa => ເຂື່ອນໄຟຟ້າ
+un ni kor dh => ອັນນີ້ກໍໄດ້
+kt der => ຂໍໂທດເດີ້
+kh bh => ຂ້ອຍບໍ່ຮູ້
+ngam terp => ງາມເຕີບ
+kh pai india duean nar => ຂ້ອຍໄປອິນເດຍເດືອນໜ້າ
+song file hai kh nai facebook nae => ສົ່ງ file ໃຫ້ຂ້ອຍໃນ facebook ແນ່
+sapharb karn ngern br khorng toh parn dh => ສະພາບການເງິນບໍ່ຄ່ອງໂຕປານໃດ
+# Frank 2026-11-26: khorng (or + ng) is ອ, khong is ົ
+br khorng => ບໍ່ຄ່ອງ
+kh khong j pai => ຂ້ອຍຄົງຈະໄປ
+song khon => ສອງຄົນ
+# Frank 2026-11-26
+teh barn => ເຕະບານ
+wun t 12 => ວັນທີ 12
+perd eik yu haeng dh? => ເປີດອີກຢູ່ແຫ່ງໃດ?
+kh mi haeng => ຂ້ອຍມີແຮງ
+# Frank 2026-11-28: y at the end of a sentence is usually ຫຍັງ (a question)
+jao kin y => ເຈົ້າກິນຫຍັງ
+kin y => ກິນຫຍັງ
+jao j kin y? => ເຈົ້າຈະກິນຫຍັງ?
+jao h y => ເຈົ້າເຮັດຫຍັງ
+kin khao lw y => ກິນເຂົ້າແລ້ວຍັງ
+y br hu => ຍັງບໍ່ຮູ້
+# Frank 2026-12-02: ບໍ right after ແລ້ວ, ບໍ່ elsewhere
+kin khao lw br? => ກິນເຂົ້າແລ້ວບໍ?
+mun d thae lw br? => ມັນດີແທ້ແລ້ວບໍ?
+jao khery kin br? => ເຈົ້າເຄີຍກິນບໍ່?

@@ -1,0 +1,83 @@
+# English grammar check (--dev-english). "typed => fixed"; "=" means it must stay as typed.
+# Fixed mistakes
+I could of done it => I could have done it
+you should of told me => you should have told me
+we would not of known => we would not have known
+you could of course try => =
+in the other hand it is cheap => on the other hand it is cheap
+this one is more better => this one is better
+they love each others => they love each other
+he don't know => he doesn't know
+they doesn't care => they don't care
+she are my friend => she is my friend
+they was late => they were late
+you is right => you are right
+# she go → she goes
+she go to school every day => she goes to school every day
+he want to eat => he wants to eat
+it seem fine => it seems fine
+my mom study English => =
+does she go to school => =
+let it go => =
+can he come with us => =
+you and he go first => =
+she try her best => she tries her best
+he watch movies at night => he watches movies at night
+# a / an
+I waited a hour => I waited an hour
+she ate a apple => she ate an apple
+it was an car => it was a car
+he is an university student => he is a university student
+it is a honest mistake => it is an honest mistake
+I have an one dollar coin => I have a one dollar coin
+we saw a elephant => we saw an elephant
+I need a umbrella => I need an umbrella
+a user can log in => =
+an FBI agent => =
+# words that sound alike
+their is a problem => there is a problem
+I like there house => I like their house
+it is more then enough => it is more than enough
+I ate to much => I ate too much
+I want to go too => =
+I want to go to school => =
+its a good idea => it's a good idea
+the dog wagged its tail => =
+your welcome => you're welcome
+your car is nice => =
+I don't know weather or not => I don't know whether or not
+the weather is nice today => =
+it is quiet good => it is quite good
+then we went home => =
+better than ever => =
+# things that are fine stay fine
+I think there is a cat here => =
+they're coming tomorrow => =
+I bought their car => =
+we went there yesterday => =
+is it your phone => =
+then you go home => =
+they put it there for me => =
+it is too hot => =
+I have to go now => =
+I like their house => =
+he wants to eat => =
+it is an hour away => =
+I need you to come here => =
+can you hear me => =
+its time to go => it's time to go
+there car is red => their car is red
+I lost my peace of paper => I lost my piece of paper
+its own fault => =
+its not fair => it's not fair
+# past tense with a time in the past
+I go there yesterday => I went there yesterday
+yesterday she eat rice => yesterday she ate rice
+we play football last week => we played football last week
+he study hard last year => he studied hard last year
+they is happy yesterday => they were happy yesterday
+I stop smoking two years ago => I stopped smoking two years ago
+did you go there yesterday => =
+I will go tomorrow => =
+I go there every day => =
+I went there yesterday => =

@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Also run on .NET 9/10 if 8 isn't installed. -->
+    <RollForward>Major</RollForward>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>PredictiveText</AssemblyName>
+    <RootNamespace>PredictiveText</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- -p:UiAccess=true: may draw above Start/Search. Windows only runs it signed (trusted) and from Program Files. -->
+    <ApplicationManifest Condition="'$(UiAccess)' == 'true'">app.uiaccess.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Version>0.38.51</Version>
+    <InformationalVersion>0.38.51-beta</InformationalVersion>
+    <Product>ຄໍານໍາ - Lao Predictive Text</Product>
+    <StartupObject>PredictiveText.Program</StartupObject>
+    <TieredPGO>true</TieredPGO>
+    <!-- MappedLexicon reads the word lists straight from a memory-mapped file. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- WPF needs the per-monitor DPI setting in the manifest; the WinForms hint doesn't apply. -->
+    <NoWarn>WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Give unused memory back to Windows sooner (0-9; 7 measured ~15% less memory, same speed). -->
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- English/Thai/Lao word knowledge, made with the dev-lexicon command from the Leipzig Corpora Collection (CC BY). -->
+    <EmbeddedResource Include="Lexicon\*.tsv.gz" />
+    <!-- What Frank taught in Settings (tools\make-lao-teachings.py): every install starts with it. -->
+    <EmbeddedResource Include="Lexicon\lao-teachings.json" />
+    <!-- Real Lao words (Google language-resources, Apache-2.0; MOPT Lao dictionary, MIT): tools\make-lao-dictionary.py -->
+    <EmbeddedResource Include="Lexicon\lao-dictionary.txt.gz" />
+    <!-- Real Thai words (PyThaiNLP words_th.txt, CC0): tools\make-thai-dictionary.py -->
+    <EmbeddedResource Include="Lexicon\thai-dictionary.txt.gz" />
+    <!-- English → Lao for the app's windows (Ui\Localizer.cs); edit it to fix any Lao wording. -->
+    <EmbeddedResource Include="Ui\lao-ui.tsv" />
+    <!-- Frank's learned words (used 2+ times), so a new install starts with them: tools\make-starter-words.py -->
+    <EmbeddedResource Include="Lexicon\starter-words.json.gz" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The ຄຳ|ນຳ wordmark (tools\make-icon.ps1), for light and dark windows. -->
+    <Resource Include="Ui\wordmark-light.png" />
+    <!-- Noto Sans Lao (SIL Open Font License 1.1, notice inside the font files) for every Lao letter in the app. -->
+    <Resource Include="Ui\fonts\NotoSansLao-*.ttf" />
+    <Resource Include="Ui\wordmark-dark.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="12.58.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.13" />
+  </ItemGroup>
+
+</Project>

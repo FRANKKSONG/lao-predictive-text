@@ -1,0 +1,106 @@
+<Window x:Class="PredictiveText.Setup.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ຄໍານໍາ - Lao Predictive Text Setup" Width="600" Height="600" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True"
+        FontFamily="{StaticResource TextFont}" Foreground="{DynamicResource TextPrimary}"
+        TextOptions.TextFormattingMode="Ideal">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" GlassFrameThickness="-1" ResizeBorderThickness="0" UseAeroCaptionButtons="True"/>
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="CaptionText" Text="ຄໍານໍາ - Lao Predictive Text Setup" FontSize="12" Margin="18,0,0,0" VerticalAlignment="Center"/>
+
+        <!-- Header shared by every page -->
+        <Grid Grid.Row="1" Margin="32,12,32,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <DockPanel>
+                <Image x:Name="Logo" DockPanel.Dock="Left" Width="56" Height="56" Margin="0,0,18,0"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="Heading" FontFamily="{StaticResource DisplayFont}" FontSize="24" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="SubHeading" Style="{StaticResource CardDesc}" FontSize="13"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Install -->
+            <StackPanel x:Name="InstallPage" Grid.Row="1" Margin="0,22,0,0">
+                <TextBlock Style="{StaticResource CardTitle}" Foreground="{DynamicResource TextSecondary}"
+                           Text="Word suggestions and inline completion in every app, in English, Thai and Lao. It learns from how you write and keeps everything on this PC."/>
+                <Border Style="{StaticResource Card}" Margin="0,18,0,4" MinHeight="60">
+                    <DockPanel>
+                        <CheckBox x:Name="StartupToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Start with Windows"/>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="Runs hidden in the background"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" MinHeight="60">
+                    <DockPanel>
+                        <CheckBox x:Name="OpenToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="True"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Open settings when done"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" MinHeight="60">
+                    <DockPanel>
+                        <CheckBox x:Name="StartMenuToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                            <TextBlock x:Name="StartTitle" Style="{StaticResource CardTitle}" Text="Start menu support (optional)"/>
+                            <TextBlock x:Name="StartDesc" Style="{StaticResource CardDesc}" TextWrapping="Wrap"
+                                       Text="Suggestions also above Start, Search and admin apps. Trusts this app's certificate on this PC."/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Uninstall -->
+            <StackPanel x:Name="UninstallPage" Grid.Row="1" Margin="0,22,0,0" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource CardTitle}" Foreground="{DynamicResource TextSecondary}"
+                           Text="This stops Predictive Text and removes it from this PC."/>
+                <Border Style="{StaticResource Card}" Margin="0,18,0,0" MinHeight="60">
+                    <CheckBox x:Name="DeleteDataBox" VerticalAlignment="Center">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Also delete my learned words and settings"/>
+                            <TextBlock Style="{StaticResource CardDesc}" Text="Leave this off to keep them for a later reinstall"/>
+                        </StackPanel>
+                    </CheckBox>
+                </Border>
+            </StackPanel>
+
+            <!-- Working / done -->
+            <StackPanel x:Name="DonePage" Grid.Row="1" Margin="0,40,0,0" Visibility="Collapsed" HorizontalAlignment="Center">
+                <Grid Width="56" Height="56" HorizontalAlignment="Center">
+                    <Ellipse x:Name="DoneCircle" Fill="{DynamicResource Accent}"/>
+                    <TextBlock x:Name="DoneGlyph" Text="&#xE73E;" FontFamily="{StaticResource IconFont}" FontSize="24"
+                               Foreground="{DynamicResource OnAccent}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock x:Name="DoneText" FontSize="16" FontWeight="SemiBold" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="DoneDetail" Style="{StaticResource CardDesc}" FontSize="13" Margin="0,6,0,0" HorizontalAlignment="Center"
+                           TextAlignment="Center" MaxWidth="420"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="{DynamicResource CardFill}" BorderBrush="{DynamicResource CardStroke}" BorderThickness="0,1,0,0" Padding="32,18">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="SecondaryButton" Content="Cancel" MinWidth="110" Click="Secondary_Click"/>
+                    <Button x:Name="PrimaryButton" Style="{StaticResource AccentButton}" Content="Install" MinWidth="110" Margin="8,0,0,0" Click="Primary_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="FooterText" Style="{StaticResource CardDesc}" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,0,16,0"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

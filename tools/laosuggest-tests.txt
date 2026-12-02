@@ -1,0 +1,43 @@
+# Lao word suggestions (typed directly in Lao): "typed => first, second" = the bar starts with these, in order;
+# "|word => next" = the next-word guesses after that word; "!word" = must not appear.
+# Run: PredictiveText.exe --dev-suggest out.txt --test=tools\laosuggest-tests.txt   (blank model + built-in words)
+
+# Frank: ວຸ້ → ວຸ້ນ, then ວຸ້ນວາຍ
+ວຸ້ => ວຸ້ນ, ວຸ້ນວາຍ, !ວຸ້ງ, !ວຸ້ມ
+|ວຸ້ນ => ວາຍ
+
+# real everyday words first, never made-up joins of word pieces
+ກິ => ກິນ, !ກິພີ, !ກິຈະ
+ຄວາ => ຄວາມ, !ຄວາກົດດັນ
+ໂທ => ໂທລະສັບ, !ໂທບຸນ
+ຂອບ => ຂອບໃຈ
+ສະບ => ສະບາຍ, ສະບາຍດີ
+ເຂົ້ => ເຂົ້າ
+ຂ້ອ => ຂ້ອຍ
+ແມ່ => !ແມ່ນ້
+|ຂອບ => ໃຈ
+|ສະບາຍ => ດີ
+|ຄວາມ => !ສະ
+# Thai: real words first; pieces and misspellings from the web text never (PyThaiNLP word list)
+สวั  =>  สวัสดี, !สวัฟ
+อย  =>  อยู่, อย่าง, อยาก, !อยเลอ, !อยเอ, !อยแบน
+ขอบ  =>  !ขอบของ
+อร  =>  !อร์, !อร์ด
+ไม่  =>  ไม่มี
+ค่  =>  ค่ะ
+# Frank: Lao has no spaces between words, so suggest across words like Thai ("~" = a run typed without spaces)
+~ສະບາຍດີທຸກ => ທຸກຄົນ
+~ສະບາຍດີທຸ => ທຸກ
+~ຂອບໃຈ => ຂອບໃຈຫຼາຍ
+~ກິນເຂົ້າ => !ກິນເຂົ້າ
+# Frank: a Lao word is mostly 2+ syllables, so after a word offer whole words/phrases, not a half (ສະບາຍດີທຸກ)
+~ສະບາຍດີ => ສະບາຍດີທຸກຄົນ
+~ເປັນ => ເປັນແນວໃດ, ເປັນຈັ່ງໃດ, ເປັນແບບນີ້
+~ກິໂລ => ກິໂລແມັດ
+|ເປັນ => ແນວໃດ, ຈັ່ງໃດ, ແບບນີ້
+# Frank: karaoke words read together, with the words before them ("^typed so far|word being typed")
+^sah |jai => ສະໃຈ
+^lom hai | => ລົມຫາຍໃຈ
+^lom hai |jai => ລົມຫາຍໃຈ
+^sa bai | => ສະບາຍດີ
+^see you | => !ສີ

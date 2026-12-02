@@ -1,0 +1,320 @@
+# English text<TAB>Lao text, one per line. The app shows the Lao when Settings → General → App language is ລາວ.
+# Fix any line here and rebuild (tools\build.ps1). Lines starting with # are notes. Keep the English exactly as in the app.
+General	ທົ່ວໄປ
+Languages	ພາສາ
+Appearance	ໜ້າຕາ
+Snippets	ຂໍ້ຄວາມດ່ວນ
+Learned words	ຄຳທີ່ຮຽນຮູ້ແລ້ວ
+Lao words	ຄຳລາວ
+About	ກ່ຽວກັບ
+Report a problem	ລາຍງານບັນຫາ
+Predictive text	ແນະນຳຄຳອັດຕະໂນມັດ
+Suggest words while you type in any app	ແນະນຳຄຳໃນຂະນະທີ່ທ່ານພິມ ໃນທຸກແອັບ
+Start with Windows	ເປີດພ້ອມ Windows
+Runs quietly in the background when you sign in	ເຮັດວຽກຢູ່ເບື້ອງຫຼັງແບບງຽບໆ ເມື່ອທ່ານເຂົ້າສູ່ລະບົບ
+Show icon in the system tray	ສະແດງໄອຄອນໃນຖາດລະບົບ
+When off it runs hidden. Open ຄໍານໍາ from Start to get back here.	ເມື່ອປິດ ມັນຈະເຮັດວຽກແບບເຊື່ອງໄວ້. ເປີດ ຄໍານໍາ ຈາກ Start ເພື່ອກັບມາໜ້ານີ້.
+App language	ພາສາຂອງແອັບ
+The language of these settings and the welcome screen	ພາສາຂອງໜ້າການຕັ້ງຄ່າ ແລະ ໜ້າຕ້ອນຮັບ
+Show the welcome screen again	ສະແດງໜ້າຕ້ອນຮັບອີກຄັ້ງ
+Choose your languages and see how it works	ເລືອກພາສາຂອງທ່ານ ແລະ ເບິ່ງວິທີໃຊ້ງານ
+Open	ເປີດ
+Typing	ການພິມ
+Below text	ໃຕ້ຂໍ້ຄວາມ
+Above text	ເທິງຂໍ້ຄວາມ
+Suggestion bar position	ຕຳແໜ່ງແຖບແນະນຳ
+Ghost text	ຕົວໜັງສືຈາງ
+Typed in	ພິມໃສ່ໃຫ້
+Off	ປິດ
+On	ເປີດ
+Inline completion	ຕື່ມຄຳໃນແຖວ
+The rest of the word after the cursor. Ghost text: drawn in grey on top of the app. Typed in: the app writes it itself, selected. Off: only the suggestion bar.	ສ່ວນທີ່ເຫຼືອຂອງຄຳຫຼັງຕົວກະພິບ. ຕົວໜັງສືຈາງ: ແຕ້ມເປັນສີເທົາທັບເທິງແອັບ. ພິມໃສ່ໃຫ້: ແອັບຂຽນໃຫ້ເອງ ແລະ ເລືອກໄວ້. ປິດ: ມີແຕ່ແຖບແນະນຳ.
+→ or ↓	→ ຫຼື ↓
+Finish the word with	ຮັບຄຳດ້ວຍປຸ່ມ
+The key that keeps the grey rest of the word. ↓ works when the suggestion bar is above the text (below it, ↓ moves into the bar).	ປຸ່ມທີ່ຮັບເອົາສ່ວນທີ່ເຫຼືອສີເທົາຂອງຄຳ. ↓ ໃຊ້ໄດ້ເມື່ອແຖບແນະນຳຢູ່ເທິງຂໍ້ຄວາມ (ຖ້າແຖບຢູ່ລຸ່ມ, ↓ ຈະເຂົ້າໄປໃນແຖບ).
+Grey selection color	ສີເລືອກເປັນສີເທົາ
+With Typed in: the typed-in rest of the word looks faded, so you can tell it isn't yours yet (a light layer over it, in every app, browsers too), and the Windows selection color turns grey. Your old color comes back when the app quits.	ເມື່ອໃຊ້ ພິມໃສ່ໃຫ້: ສ່ວນທີ່ແອັບພິມໃສ່ໃຫ້ຈະເບິ່ງຈາງລົງ ເພື່ອໃຫ້ຮູ້ວ່າຍັງບໍ່ແມ່ນຂອງທ່ານ (ມີຊັ້ນບາງໆທັບໄວ້ ໃນທຸກແອັບ ລວມທັງບຣາວເຊີ), ແລະ ສີເລືອກຂອງ Windows ຈະເປັນສີເທົາ. ສີເດີມຈະກັບມາເມື່ອປິດແອັບ.
+Predict the next word	ເດົາຄຳຕໍ່ໄປ
+After a space (or a picked Thai/Lao word), guess what usually comes next. Each language can be turned off in Languages	ຫຼັງຍະຫວ່າງ (ຫຼື ຫຼັງເລືອກຄຳໄທ/ລາວ) ຈະເດົາຄຳທີ່ມັກຕາມມາ. ປິດແຕ່ລະພາສາໄດ້ຢູ່ໜ້າ ພາສາ
+Suggestions when you click a word	ແນະນຳເມື່ອຄລິກໃສ່ຄຳ
+Click or arrow onto a word and the bar offers its fixes (English spelling, Lao tones, karaoke in Lao). Off: the bar only shows while you type, so it never covers text you're reading or editing. Selecting text still offers to rewrite it	ຄລິກ ຫຼື ໃຊ້ລູກສອນໄປໃສ່ຄຳ ແລ້ວແຖບຈະສະເໜີວິທີແກ້ (ການສະກົດອັງກິດ, ວັນນະຍຸດລາວ, ຄາລາໂອເກະເປັນລາວ). ປິດ: ແຖບຈະສະແດງແຕ່ຕອນທີ່ທ່ານພິມ ຈຶ່ງບໍ່ບັງຂໍ້ຄວາມທີ່ທ່ານກຳລັງອ່ານ ຫຼື ແກ້ໄຂ. ການເລືອກຂໍ້ຄວາມຍັງສະເໜີໃຫ້ຂຽນຄືນໄດ້
+Number of suggestions	ຈຳນວນຄຳແນະນຳ
+Privacy	ຄວາມເປັນສ່ວນຕົວ
+Pause in fullscreen apps and games	ຢຸດໃນແອັບເຕັມຈໍ ແລະ ເກມ
+Password boxes are always skipped	ຂ້າມຊ່ອງລະຫັດຜ່ານສະເໝີ
+Ignored apps	ແອັບທີ່ຍົກເວັ້ນ
+It never shows or learns anything in these apps	ຈະບໍ່ສະແດງ ຫຼື ຮຽນຮູ້ຫຍັງເລີຍໃນແອັບເຫຼົ່ານີ້
+Remove	ລຶບອອກ
+App name, e.g. Discord	ຊື່ແອັບ ເຊັ່ນ Discord
+Add	ເພີ່ມ
+Browse…	ເລືອກ…
+Each language on its own. Next word and the grey inline word also need their switches in General to be on.	ແຕ່ລະພາສາຕັ້ງແຍກກັນ. ຄຳຕໍ່ໄປ ແລະ ຄຳສີເທົາໃນແຖວ ຕ້ອງເປີດສະວິດຢູ່ໜ້າ ທົ່ວໄປ ນຳ.
+English	ອັງກິດ
+Word suggestions	ແນະນຳຄຳ
+Words that finish what you are typing (prob → probably)	ຄຳທີ່ຕໍ່ສິ່ງທີ່ທ່ານກຳລັງພິມໃຫ້ຈົບ (prob → probably)
+Next word	ຄຳຕໍ່ໄປ
+After a word, what usually comes next (thank → you)	ຫຼັງຄຳໜຶ່ງ ຄຳທີ່ມັກຕາມມາ (thank → you)
+Grey inline word	ຄຳສີເທົາໃນແຖວ
+The rest of the word drawn in grey where you type (tomor → row)	ສ່ວນທີ່ເຫຼືອຂອງຄຳ ສະແດງເປັນສີເທົາບ່ອນທີ່ທ່ານພິມ (tomor → row)
+Offer to fix the sentence	ສະເໜີແກ້ປະໂຫຍກ
+When it spots spelling or grammar mistakes, the bar shows each fix (could of → could have) to pick one by one, or all at once	ເມື່ອພົບຄຳສະກົດຜິດ ຫຼື ໄວຍາກອນຜິດ ແຖບຈະສະແດງແຕ່ລະຈຸດທີ່ຈະແກ້ (could of → could have) ໃຫ້ເລືອກແກ້ເທື່ອລະອັນ ຫຼື ແກ້ທັງໝົດ
+English spelling	ການສະກົດຄຳພາສາອັງກິດ
+British (colour, organise) or American (color, organize)	ແບບອັງກິດ (colour, organise) ຫຼື ແບບອາເມລິກາ (color, organize)
+British	ອັງກິດ
+American	ອາເມລິກາ
+ไทย · Thai	ไทย · ໄທ
+Words that finish what you are typing (สวัส → สวัสดี)	ຄຳທີ່ຕໍ່ສິ່ງທີ່ທ່ານກຳລັງພິມໃຫ້ຈົບ (สวัส → สวัสดี)
+After a word, what usually comes next (ขอบคุณ → ครับ)	ຫຼັງຄຳໜຶ່ງ ຄຳທີ່ມັກຕາມມາ (ขอบคุณ → ครับ)
+The rest of the word drawn in grey where you type (ขอบ → คุณ)	ສ່ວນທີ່ເຫຼືອຂອງຄຳ ສະແດງເປັນສີເທົາບ່ອນທີ່ທ່ານພິມ (ขอบ → คุณ)
+ລາວ · Lao	ລາວ
+Words that finish what you are typing (ວຸ້ → ວຸ້ນ)	ຄຳທີ່ຕໍ່ສິ່ງທີ່ທ່ານກຳລັງພິມໃຫ້ຈົບ (ວຸ້ → ວຸ້ນ)
+After a word, what usually comes next (ວຸ້ນ → ວາຍ)	ຫຼັງຄຳໜຶ່ງ ຄຳທີ່ມັກຕາມມາ (ວຸ້ນ → ວາຍ)
+The rest of the word drawn in grey where you type (ສະບາ → ຍດີ)	ສ່ວນທີ່ເຫຼືອຂອງຄຳ ສະແດງເປັນສີເທົາບ່ອນທີ່ທ່ານພິມ (ສະບາ → ຍດີ)
+Karaoke to Lao	ຄາລາໂອເກະເປັນລາວ
+Type Lao in English letters (khob jai lai lai): the bar offers each word in Lao with every tone; select a sentence to rewrite it all (ຂອບໃຈຫຼາຍໆ)	ພິມລາວດ້ວຍຕົວອັກສອນອັງກິດ (khob jai lai lai): ແຖບຈະສະເໜີແຕ່ລະຄຳເປັນພາສາລາວພ້ອມທຸກວັນນະຍຸດ; ເລືອກທັງປະໂຫຍກເພື່ອປ່ຽນທັງໝົດ (ຂອບໃຈຫຼາຍໆ)
+Check Lao spelling	ກວດການສະກົດຄຳລາວ
+Finds spelling mistakes in Lao (ໃ/ໄ, tone marks, ຫນ → ໜ, letters typed in pieces, common misspellings, spacing) by the official textbook rules; the last item in the bar fixes them	ຊອກຫາຄຳສະກົດຜິດໃນພາສາລາວ (ໃ/ໄ, ວັນນະຍຸດ, ຫນ → ໜ, ຕົວອັກສອນທີ່ພິມແຍກກັນ, ຄຳທີ່ມັກສະກົດຜິດ, ການເວັ້ນຍະຫວ່າງ) ຕາມຫຼັກໄວຍາກອນທາງການ; ລາຍການສຸດທ້າຍໃນແຖບຈະແກ້ໃຫ້
+Fix ໄ → ໃ as you type	ແກ້ ໄ → ໃ ໃນຂະນະພິມ
+The everyday ໃ words get ໃ right away when typed with ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). Change one back by hand and it stays as you typed it. Words that are right with ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) are never touched	ຄຳທີ່ໃຊ້ ໃ ປະຈຳ ຈະປ່ຽນເປັນ ໃ ທັນທີ ເມື່ອພິມດ້ວຍ ໄ: ໃຈ ໃນ ໃຊ້ ໃສ່ ໃດ ໃຜ ໃກ້ ໃຫ້ ໃຫຍ່ ໃໝ່ ໃບ (ໄຈ → ໃຈ). ຖ້າທ່ານປ່ຽນກັບຄືນເອງ ມັນຈະຄົງໄວ້ຕາມທີ່ທ່ານພິມ. ຄຳທີ່ຖືກກັບ ໄ (ໄດ້, ໄຂ່, ໄຫຼ, ຮ້ອງໄຫ້) ຈະບໍ່ຖືກແຕະຕ້ອງ
+Preview	ຕົວຢ່າງ
+Acrylic	ອາຄຣິລິກ
+Blur	ມົວ
+Solid	ທຶບ
+Material	ວັດສະດຸ
+Acrylic is frosted like Windows menus, Blur is clear glass	ອາຄຣິລິກ ເປັນແກ້ວຝ້າຄືເມນູ Windows, ມົວ ເປັນແກ້ວໃສ
+Auto	ອັດຕະໂນມັດ
+Light	ແຈ້ງ
+Dark	ມືດ
+Light or dark	ແຈ້ງ ຫຼື ມືດ
+Auto follows your Windows setting	ອັດຕະໂນມັດ ຈະຕາມການຕັ້ງຄ່າ Windows
+Tint color	ສີຍ້ອມ
+The color laid over the glass	ສີທີ່ທັບເທິງແກ້ວ
+Windows default	ຄ່າເລີ່ມຕົ້ນ Windows
+Graphite	ແກຣໄຟທ໌
+Midnight	ກາງຄືນ
+Navy	ກົມທ່າ
+Forest	ປ່າໄມ້
+Wine	ແວງ
+Lavender	ລາເວັນເດີ
+Mint	ມິ້ນ
+Tint opacity	ຄວາມທຶບຂອງສີ
+Lower shows more of the glass	ຕ່ຳລົງ ຈະເຫັນແກ້ວຫຼາຍຂຶ້ນ
+Accent color	ສີເນັ້ນ
+The little bar under the picked suggestion	ຂີດນ້ອຍໃຕ້ຄຳແນະນຳທີ່ເລືອກ
+Windows accent	ສີເນັ້ນຂອງ Windows
+ຄໍານໍາ brass	ສີທອງເຫຼືອງ ຄໍານໍາ
+Antique gold	ສີທອງບູຮານ
+Square	ສີ່ຫຼ່ຽມ
+Small	ມົນໜ້ອຍ
+Round	ມົນ
+Corners	ມຸມ
+Compact	ແໜ້ນ
+Standard	ມາດຕະຖານ
+Roomy	ກວ້າງ
+Spacing	ໄລຍະຫ່າງ
+How much room around each suggestion	ພື້ນທີ່ອ້ອມແຕ່ລະຄຳແນະນຳ
+Distance from the text	ໄລຍະຫ່າງຈາກຂໍ້ຄວາມ
+Gap between the line you're typing and the suggestion bar	ຊ່ອງວ່າງລະຫວ່າງແຖວທີ່ທ່ານພິມ ແລະ ແຖບແນະນຳ
+None	ບໍ່ມີ
+Soft	ອ່ອນ
+Shadow	ເງົາ
+Soft is a light shadow that stays off your text; Windows is the system's bigger one	ອ່ອນ ແມ່ນເງົາບາງໆ ທີ່ບໍ່ທັບຂໍ້ຄວາມ; Windows ແມ່ນເງົາໃຫຍ່ຂອງລະບົບ
+Text size	ຂະໜາດຕົວໜັງສື
+Inline completion strength	ຄວາມເຂັ້ມຂອງຄຳໃນແຖວ
+How visible the grey rest-of-word is	ສ່ວນທີ່ເຫຼືອສີເທົາຈະເຫັນໄດ້ຊັດປານໃດ
+Show the key hint	ສະແດງຄຳແນະນຳປຸ່ມ
+The small arrow box after the grey completion	ກ່ອງລູກສອນນ້ອຍຫຼັງຄຳສີເທົາ
+Type a trigger, pick the suggestion, and the full text is filled in	ພິມຄຳກະຕຸ້ນ, ເລືອກຄຳແນະນຳ, ແລ້ວຂໍ້ຄວາມເຕັມຈະຖືກຕື່ມໃສ່ໃຫ້
+Use {date}, {time} or {clipboard} anywhere in the text. Press Enter in the text box for a new line.	ໃຊ້ {date}, {time} ຫຼື {clipboard} ບ່ອນໃດກໍໄດ້ໃນຂໍ້ຄວາມ. ກົດ Enter ໃນກ່ອງ ເພື່ອຂຶ້ນແຖວໃໝ່.
+Trigger	ຄຳກະຕຸ້ນ
+Text	ຂໍ້ຄວາມ
+Text to fill in	ຂໍ້ຄວາມທີ່ຈະຕື່ມ
+Delete	ລຶບ
+Add snippet	ເພີ່ມຂໍ້ຄວາມດ່ວນ
+Two separate helpers, both optional: an online one (uses your Claude / Jev keys, needs internet) and a local one that runs on this PC (uses about 1 GB of memory).	ມີຕົວຊ່ວຍສອງຢ່າງແຍກກັນ ແລະ ບໍ່ບັງຄັບທັງສອງ: ແບບອອນລາຍ (ໃຊ້ກະແຈ Claude / Jev ຂອງທ່ານ, ຕ້ອງມີອິນເຕີເນັດ) ແລະ ແບບໃນເຄື່ອງ ທີ່ເຮັດວຽກໃນ PC ນີ້ (ໃຊ້ໜ່ວຍຄວາມຈຳປະມານ 1 GB).
+Online · Claude and Jev	ອອນລາຍ · Claude ແລະ Jev
+Learn online with Claude / Jev	ຮຽນຮູ້ອອນລາຍກັບ Claude / Jev
+While you type karaoke Lao, an online model ranks the Lao options by how sure it is (its pick is marked ✦), and Claude learns from the words you pick: other spellings and words that go together, saved into your Lao words. Only when you're online; offline it all works on this PC as before. Sent: only the karaoke word, its Lao options and the few words before it. Never English text, password boxes or ignored apps. Uses your own API keys (billed to your accounts; Claude Pro / ChatGPT Plus / Gemini plans don't include API use).	ໃນຂະນະທີ່ທ່ານພິມຄາລາໂອເກະລາວ ໂມເດວອອນລາຍຈະຈັດອັນດັບຄຳລາວຕາມຄວາມໝັ້ນໃຈ (ຄຳທີ່ມັນເລືອກມີເຄື່ອງໝາຍ ✦), ແລະ Claude ຈະຮຽນຮູ້ຈາກຄຳທີ່ທ່ານເລືອກ: ການສະກົດອື່ນໆ ແລະ ຄຳທີ່ໄປນຳກັນ ບັນທຶກໄວ້ໃນຄຳລາວຂອງທ່ານ. ສະເພາະຕອນອອນລາຍ; ຕອນອອບລາຍ ທຸກຢ່າງເຮັດວຽກໃນ PC ນີ້ຄືເກົ່າ. ສິ່ງທີ່ສົ່ງໄປ: ສະເພາະຄຳຄາລາໂອເກະ, ຄຳລາວທີ່ເປັນໄປໄດ້ ແລະ ສອງສາມຄຳກ່ອນໜ້າ. ບໍ່ສົ່ງຂໍ້ຄວາມອັງກິດ, ຊ່ອງລະຫັດຜ່ານ ຫຼື ແອັບທີ່ຍົກເວັ້ນ. ໃຊ້ກະແຈ API ຂອງທ່ານເອງ (ຄິດເງິນຈາກບັນຊີຂອງທ່ານ; ແພັກເກດ Claude Pro / ChatGPT Plus / Gemini ບໍ່ລວມການໃຊ້ API).
+Claude API key	ກະແຈ API ຂອງ Claude
+From console.anthropic.com → API keys. Stored encrypted for your Windows account.	ຈາກ console.anthropic.com → API keys. ເກັບໄວ້ແບບເຂົ້າລະຫັດ ສຳລັບບັນຊີ Windows ຂອງທ່ານ.
+Save	ບັນທຶກ
+Jev API key	ກະແຈ API ຂອງ Jev
+From console.typesafe.ai (TypeSafe AI). Stored encrypted for your Windows account.	ຈາກ console.typesafe.ai (TypeSafe AI). ເກັບໄວ້ແບບເຂົ້າລະຫັດ ສຳລັບບັນຊີ Windows ຂອງທ່ານ.
+Ranking with	ຈັດອັນດັບດ້ວຍ
+Fastest and cheapest (about $0.00004 a word)	ໄວ ແລະ ຖືກທີ່ສຸດ (ປະມານ $0.00004 ຕໍ່ຄຳ)
+Fast and cheap (about $0.0002 a word)	ໄວ ແລະ ຖືກ (ປະມານ $0.0002 ຕໍ່ຄຳ)
+Best, slower and dearer (about $0.008 a word)	ດີທີ່ສຸດ, ຊ້າກວ່າ ແລະ ແພງກວ່າ (ປະມານ $0.008 ຕໍ່ຄຳ)
+Learning with	ຮຽນຮູ້ດ້ວຍ
+Cheaper (about $0.0005 a batch of 10 picks)	ຖືກກວ່າ (ປະມານ $0.0005 ຕໍ່ການເລືອກ 10 ເທື່ອ)
+More careful (about $0.02 a batch of 10 picks)	ລະອຽດກວ່າ (ປະມານ $0.02 ຕໍ່ການເລືອກ 10 ເທື່ອ)
+Undo what it learned	ຍົກເລີກສິ່ງທີ່ມັນຮຽນຮູ້
+On this PC · local AI	ໃນ PC ນີ້ · AI ໃນເຄື່ອງ
+Local AI model (SeaLLMs v3, 1.5B)	ໂມເດວ AI ໃນເຄື່ອງ (SeaLLMs v3, 1.5B)
+A small AI made for Southeast Asian languages including Thai and Lao. It reads the sentence you're writing and suggests how the word ends or what comes next; its picks are marked ✦. It runs only on this PC, nothing is sent anywhere. While active it uses about 1 GB of memory and some CPU; it unloads after 5 minutes without typing.	AI ນ້ອຍທີ່ສ້າງມາສຳລັບພາສາອາຊີຕາເວັນອອກສ່ຽງໃຕ້ ລວມທັງໄທ ແລະ ລາວ. ມັນອ່ານປະໂຫຍກທີ່ທ່ານກຳລັງຂຽນ ແລ້ວແນະນຳວ່າຄຳຈະຈົບແນວໃດ ຫຼື ຄຳຕໍ່ໄປແມ່ນຫຍັງ; ຄຳທີ່ມັນເລືອກມີເຄື່ອງໝາຍ ✦. ເຮັດວຽກໃນ PC ນີ້ເທົ່ານັ້ນ ບໍ່ສົ່ງຫຍັງອອກໄປ. ໃນຂະນະເຮັດວຽກ ໃຊ້ໜ່ວຍຄວາມຈຳປະມານ 1 GB ແລະ CPU ບາງສ່ວນ; ມັນຈະປິດເອງ ຫຼັງຈາກບໍ່ໄດ້ພິມ 5 ນາທີ.
+Download (about 1 GB)	ດາວໂຫຼດ (ປະມານ 1 GB)
+Use the local AI	ໃຊ້ AI ໃນເຄື່ອງ
+Off frees its memory (about 1 GB) right away; the download stays so you can turn it back on. On: instant word suggestions still appear first, the local AI's join a moment later. The online helper above has its own switch.	ປິດ ຈະຄືນໜ່ວຍຄວາມຈຳ (ປະມານ 1 GB) ທັນທີ; ໄຟລ໌ທີ່ດາວໂຫຼດຍັງຢູ່ ເພື່ອເປີດຄືນໄດ້. ເປີດ: ຄຳແນະນຳທັນທີຍັງສະແດງກ່ອນ, ຄຳຂອງ AI ໃນເຄື່ອງຈະຕາມມາຫຼັງຈາກນັ້ນໜ້ອຍໜຶ່ງ. ຕົວຊ່ວຍອອນລາຍຂ້າງເທິງມີສະວິດຂອງມັນເອງ.
+Thai & Lao	ໄທ ແລະ ລາວ
+All languages	ທຸກພາສາ
+Use the local AI for	ໃຊ້ AI ໃນເຄື່ອງສຳລັບ
+It helps most with Thai. Its Lao is basic, and for English the built-in word list is usually better.	ມັນຊ່ວຍພາສາໄທໄດ້ຫຼາຍທີ່ສຸດ. ພາສາລາວຂອງມັນຍັງພື້ນຖານ, ແລະ ສຳລັບພາສາອັງກິດ ລາຍການຄຳທີ່ມີໃນແອັບມັກຈະດີກວ່າ.
+Teach from a file…	ສອນຈາກໄຟລ໌…
+Forget everything	ລືມທັງໝົດ
+words learned from your typing (English, Thai, Lao and more)	ຄຳທີ່ຮຽນຮູ້ຈາກການພິມຂອງທ່ານ (ອັງກິດ, ໄທ, ລາວ ແລະ ອື່ນໆ)
+Choose chat download…	ເລືອກໂຟນເດີແຊັດທີ່ດາວໂຫຼດ…
+Take it back	ເອົາຄືນ
+Learn from your chats	ຮຽນຮູ້ຈາກແຊັດຂອງທ່ານ
+Pick the folder of your Instagram or Facebook data download (the one with messages\inbox). It counts which words you and your friends use and which word comes after which (English, karaoke, Lao, Thai), for better word endings and next words. Only those counts are kept; the messages aren't stored or sent anywhere. Words need 3 uses to count, so one-off typos stay out.	ເລືອກໂຟນເດີຂໍ້ມູນທີ່ດາວໂຫຼດຈາກ Instagram ຫຼື Facebook (ອັນທີ່ມີ messages\inbox). ມັນຈະນັບວ່າທ່ານ ແລະ ໝູ່ ໃຊ້ຄຳໃດ ແລະ ຄຳໃດມັກຕາມຄຳໃດ (ອັງກິດ, ຄາລາໂອເກະ, ລາວ, ໄທ) ເພື່ອການຕໍ່ຄຳ ແລະ ຄຳຕໍ່ໄປທີ່ດີຂຶ້ນ. ເກັບໄວ້ແຕ່ຕົວເລກນັບເທົ່ານັ້ນ; ບໍ່ເກັບ ແລະ ບໍ່ສົ່ງຂໍ້ຄວາມໄປໃສ. ຄຳຕ້ອງໃຊ້ 3 ເທື່ອຂຶ້ນໄປຈຶ່ງນັບ ເພື່ອບໍ່ໃຫ້ຄຳພິມຜິດເຂົ້າມາ.
+Back up…	ສຳຮອງ…
+Restore…	ກູ້ຄືນ…
+Move to another PC	ຍ້າຍໄປ PC ອື່ນ
+Back up saves everything it learned and you taught (words, Lao teachings, chat counts, settings) into one file. On the other PC, install Predictive Text, then Restore that file. Your Claude/Jev keys aren't in it: paste them again there. The file has counts from your chats, so keep it to yourself.	ສຳຮອງ ຈະບັນທຶກທຸກຢ່າງທີ່ມັນຮຽນຮູ້ ແລະ ທີ່ທ່ານສອນ (ຄຳ, ຄຳລາວທີ່ສອນ, ຕົວເລກຈາກແຊັດ, ການຕັ້ງຄ່າ) ໄວ້ໃນໄຟລ໌ດຽວ. ໃນ PC ອື່ນ ໃຫ້ຕິດຕັ້ງແອັບນີ້ ແລ້ວ ກູ້ຄືນ ໄຟລ໌ນັ້ນ. ກະແຈ Claude/Jev ບໍ່ຢູ່ໃນໄຟລ໌: ໃຫ້ວາງໃສ່ໃໝ່ຢູ່ເຄື່ອງນັ້ນ. ໄຟລ໌ນີ້ມີຕົວເລກຈາກແຊັດຂອງທ່ານ ຈຶ່ງຄວນເກັບໄວ້ເອງ.
+Search your words	ຊອກຫາຄຳຂອງທ່ານ
+Forget this word	ລືມຄຳນີ້
+Nothing yet. Words show up here as you type.	ຍັງບໍ່ມີ. ຄຳຈະສະແດງຢູ່ນີ້ ເມື່ອທ່ານພິມ.
+Your Lao as a tech tree, from left to right. Start from your most used words, or type a spelling or Lao letters in the box. Click a word and its branches open in a new column: what comes next, longer words, or what a spelling means. Keep clicking to go as far as you like; the path you took glows gold. Hover a branch to rank it (▲ ▼) or remove it (✕), + add to add one. Mouse wheel: scroll left/right (Shift: up/down); drag to look around; Backspace closes the last column.	ຄຳລາວຂອງທ່ານເປັນແຜນຜັງກິ່ງງ່າ ຈາກຊ້າຍໄປຂວາ. ເລີ່ມຈາກຄຳທີ່ທ່ານໃຊ້ຫຼາຍທີ່ສຸດ ຫຼື ພິມການສະກົດ ຫຼື ຕົວອັກສອນລາວໃນກ່ອງ. ຄລິກຄຳ ແລ້ວກິ່ງຂອງມັນຈະເປີດໃນຖັນໃໝ່: ຄຳຕໍ່ໄປ, ຄຳທີ່ຍາວກວ່າ ຫຼື ຄວາມໝາຍຂອງການສະກົດ. ຄລິກຕໍ່ໄປໄດ້ເລື້ອຍໆ; ເສັ້ນທາງທີ່ທ່ານເລືອກຈະເຫຼືອງເຫຼື້ອມ. ເອົາເມົາສ໌ໄປວາງເທິງກິ່ງເພື່ອຈັດອັນດັບ (▲ ▼) ຫຼື ລຶບ (✕), + add ເພື່ອເພີ່ມ. ລໍ້ເມົາສ໌: ເລື່ອນຊ້າຍ/ຂວາ (Shift: ຂຶ້ນ/ລົງ); ລາກເພື່ອເບິ່ງອ້ອມ; Backspace ປິດຖັນສຸດທ້າຍ.
+Overview: your most used words	ພາບລວມ: ຄຳທີ່ທ່ານໃຊ້ຫຼາຍທີ່ສຸດ
+Built-in	ທີ່ມີໃນແອັບ
+Find a spelling (Enter), or type Lao letters to see and rank what the bar suggests for them	ຊອກຫາການສະກົດ (Enter) ຫຼື ພິມຕົວອັກສອນລາວ ເພື່ອເບິ່ງ ແລະ ຈັດອັນດັບສິ່ງທີ່ແຖບແນະນຳ
+Nothing here yet. Type Lao in English letters (kin khao y) and pick the Lao, and your words show up here. Turn on Built-in words to see everything it knows.	ຍັງບໍ່ມີຫຍັງ. ພິມລາວດ້ວຍຕົວອັກສອນອັງກິດ (kin khao y) ແລ້ວເລືອກຄຳລາວ ຄຳຂອງທ່ານຈະສະແດງຢູ່ນີ້. ເປີດ ທີ່ມີໃນແອັບ ເພື່ອເບິ່ງທຸກຄຳທີ່ມັນຮູ້.
+Teach it	ສອນມັນ
+What you type, and the Lao it should be: one word (haeng → ແຫ້ງ) or a whole sentence (ph muk kin y hun → ເພິ່ນມັກກິນຫຍັງຫັ້ນ). It learns each word and which words go together. Doesn't mean it: unlearn a wrong one (saphai ≠ ສະໄພ້). Everything you teach shows in the tree above, and the bar uses it at once.	ສິ່ງທີ່ທ່ານພິມ ແລະ ຄຳລາວທີ່ຄວນເປັນ: ຄຳດຽວ (haeng → ແຫ້ງ) ຫຼື ທັງປະໂຫຍກ (ph muk kin y hun → ເພິ່ນມັກກິນຫຍັງຫັ້ນ). ມັນຈະຮຽນແຕ່ລະຄຳ ແລະ ຄຳທີ່ໄປນຳກັນ. ບໍ່ໄດ້ໝາຍຄວາມແນວນີ້: ລຶບຄວາມໝາຍທີ່ຜິດ (saphai ≠ ສະໄພ້). ທຸກຢ່າງທີ່ທ່ານສອນຈະສະແດງໃນແຜນຜັງຂ້າງເທິງ ແລະ ແຖບແນະນຳຈະໃຊ້ທັນທີ.
+What you type	ສິ່ງທີ່ທ່ານພິມ
+The Lao (it should be, or isn't)	ຄຳລາວ (ທີ່ຄວນເປັນ ຫຼື ບໍ່ແມ່ນ)
+Teach	ສອນ
+Doesn't mean it	ບໍ່ໄດ້ໝາຍຄວາມແນວນີ້
+What you type is not this Lao: it stops offering it	ສິ່ງທີ່ທ່ານພິມບໍ່ແມ່ນຄຳລາວນີ້: ມັນຈະເຊົາສະເໜີຄຳນີ້
+Forget it all	ລືມທັງໝົດ
+Start over	ເລີ່ມໃໝ່
+Forget what it learned from your picks and every change you made here.	ລືມສິ່ງທີ່ມັນຮຽນຈາກການເລືອກຂອງທ່ານ ແລະ ທຸກການປ່ຽນແປງທີ່ທ່ານເຮັດຢູ່ນີ້.
+Type naturally. Write beautifully.	ພິມແບບທຳມະຊາດ. ຂຽນໄດ້ງາມ.
+Open folder	ເປີດໂຟນເດີ
+Your data	ຂໍ້ມູນຂອງທ່ານ
+Everything it learns stays on this PC	ທຸກສິ່ງທີ່ມັນຮຽນຮູ້ ຢູ່ໃນ PC ນີ້ເທົ່ານັ້ນ
+Record 2 minutes	ບັນທຶກ 2 ນາທີ
+Diagnostics	ການກວດບັນຫາ
+Records what the app sees (positions, timings and what you type) to a log on this PC for 2 minutes, to track down glitches. Type a test sentence where the problem happens.	ບັນທຶກສິ່ງທີ່ແອັບເຫັນ (ຕຳແໜ່ງ, ເວລາ ແລະ ສິ່ງທີ່ທ່ານພິມ) ລົງໃນໄຟລ໌ໃນ PC ນີ້ 2 ນາທີ ເພື່ອຊອກຫາຂໍ້ຜິດພາດ. ພິມປະໂຫຍກທົດລອງ ບ່ອນທີ່ມີບັນຫາ.
+Quit	ອອກ
+Stop ຄໍານໍາ	ປິດ ຄໍານໍາ
+Closes the background app until you open it again or sign in	ປິດແອັບທີ່ເຮັດວຽກຢູ່ເບື້ອງຫຼັງ ຈົນກວ່າທ່ານຈະເປີດໃໝ່ ຫຼື ເຂົ້າສູ່ລະບົບໃໝ່
+Uninstall	ຖອນການຕິດຕັ້ງ
+Settings › Apps › Installed apps › ຄໍານໍາ - Lao Predictive Text › Uninstall	ໃນ Windows: Settings › Apps › Installed apps › ຄໍານໍາ - Lao Predictive Text › Uninstall
+Beta	ເບຕ້າ
+Beta version	ເວີຊັນທົດລອງ (ເບຕ້າ)
+# ---- Report a problem ----
+Something odd? Tell us here. Your report is saved as a file on this PC, and you choose whether to send it.	ມີຫຍັງແປກໆບໍ? ບອກພວກເຮົາຢູ່ນີ້. ລາຍງານຂອງທ່ານຈະຖືກບັນທຶກເປັນໄຟລ໌ໃນ PC ນີ້ ແລະ ທ່ານເລືອກເອງວ່າຈະສົ່ງຫຼືບໍ່.
+Which app were you typing in?	ທ່ານພິມຢູ່ແອັບໃດ?
+e.g. Messenger in Brave, Word, Discord	ເຊັ່ນ Messenger ໃນ Brave, Word, Discord
+What happened?	ເກີດຫຍັງຂຶ້ນ?
+What did you type, and what did you see?	ທ່ານພິມຫຍັງ ແລະ ທ່ານເຫັນຫຍັງ?
+What did you expect instead?	ທ່ານຄາດວ່າຄວນຈະເປັນແນວໃດ?
+What should have happened?	ຄວນຈະເກີດຫຍັງຂຶ້ນ?
+Add the diagnostics log	ແນບບັນທຶກການກວດບັນຫາ
+Press Record 2 minutes, make the problem happen again, then come back here. The log includes what you typed during those 2 minutes, so use a test sentence.	ກົດ ບັນທຶກ 2 ນາທີ, ເຮັດໃຫ້ບັນຫາເກີດຂຶ້ນອີກຄັ້ງ ແລ້ວກັບມາໜ້ານີ້. ບັນທຶກຈະມີສິ່ງທີ່ທ່ານພິມໃນ 2 ນາທີນັ້ນ ຈຶ່ງຄວນໃຊ້ປະໂຫຍກທົດລອງ.
+Add my settings (no keys, no learned words)	ແນບການຕັ້ງຄ່າຂອງຂ້ອຍ (ບໍ່ມີກະແຈ, ບໍ່ມີຄຳທີ່ຮຽນຮູ້)
+Save report	ບັນທຶກລາຍງານ
+Email to the developer	ສົ່ງອີເມວຫາຜູ້ພັດທະນາ
+Copy	ສຳເນົາ
+Open reports folder	ເປີດໂຟນເດີລາຍງານ
+How to send it	ວິທີສົ່ງ
+Email to the developer opens your email app with a new message to anousone.singsouvong@gmail.com and shows the report file. Attach the file, read it once, then press send. Or Copy and paste it into Messenger.	ສົ່ງອີເມວຫາຜູ້ພັດທະນາ ຈະເປີດແອັບອີເມວຂອງທ່ານ ພ້ອມຂໍ້ຄວາມໃໝ່ຫາ anousone.singsouvong@gmail.com ແລະ ສະແດງໄຟລ໌ລາຍງານ. ແນບໄຟລ໌, ອ່ານກວດຄືນເທື່ອໜຶ່ງ, ແລ້ວກົດສົ່ງ. ຫຼື ກົດ ສຳເນົາ ແລ້ວວາງໃສ່ Messenger.
+Please write what happened first.	ກະລຸນາຂຽນວ່າເກີດຫຍັງຂຶ້ນກ່ອນ.
+Saved	ບັນທຶກແລ້ວ
+Copied. Paste it into a message to the developer.	ສຳເນົາແລ້ວ. ວາງໃສ່ຂໍ້ຄວາມຫາຜູ້ພັດທະນາ.
+Your email app opened. Attach the report file (its folder is open), read it once, then send.	ແອັບອີເມວເປີດແລ້ວ. ແນບໄຟລ໌ລາຍງານ (ໂຟນເດີເປີດໄວ້ແລ້ວ), ອ່ານກວດຄືນ, ແລ້ວສົ່ງ.
+No email app opened? Send the file to anousone.singsouvong@gmail.com from Gmail in your browser.	ແອັບອີເມວບໍ່ເປີດບໍ? ສົ່ງໄຟລ໌ຫາ anousone.singsouvong@gmail.com ຈາກ Gmail ໃນບຣາວເຊີ.
+Recording… type where the problem happens	ກຳລັງບັນທຶກ… ພິມບ່ອນທີ່ມີບັນຫາ
+# ---- Welcome ----
+Welcome to ຄໍານໍາ	ຍິນດີຕ້ອນຮັບສູ່ ຄໍານໍາ
+ຄໍານໍາ suggests words while you type, in any app. Type a few letters and a small bar shows words that finish it, or the next word. You can even type Lao with English letters (khob jai) and pick the Lao (ຂອບໃຈ).	ຄໍານໍາ ແນະນຳຄຳໃນຂະນະທີ່ທ່ານພິມ ໃນທຸກແອັບ. ພິມສອງສາມຕົວອັກສອນ ແລ້ວແຖບນ້ອຍຈະສະແດງຄຳທີ່ຕໍ່ໃຫ້ຈົບ ຫຼື ຄຳຕໍ່ໄປ. ທ່ານຍັງພິມລາວດ້ວຍຕົວອັກສອນອັງກິດໄດ້ (khob jai) ແລ້ວເລືອກຄຳລາວ (ຂອບໃຈ).
+Works in every app: chats, browsers, Word	ໃຊ້ໄດ້ໃນທຸກແອັບ: ແຊັດ, ບຣາວເຊີ, Word
+Learns the words you use, on this PC only	ຮຽນຮູ້ຄຳທີ່ທ່ານໃຊ້ ຢູ່ໃນ PC ນີ້ເທົ່ານັ້ນ
+Type Lao with English letters (karaoke)	ພິມລາວດ້ວຍຕົວອັກສອນອັງກິດ (ຄາລາໂອເກະ)
+Which languages do you type?	ທ່ານພິມພາສາໃດແດ່?
+Pick all you use. You can change this any time in Settings → Languages.	ເລືອກທຸກພາສາທີ່ທ່ານໃຊ້. ປ່ຽນໄດ້ທຸກເວລາຢູ່ ການຕັ້ງຄ່າ → ພາສາ.
+Recommended	ແນະນຳ
+Word suggestions, next words and spelling fixes	ແນະນຳຄຳ, ຄຳຕໍ່ໄປ ແລະ ແກ້ຄຳສະກົດ
+Lao words, karaoke → Lao and Lao spelling check	ຄຳລາວ, ຄາລາໂອເກະ → ລາວ ແລະ ກວດການສະກົດລາວ
+Thai words and next words	ຄຳໄທ ແລະ ຄຳຕໍ່ໄປ
+How to use it	ວິທີໃຊ້ງານ
+Just type. A small bar appears near your cursor.	ພິມໄປຕາມປົກກະຕິ. ແຖບນ້ອຍຈະສະແດງໃກ້ຕົວກະພິບ.
+Finish the grey word	ຮັບຄຳສີເທົາ
+Go into the bar	ເຂົ້າໄປໃນແຖບ
+Choose a word	ເລືອກຄຳ
+Put it in	ໃສ່ຄຳ
+Hide the bar	ເຊື່ອງແຖບ
+Select karaoke text	ເລືອກຂໍ້ຄວາມຄາລາໂອເກະ
+then pick the Lao in the bar	ແລ້ວເລືອກຄຳລາວໃນແຖບ
+Before you start	ກ່ອນເລີ່ມ
+This is a test (beta) version. Some things may go wrong, so keep saving your work as usual.	ນີ້ແມ່ນເວີຊັນທົດລອງ (ເບຕ້າ). ບາງຢ່າງອາດຜິດພາດ ຈຶ່ງບັນທຶກວຽກຂອງທ່ານຕາມປົກກະຕິ.
+To suggest words it reads what you type. It never reads password boxes, and what it learns stays on this PC.	ເພື່ອແນະນຳຄຳ ມັນຕ້ອງອ່ານສິ່ງທີ່ທ່ານພິມ. ມັນບໍ່ອ່ານຊ່ອງລະຫັດຜ່ານ ແລະ ສິ່ງທີ່ມັນຮຽນຮູ້ຢູ່ໃນ PC ນີ້ເທົ່ານັ້ນ.
+Nothing is sent online unless you add your own Claude or Jev key in Settings → AI.	ບໍ່ມີຫຍັງສົ່ງອອກອອນລາຍ ເວັ້ນເສຍແຕ່ທ່ານໃສ່ກະແຈ Claude ຫຼື Jev ຂອງທ່ານເອງໃນ ການຕັ້ງຄ່າ → AI.
+If it gets in the way: press Esc, or pause it in Settings → General.	ຖ້າມັນລົບກວນ: ກົດ Esc ຫຼື ຢຸດມັນໃນ ການຕັ້ງຄ່າ → ທົ່ວໄປ.
+Help make it better	ຊ່ວຍໃຫ້ມັນດີຂຶ້ນ
+Found something odd? Open Settings → Report a problem:	ພົບຫຍັງແປກໆບໍ? ເປີດ ການຕັ້ງຄ່າ → ລາຍງານບັນຫາ:
+Write what happened and in which app.	ຂຽນວ່າເກີດຫຍັງຂຶ້ນ ແລະ ຢູ່ແອັບໃດ.
+If you can, press Record 2 minutes and make it happen again.	ຖ້າເປັນໄປໄດ້ ກົດ ບັນທຶກ 2 ນາທີ ແລ້ວເຮັດໃຫ້ມັນເກີດຂຶ້ນອີກຄັ້ງ.
+Press Email to the developer. It goes to anousone.singsouvong@gmail.com.	ກົດ ສົ່ງອີເມວຫາຜູ້ພັດທະນາ. ຈະສົ່ງຫາ anousone.singsouvong@gmail.com.
+Back	ກັບຄືນ
+Next	ຕໍ່ໄປ
+Start typing	ເລີ່ມພິມ
+Skip	ຂ້າມ
+Open Settings	ເປີດການຕັ້ງຄ່າ
+Made by	ສ້າງໂດຍ
+Idea, Lao language and design	ແນວຄິດ, ພາສາລາວ ແລະ ການອອກແບບ
+Code, by Anthropic's AI	ໂຄດ, ໂດຍ AI ຂອງ Anthropic
+Start menu support is on	ການສະແດງໃນ Start: ເປີດ
+Suggestions also show in Start, Search and admin apps	ຄຳແນະນຳສະແດງໃນ Start, Search ແລະ ແອັບຜູ້ດູແລລະບົບນຳ
+Start menu support is off	ການສະແດງໃນ Start: ປິດ
+Windows hides other apps' windows behind Start. Run the installer and trust its certificate to turn this on.	Windows ເຊື່ອງໜ້າຕ່າງຂອງແອັບອື່ນຢູ່ຫຼັງ Start. ເປີດຕົວຕິດຕັ້ງ ແລະ ເຊື່ອໃບຮັບຮອງຂອງມັນ ເພື່ອເປີດອັນນີ້.
+Built-in word data: Leipzig Corpora Collection (CC BY), Wikipedia (CC BY-SA), SEA-CommonCrawl (ODC-BY), Google language-resources (Apache-2.0), the Lao-English dictionary of the Ministry of Posts and Telecommunications of Laos (MIT), PyThaiNLP (CC0)	ຂໍ້ມູນຄຳທີ່ມີໃນແອັບ: Leipzig Corpora Collection (CC BY), Wikipedia (CC BY-SA), SEA-CommonCrawl (ODC-BY), Google language-resources (Apache-2.0), ວັດຈະນານຸກົມ ລາວ-ອັງກິດ ຂອງກະຊວງໄປສະນີ ແລະ ໂທລະຄົມມະນາຄົມ ລາວ (MIT), PyThaiNLP (CC0)
+# ---- Welcome (0.38.7) ----
+Welcome	ຍິນດີຕ້ອນຮັບ
+Choose a look	ເລືອກໜ້າຕາ
+Your languages	ພາສາຂອງທ່ານ
+Teach it your words	ສອນຄຳຂອງທ່ານໃຫ້ມັນ
+For the suggestion bar and the settings. You can change it any time in Settings → Appearance.	ສຳລັບແຖບແນະນຳ ແລະ ໜ້າການຕັ້ງຄ່າ. ປ່ຽນໄດ້ທຸກເວລາຢູ່ ການຕັ້ງຄ່າ → ໜ້າຕາ.
+Try it here	ລອງພິມຢູ່ນີ້
+Type hel, or khob jai, and watch the bar.	ພິມ hel ຫຼື khob jai ແລ້ວເບິ່ງແຖບແນະນຳ.
+Select	ເລືອກ
+Karaoke → pick the Lao	ຄາລາໂອເກະ → ເລືອກຄຳລາວ
+It learns by itself from what you pick. You can also teach it, in Settings:	ມັນຮຽນຮູ້ເອງຈາກສິ່ງທີ່ທ່ານເລືອກ. ທ່ານຍັງສອນມັນໄດ້ ໃນ ການຕັ້ງຄ່າ:
+Lao words → Teach it	ຄຳລາວ → ສອນມັນ
+Write how you type it and the Lao it should be: haeng → ແຫ້ງ, or a whole sentence.	ຂຽນວິທີທີ່ທ່ານພິມ ແລະ ຄຳລາວທີ່ຄວນເປັນ: haeng → ແຫ້ງ ຫຼື ທັງປະໂຫຍກ.
+A wrong Lao for what you typed? Tell it, and it stops offering it.	ຄຳລາວຜິດສຳລັບສິ່ງທີ່ທ່ານພິມບໍ? ບອກມັນ ແລ້ວມັນຈະເຊົາສະເໜີຄຳນັ້ນ.
+The word map	ແຜນຜັງຄຳ
+Click a word to see what comes after it. Move words up ▲ or down ▼, or remove them ✕.	ຄລິກຄຳ ເພື່ອເບິ່ງຄຳທີ່ຕາມມາ. ຍ້າຍຄຳຂຶ້ນ ▲ ຫຼື ລົງ ▼ ຫຼື ລຶບອອກ ✕.
+See every word it learned, forget one, or learn from your Messenger or Instagram chats.	ເບິ່ງທຸກຄຳທີ່ມັນຮຽນຮູ້, ລືມຄຳໃດໜຶ່ງ ຫຼື ຮຽນຈາກແຊັດ Messenger ຫຼື Instagram ຂອງທ່ານ.
+This beta never connects to the internet by itself.	ເວີຊັນທົດລອງນີ້ບໍ່ເຊື່ອມຕໍ່ອິນເຕີເນັດເອງ.
+Your security comes first	ຄວາມປອດໄພຂອງທ່ານມາກ່ອນ
+ຄໍານໍາ installs nothing else, shows no ads and doesn't track you. Nothing leaves this PC unless you send a report yourself.	ຄໍານໍາ ບໍ່ຕິດຕັ້ງໂປຣແກຣມອື່ນ, ບໍ່ມີໂຄສະນາ ແລະ ບໍ່ຕິດຕາມທ່ານ. ບໍ່ມີຂໍ້ມູນໃດອອກຈາກ PC ນີ້ ເວັ້ນເສຍແຕ່ທ່ານສົ່ງລາຍງານເອງ.
+Type it your way	ພິມຕາມແບບຂອງທ່ານ
+Not the Lao you meant?	ບໍ່ແມ່ນຄຳລາວທີ່ທ່ານຕ້ອງການບໍ?
+Teach it once, in Settings	ສອນມັນເທື່ອດຽວ ໃນການຕັ້ງຄ່າ
+Learned	ຈື່ແລ້ວ
+Next time, it comes first	ເທື່ອໜ້າ ມັນຈະຂຶ້ນກ່ອນ
+Something odd? Export a report, then send the file to the developer. The app never sends anything by itself.	ພົບຫຍັງແປກໆບໍ? ສົ່ງອອກລາຍງານ ແລ້ວສົ່ງໄຟລ໌ໃຫ້ຜູ້ພັດທະນາ. ແອັບບໍ່ສົ່ງຫຍັງອອກໄປເອງ.
+What happened? (optional)	ເກີດຫຍັງຂຶ້ນ? (ບໍ່ຂຽນກໍໄດ້)
+Which app, what you typed, and what you saw	ແອັບໃດ, ທ່ານພິມຫຍັງ ແລະ ເຫັນຫຍັງ
+Export report	ສົ່ງອອກລາຍງານ
+Copy email address	ສຳເນົາທີ່ຢູ່ອີເມວ
+Then send the file to	ແລ້ວສົ່ງໄຟລ໌ໄປທີ່
+By Gmail, Messenger or any way you like. The report has the app version, your settings (no snippets, no learned words) and the app's error log. It never has what you typed.	ທາງ Gmail, Messenger ຫຼື ທາງໃດກໍໄດ້. ລາຍງານມີເວີຊັນແອັບ, ການຕັ້ງຄ່າຂອງທ່ານ (ບໍ່ມີຂໍ້ຄວາມດ່ວນ, ບໍ່ມີຄຳທີ່ຮຽນຮູ້) ແລະ ບັນທຶກຂໍ້ຜິດພາດຂອງແອັບ. ມັນບໍ່ມີສິ່ງທີ່ທ່ານພິມ.
+Saved. Send this file to the developer	ບັນທຶກແລ້ວ. ສົ່ງໄຟລ໌ນີ້ໃຫ້ຜູ້ພັດທະນາ
+Email address copied	ສຳເນົາທີ່ຢູ່ອີເມວແລ້ວ
+Press Export report. It saves a small file.	ກົດ ສົ່ງອອກລາຍງານ. ມັນຈະບັນທຶກໄຟລ໌ນ້ອຍໆ.
+Send the file to anousone.singsouvong@gmail.com.	ສົ່ງໄຟລ໌ໄປທີ່ anousone.singsouvong@gmail.com.
+Lao font in the bar	ຟອນລາວໃນແຖບແນະນຳ
+Standard is Windows' own Lao font	ມາດຕະຖານ ແມ່ນຟອນລາວຂອງ Windows
+Updates	ອັບເດດ
+Check now	ກວດເບິ່ງດຽວນີ້
+Checks for a new version twice a day and asks before updating. Only the version number is sent.	ກວດຫາເວີຊັນໃໝ່ມື້ລະ 2 ເທື່ອ ແລະ ຖາມທ່ານກ່ອນອັບເດດ. ສົ່ງໄປແຕ່ເລກເວີຊັນເທົ່ານັ້ນ.
+Couldn't check for updates. Are you online?	ກວດຫາອັບເດດບໍ່ໄດ້. ທ່ານຕໍ່ອິນເຕີເນັດຢູ່ບໍ່?
+You have the newest version	ທ່ານມີເວີຊັນໃໝ່ລ່າສຸດແລ້ວ
+A new version of ຄໍານໍາ is ready	ຄໍານໍາ ມີເວີຊັນໃໝ່ແລ້ວ
+You have	ເວີຊັນຂອງທ່ານ:
+Update now?	ອັບເດດດຽວນີ້ບໍ່?
+The download didn't work	ດາວໂຫຼດບໍ່ສຳເລັດ
+The downloaded setup isn't signed by the developer, so it wasn't run.	ໄຟລ໌ຕິດຕັ້ງທີ່ດາວໂຫຼດມາ ບໍ່ໄດ້ລົງລາຍເຊັນໂດຍຜູ້ພັດທະນາ ຈຶ່ງບໍ່ໄດ້ເປີດໃຊ້.
+Send on Messenger	ສົ່ງທາງ Messenger
+Drag the report file into the Messenger chat that opened, and say what happened.	ລາກໄຟລ໌ລາຍງານໃສ່ແຊັດ Messenger ທີ່ເປີດຂຶ້ນມາ ແລ້ວບອກວ່າເກີດຫຍັງຂຶ້ນ.
