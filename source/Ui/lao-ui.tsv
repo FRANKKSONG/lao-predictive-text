@@ -285,9 +285,9 @@ A wrong Lao for what you typed? Tell it, and it stops offering it.	ຄຳລາ�
 The word map	ແຜນຜັງຄຳ
 Click a word to see what comes after it. Move words up ▲ or down ▼, or remove them ✕.	ຄລິກຄຳ ເພື່ອເບິ່ງຄຳທີ່ຕາມມາ. ຍ້າຍຄຳຂຶ້ນ ▲ ຫຼື ລົງ ▼ ຫຼື ລຶບອອກ ✕.
 See every word it learned, forget one, or learn from your Messenger or Instagram chats.	ເບິ່ງທຸກຄຳທີ່ມັນຮຽນຮູ້, ລືມຄຳໃດໜຶ່ງ ຫຼື ຮຽນຈາກແຊັດ Messenger ຫຼື Instagram ຂອງທ່ານ.
-This beta never connects to the internet by itself.	ເວີຊັນທົດລອງນີ້ບໍ່ເຊື່ອມຕໍ່ອິນເຕີເນັດເອງ.
+It only goes online to check for a new version, and asks before updating.	ມັນເຊື່ອມຕໍ່ອິນເຕີເນັດ ພຽງເພື່ອກວດຫາເວີຊັນໃໝ່ ແລະ ຖາມທ່ານກ່ອນອັບເດດ.
 Your security comes first	ຄວາມປອດໄພຂອງທ່ານມາກ່ອນ
-ຄໍານໍາ installs nothing else, shows no ads and doesn't track you. Nothing leaves this PC unless you send a report yourself.	ຄໍານໍາ ບໍ່ຕິດຕັ້ງໂປຣແກຣມອື່ນ, ບໍ່ມີໂຄສະນາ ແລະ ບໍ່ຕິດຕາມທ່ານ. ບໍ່ມີຂໍ້ມູນໃດອອກຈາກ PC ນີ້ ເວັ້ນເສຍແຕ່ທ່ານສົ່ງລາຍງານເອງ.
+ຄໍານໍາ installs nothing else, shows no ads and doesn't track you. What you type never leaves this PC.	ຄໍານໍາ ບໍ່ຕິດຕັ້ງໂປຣແກຣມອື່ນ, ບໍ່ມີໂຄສະນາ ແລະ ບໍ່ຕິດຕາມທ່ານ. ສິ່ງທີ່ທ່ານພິມ ບໍ່ອອກຈາກ PC ນີ້ເລີຍ.
 Type it your way	ພິມຕາມແບບຂອງທ່ານ
 Not the Lao you meant?	ບໍ່ແມ່ນຄຳລາວທີ່ທ່ານຕ້ອງການບໍ?
 Teach it once, in Settings	ສອນມັນເທື່ອດຽວ ໃນການຕັ້ງຄ່າ
@@ -318,3 +318,7 @@ The download didn't work	ດາວໂຫຼດບໍ່ສຳເລັດ
 The downloaded setup isn't signed by the developer, so it wasn't run.	ໄຟລ໌ຕິດຕັ້ງທີ່ດາວໂຫຼດມາ ບໍ່ໄດ້ລົງລາຍເຊັນໂດຍຜູ້ພັດທະນາ ຈຶ່ງບໍ່ໄດ້ເປີດໃຊ້.
 Send on Messenger	ສົ່ງທາງ Messenger
 Drag the report file into the Messenger chat that opened, and say what happened.	ລາກໄຟລ໌ລາຍງານໃສ່ແຊັດ Messenger ທີ່ເປີດຂຶ້ນມາ ແລ້ວບອກວ່າເກີດຫຍັງຂຶ້ນ.
+Back to your karaoke	ກັບຄືນເປັນຄາລາໂອເກະ
+Gives ລວຍໆ	ໄດ້ ລວຍໆ
+Lao keyboard: tone marks	ແປ້ນລາວ: ວັນນະຍຸດ
+Hold it: English symbols	ກົດຄ້າງ: ສັນຍາລັກອັງກິດ

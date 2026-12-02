@@ -279,6 +279,10 @@
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10"><Border Style="{StaticResource Key}"><TextBlock Text="Space" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><TextBlock Style="{StaticResource Point}" Margin="0" Text="Put it in"/></StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10"><Border Style="{StaticResource Key}"><TextBlock Text="Esc" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><TextBlock Style="{StaticResource Point}" Margin="0" Text="Hide the bar"/></StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,10"><Border Style="{StaticResource Key}"><TextBlock Text="Select" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><TextBlock Style="{StaticResource Point}" Margin="0" Text="Karaoke → pick the Lao"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10"><Border Style="{StaticResource Key}"><TextBlock Text="Ctrl Z" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><TextBlock Style="{StaticResource Point}" Margin="0" Text="Back to your karaoke"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10"><Border Style="{StaticResource Key}"><TextBlock Text="ລວຍ2" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><TextBlock Style="{StaticResource Point}" Margin="0" Text="Gives ລວຍໆ"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10"><Border Style="{StaticResource Key}"><TextBlock Text="↓ ↓" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><TextBlock Style="{StaticResource Point}" Margin="0" Text="Lao keyboard: tone marks"/></StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10"><Border Style="{StaticResource Key}"><TextBlock Text="Shift" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border><TextBlock Style="{StaticResource Point}" Margin="0" Text="Hold it: English symbols"/></StackPanel>
                             </UniformGrid>
                         </DockPanel>
 
@@ -339,7 +343,7 @@
                                 </DockPanel>
                             </Border>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Ellipse Style="{StaticResource Dot}"/><TextBlock Style="{StaticResource Point}" MaxWidth="480" Text="To suggest words it reads what you type. It never reads password boxes, and what it learns stays on this PC."/></StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Ellipse Style="{StaticResource Dot}"/><TextBlock Style="{StaticResource Point}" MaxWidth="480" Text="This beta never connects to the internet by itself."/></StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><Ellipse Style="{StaticResource Dot}"/><TextBlock Style="{StaticResource Point}" MaxWidth="480" Text="It only goes online to check for a new version, and asks before updating."/></StackPanel>
                             <StackPanel Orientation="Horizontal"><Ellipse Style="{StaticResource Dot}"/><TextBlock Style="{StaticResource Point}" MaxWidth="480" Text="If it gets in the way: press Esc, or pause it in Settings → General."/></StackPanel>
                         </StackPanel>
 
@@ -354,7 +358,7 @@
                                     <TextBlock DockPanel.Dock="Left" Text="🛡" FontSize="20" Margin="0,0,12,0"/>
                                     <StackPanel>
                                         <TextBlock FontWeight="SemiBold" FontSize="15" Text="Your security comes first"/>
-                                        <TextBlock Style="{StaticResource Body}" Text="ຄໍານໍາ installs nothing else, shows no ads and doesn't track you. Nothing leaves this PC unless you send a report yourself."/>
+                                        <TextBlock Style="{StaticResource Body}" Text="ຄໍານໍາ installs nothing else, shows no ads and doesn't track you. What you type never leaves this PC."/>
                                     </StackPanel>
                                 </DockPanel>
                             </Border>

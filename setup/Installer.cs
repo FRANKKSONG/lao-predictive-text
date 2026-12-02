@@ -225,7 +225,7 @@ namespace PredictiveText.Setup
         }
 
         /// <summary>Returns true if the Start-menu (uiAccess) build was installed.</summary>
-        public static bool Install(bool startWithWindows, Action<string> status = null)
+        public static bool Install(bool startWithWindows, Action<string> status = null, bool word = false, bool excel = false, bool powerPoint = false)
         {
             if (!HasRuntime()) InstallRuntime(status);
             if (status != null) status("Installing…");
@@ -268,6 +268,9 @@ namespace PredictiveText.Setup
                 if (startWithWindows) k.SetValue(RunName, "\"" + AppExe + "\" --background");
                 else if (k.GetValue(RunName) != null) k.DeleteValue(RunName);
             }
+
+            // The Office add-in is on hold (Frank, 2026-12-02: needs much more polish): take out any earlier one.
+            try { OfficeAddin.Uninstall(); } catch { }
             return uiAccess;
         }
 
@@ -293,6 +296,7 @@ namespace PredictiveText.Setup
             using (var k = Registry.CurrentUser.OpenSubKey(RunKey, true))
                 if (k != null && k.GetValue(RunName) != null) k.DeleteValue(RunName);
             try { Registry.LocalMachine.DeleteSubKeyTree(UninstallKey, false); } catch { }
+            try { OfficeAddin.Uninstall(); } catch { }
             try { Keyboard.Uninstall(Dir); } catch { }
             RemoveOldPerUserInstall();
             try { File.Delete(Shortcut); } catch { }

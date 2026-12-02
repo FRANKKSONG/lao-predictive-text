@@ -90,6 +90,7 @@ namespace PredictiveText
                 MouseDown = Reset,
                 LeftClick = delegate { youSelected = hooks.LastClickSelects; clickPt = hooks.LastClickPt; CheckWordSoon(true); },
                 Scrolled = delegate { Trace.Log("wheel: hide"); Hide(); },
+                Undo = UndoConvert,
                 FocusChanged = OnFocusChanged,
                 SelectionChanged = OnSelectionChanged,
                 Accept = Accept,
@@ -106,7 +107,14 @@ namespace PredictiveText
                 },
                 Enabled = settings.Enabled,
             };
-            hooks.IsOverPopup = p => bar.Contains(p);
+            CreateHelperBars();
+            hooks.ShiftHeld = ShiftHeld;
+            hooks.SymbolKey = SymbolKey;
+            hooks.SymbolArrow = SymbolArrow;
+            hooks.SymbolsRelease = SymbolsRelease;
+            hooks.CloseSymbols = CloseSymbols;
+            hooks.PickMarkAt = PickMarkAt;
+            hooks.IsOverPopup = p => bar.Contains(p) || OverHelperBars(p);
             buf.WordCompleted = OnWordCompleted;
 
             Watch.Start(ui);
@@ -201,6 +209,7 @@ namespace PredictiveText
                 old.Close();
             }
             else bar.ApplyTheme(Theme);
+            CreateHelperBars(); // the marks row and symbols follow the new look too
             Reset();
         }
 
@@ -340,7 +349,8 @@ namespace PredictiveText
 
         void OnSelectionChanged()
         {
-            bar.SetSelected(hooks.Selecting ? hooks.Selected : -1);
+            bar.SetSelected(hooks.Selecting && !hooks.InMarks ? hooks.Selected : -1);
+            SyncToneRow();
         }
 
         public void Reset()
@@ -348,6 +358,7 @@ namespace PredictiveText
             afterComplexAccept = false;
             buf.Reset();
             Hide();
+            if (hooks != null && hooks.SymbolsOpen) CloseSymbols();
         }
 
         void Hide()
@@ -550,6 +561,16 @@ namespace PredictiveText
             });
         }
 
+        /// <summary>Other common real words with the same karaoke spelling as <paramref name="lao"/> (ໄດ້ → ໃດ), at most 3.</summary>
+        List<string> SoundAlikes(string lao)
+        {
+            string spelling = karaoke.SpellingOf(lao);
+            if (string.IsNullOrEmpty(spelling)) return new List<string>();
+            return karaoke.WordOptions(spelling, null, 8)
+                          .Where(w => w != lao && RealLao(w) && karaoke.Frequency(w) >= 50)
+                          .Take(3).ToList();
+        }
+
         /// <summary>A Lao word that exists (in the word lists or the dictionary), not just a spelling of the sounds.</summary>
         bool RealLao(string w)
         {
@@ -586,6 +607,12 @@ namespace PredictiveText
             lastSelectedText = text;
             if (text.Length > 2000 || text.Trim().Length < 2) return;
             var list = new List<Suggestion>();
+            // English typed with the Lao keyboard on ("ໄ້ັະ ັພຳ" → what are): the English, nothing else.
+            string english = WrongKeyboardSelection(text);
+            if (english != null)
+                list.Add(new Suggestion { Kind = SuggestionKind.Word, Text = LaoPreview(english, null), Value = english, OverSelection = true });
+            else
+            {
             bool latin = text.Any(c => c < 128 && char.IsLetter(c));
             // One word is karaoke only if it's a known spelling ("kh"); a lone "teh" is a typo.
             string[] typedWords = text.Split(new[] { ' ', '\n', '\t' }, StringSplitOptions.RemoveEmptyEntries);
@@ -641,6 +668,7 @@ namespace PredictiveText
                 if (issues.Count > 0)
                     list.Add(new Suggestion { Kind = SuggestionKind.Fix, Text = LaoChecker.Label(issues, text), Value = LaoChecker.Apply(text, issues), OverSelection = true });
             }
+            }
             if (list.Count == 0) return;
             // The bar goes by the selection (its first line); the caret itself may be hidden while text is selected.
             var at = r.SelectionRect.Width > 0 || r.SelectionRect.Height > 0
@@ -665,6 +693,7 @@ namespace PredictiveText
         {
             string text = s.Value;
             Keyboard.Send(0, text);
+            if (lastSelectedText != null) ArmUndo(text, lastSelectedText);
             buf.Reset();
             if (s.Kind == SuggestionKind.Lao && karaoke != null)
             {
@@ -795,6 +824,7 @@ namespace PredictiveText
         {
             // A box with its own list (it opens downward, unless the box is low on the screen): ours on the other side.
             bool preferAbove = r.OwnList ? ListOpensDown(r.Rect) : Settings.Position == "Above";
+            lastBarCaret = r.Rect; lastBarPreferAbove = preferAbove; lastBarStrict = r.OwnList;
             using (Watch.At("bar.ShowAt")) hooks.BarBelow = bar.ShowAt(r.Rect, preferAbove, r.OwnList);
             hooks.PopupShown = true;
             // Ghost text needs the real caret; never guess its spot from the mouse.
@@ -833,6 +863,233 @@ namespace PredictiveText
             }
             Trace.Log("popups shown, ghost=" + (ghostItem == null ? "none" : ghostItem.Text));
             WatchPlace(r.Rect, true);
+            ShowMarksRow();
+        }
+
+        // ---------- Lao keyboard helpers: the marks row and the symbols palette ----------
+
+        // Tone marks: a row inside the suggestion bar's own box, opened by the arrow toward the bar a second time.
+        // Symbols: one box of their own (grid), in the same look.
+        SuggestionWindow symBar;
+        List<string> markValues = new List<string>(), markLabels = new List<string>();
+        // Last row = nearest the text box: numbers and the most used symbols, so "1" is one arrow press away.
+        static readonly string[] SymGrid = { "[]{}\\|`~<>^*_=", "@#$%&()-+/:;'\"", "1234567890.,?!" };
+        int symRow = -1, symCol;   // symRow: index in SymGrid (not on screen)
+        bool symBelow;             // the box opened below the cursor: rows shown the other way up
+        RECT symAnchor;
+        const string MidClass = "ກຈດຕບປຢອ";
+        RECT lastBarCaret;
+        bool lastBarPreferAbove, lastBarStrict;
+
+        void CreateHelperBars()
+        {
+            if (symBar != null) symBar.Close();
+            symBar = new SuggestionWindow(Theme.SelfDrawn);
+            symBar.Init(Theme);
+            symBar.GridClicked = (r, c) => TypeSymbol(SymGrid[SymRowAt(r)][c].ToString());
+            bar.GridClicked = (r, c) => PickMarkAt(c);
+        }
+
+        bool OverHelperBars(POINT p) { return symBar != null && symBar.Contains(p); }
+
+        /// <summary>
+        /// Typing with the Lao keyboard, right after a consonant (or consonant + vowel): its tone marks are made ready
+        /// (ກ່ ກ້, and ກ໊ ກ໋ for mid-class consonants, grammar book p.30–34). They open inside the bar only when you press
+        /// the arrow toward the bar a second time; Left/Right and Space pick one.
+        /// </summary>
+        void ShowMarksRow()
+        {
+            hooks.MarksCount = 0;
+            markValues = new List<string>();
+            markLabels = new List<string>();
+            if (bar.HasGrid && !hooks.InMarks) bar.SetGrid(null, false, -1, -1, false);
+            if (!Settings.LaoMarksRow || !typedLao || !hooks.PopupShown) return;
+            string all = buf.Slice(0);
+            if (all.Length == 0) return;
+            char last = all[all.Length - 1];
+            Func<char, bool> isCons = c => (c >= 'ກ' && c <= 'ຮ') || c == 'ໜ' || c == 'ໝ';
+            string cons = null, vowel = "";
+            if (isCons(last)) cons = last.ToString();
+            else if ("ິີຶືັົຸູໍ".IndexOf(last) >= 0 && all.Length >= 2 && isCons(all[all.Length - 2])) { cons = all[all.Length - 2].ToString(); vowel = last.ToString(); }
+            if (cons == null) return;
+            bool mid = MidClass.IndexOf(cons[0]) >= 0;
+            foreach (char tone in "່້" + (mid ? "໊໋" : ""))
+            {
+                markValues.Add(tone.ToString());
+                markLabels.Add(cons + vowel + tone);
+            }
+            hooks.MarksCount = markValues.Count;
+        }
+
+        /// <summary>Opens / updates / closes the tone row as the arrows move into it and out again.</summary>
+        void SyncToneRow()
+        {
+            if (hooks.InMarks && markValues.Count > 0 && bar.IsShown)
+            {
+                bool opening = !bar.HasGrid;
+                bar.SetGrid(new List<IList<string>> { markLabels }, !hooks.BarBelow, 0, hooks.MarksSelected, opening);
+                if (opening) PlaceBarAgain();
+            }
+            else if (bar.HasGrid)
+            {
+                bar.SetGrid(null, false, -1, -1, false);
+                PlaceBarAgain();
+            }
+        }
+
+        /// <summary>The bar changed height (the tone row opened or closed): put it back by the caret.</summary>
+        void PlaceBarAgain()
+        {
+            if (bar.IsShown) bar.ShowAt(lastBarCaret, lastBarPreferAbove, lastBarStrict);
+        }
+
+        void PickMarkAt(int idx)
+        {
+            if (idx < 0 || idx >= markValues.Count) return;
+            string mark = markValues[idx];
+            Keyboard.Send(0, mark);
+            buf.Append(mark);
+            Update();
+        }
+
+        System.Windows.Threading.DispatcherTimer shiftTimer;
+
+        /// <summary>
+        /// Shift went down on its own: if it's still held a moment later — with the Lao keyboard on (and the keys you
+        /// typed last were Lao) and the cursor in a text box — the English keyboard's symbols open in one box in the
+        /// suggestion bar's place (the bar hides). While Shift is held: a number/symbol key types its English symbol and
+        /// the arrows move through them; letting go of Shift types the one picked with the arrows and closes the box.
+        /// </summary>
+        void ShiftHeld()
+        {
+            if (!Settings.SymbolsPalette || !Allowed()) return;
+            // Where the cursor is gets looked up right away, while the short wait runs, so the box is up quickly
+            // (before the arrow you reach for: Shift + arrow before it opens selects text, as usual).
+            // (Not at once: Shift + a letter, the usual case, shouldn't pay for a look-up it doesn't need.)
+            ++shiftToken;
+            shiftCaret = null; shiftCaretReady = false; shiftDue = false; shiftTicks = 0;
+            if (shiftTimer == null)
+            {
+                shiftTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(120) };
+                shiftTimer.Tick += delegate
+                {
+                    if (!hooks.ShiftStillAlone) { shiftTimer.Stop(); return; }
+                    if (++shiftTicks == 1)
+                    {
+                        // 0.12 s: still only Shift — find the cursor now (takes ~0.07 s).
+                        if (!InputHooks.LaoLayoutInFront() || !InputHooks.LastKeysLao) { shiftTimer.Stop(); return; }
+                        int token = shiftToken;
+                        caret.Request(r =>
+                        {
+                            if (token != shiftToken) return;
+                            shiftCaret = r; shiftCaretReady = true;
+                            OpenSymbolsIfDue();
+                        });
+                        return;
+                    }
+                    // 0.24 s: open (or as soon as the cursor is found).
+                    shiftTimer.Stop();
+                    shiftDue = true;
+                    OpenSymbolsIfDue();
+                };
+            }
+            shiftTimer.Stop();
+            shiftTimer.Start();
+        }
+
+        int shiftToken, shiftTicks;
+        CaretResult shiftCaret;
+        bool shiftCaretReady, shiftDue;
+
+        void OpenSymbolsIfDue()
+        {
+            if (!shiftDue || !shiftCaretReady || hooks.SymbolsOpen) return;
+            shiftDue = false;
+            var r = shiftCaret;
+            if (!hooks.ShiftStillAlone || !InputHooks.LaoLayoutInFront() || !InputHooks.LastKeysLao) return;
+            // Only in a text box you're typing in: not on the desktop, a web page, or a password box.
+            if (r == null || !r.Exact || r.ReadOnly || r.IsPassword) return;
+            Hide();
+            symRow = -1; symCol = 0;
+            symAnchor = r.Rect;
+            RenderSymbols(true);
+            hooks.SymbolsOpen = true;
+        }
+
+        /// <summary>Row on screen ↔ row in SymGrid (the same both ways): flipped when the box is below the cursor.</summary>
+        int SymRowAt(int row) { return row < 0 ? -1 : symBelow ? SymGrid.Length - 1 - row : row; }
+
+        void RenderSymbols(bool opening)
+        {
+            symBar.SetItems(new List<Suggestion>(), -1);
+            if (opening || !symBar.IsShown)
+            {
+                // Place it first (the size doesn't depend on the row order), then fill it the right way up.
+                symBelow = false;
+                symBar.SetGrid(SymRows(), false, -1, 0, false);
+                int w, h;
+                symBar.Measure(out w, out h);
+                // Always fully on screen: above the cursor, or below it when there's no room; slid in from the edges.
+                var area = System.Windows.Forms.Screen.FromPoint(new System.Drawing.Point(symAnchor.Left, symAnchor.Top)).WorkingArea;
+                int x = Math.Max(area.Left + 4, Math.Min(symAnchor.Left - 10, area.Right - w - 4));
+                int y = symAnchor.Top - h - 6;
+                if (y < area.Top + 4) { y = symAnchor.Bottom + 6; symBelow = true; }
+                y = Math.Max(area.Top + 4, Math.Min(y, area.Bottom - h - 4));
+                if (symBelow || symRow >= 0) symBar.SetGrid(SymRows(), false, SymRowAt(symRow), symCol, false);
+                symBar.ShowAtPointFaded(x, y);
+            }
+            else symBar.SetGrid(SymRows(), false, SymRowAt(symRow), symCol, false);
+        }
+
+        /// <summary>The rows as shown: the numbers row always next to the text box.</summary>
+        List<IList<string>> SymRows()
+        {
+            var rows = SymGrid.Select(s => (IList<string>)s.Select(c => c.ToString()).ToList()).ToList();
+            if (symBelow) rows.Reverse();
+            return rows;
+        }
+
+        void SymbolArrow(int vk)
+        {
+            int last = SymGrid.Length - 1;
+            // The first press (any arrow) picks "1": the row next to the text box, first column.
+            if (symRow < 0) { symRow = last; symCol = 0; }
+            else if (vk == VK_LEFT) symCol = Math.Max(0, symCol - 1);
+            else if (vk == VK_RIGHT) symCol = Math.Min(SymGrid[symRow].Length - 1, symCol + 1);
+            else
+            {
+                // Up/Down move on screen; toward the text box = toward the last row.
+                bool towardBox = (vk == VK_DOWN) != symBelow;
+                symRow = towardBox ? Math.Min(last, symRow + 1) : Math.Max(0, symRow - 1);
+            }
+            symCol = Math.Min(symCol, SymGrid[symRow].Length - 1);
+            RenderSymbols(false);
+        }
+
+        void SymbolsRelease()
+        {
+            if (symRow >= 0) TypeSymbol(SymGrid[symRow][symCol].ToString());
+            CloseSymbols();
+        }
+
+        void TypeSymbol(string s)
+        {
+            Keyboard.Send(0, s);
+            buf.Append(s);
+        }
+
+        /// <summary>A number or symbol key while the symbols are open: the English keyboard's character for it.</summary>
+        void SymbolKey(int vk, bool shift)
+        {
+            string s = WrongKeyboard.UsKey(vk, shift);
+            if (s != null) TypeSymbol(s);
+        }
+
+        void CloseSymbols()
+        {
+            hooks.SymbolsOpen = false;
+            symRow = -1;
+            if (symBar != null) symBar.HideFaded();
         }
 
         // ---------- the bar keeps to its text box ----------
@@ -1183,10 +1440,96 @@ namespace PredictiveText
             ClearTyped();
             bar.HideOverlay();
             ghost.HideOverlay();
+            if (hooks != null) { hooks.MarksCount = 0; hooks.InMarks = false; }
+            if (bar.HasGrid) bar.SetGrid(null, false, -1, -1, false);
             placeTimer?.Stop();
         }
 
         string fgName = "";
+
+        /// <summary>
+        /// The Lao at the end of what you typed, read back as the English keys it came from — offered when it's broken
+        /// as Lao (at least one word with letters in an order Lao never has, none a real Lao word) and the keys spell
+        /// English words. Null otherwise.
+        /// </summary>
+        /// <summary>
+        /// Selected text that's English typed with the Lao keyboard on: the English, or null. Every word has to read as
+        /// English, at least one has to be broken as Lao, and none may be a real Lao word.
+        /// </summary>
+        string WrongKeyboardSelection(string text) { string why; return WrongKeyboardSelection(text, out why); }
+
+        /// <summary>--dev-type "sel:…": the English for a selection, or why there's none.</summary>
+        internal string DevSelection(string text) { string why; return WrongKeyboardSelection(text, out why) ?? "(none: " + why + ")"; }
+
+        string WrongKeyboardSelection(string text, out string why)
+        {
+            why = "";
+            if (Model.Lex == null || !text.Any(c => c >= '຀' && c <= '໿')) { why = "no Lao"; return null; }
+            bool broken = false;
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(text, "[຀-໿]+"))
+            {
+                string lw = m.Value, ew = (WrongKeyboard.ToEnglish(lw) ?? "").ToLowerInvariant();
+                if (ew.Length == 0 || !ew.All(c => char.IsLetter(c) || c == '\'')) { why = lw + " → [" + ew + "] isn't letters"; return null; }
+                // One letter (ຮ = "I", ກ = "d") is never decisive: real Lao needs two letters or more here.
+                if (lw.Length >= 2 && (Karaoke.InDictionary(lw) || (karaoke != null && karaoke.Ready && karaoke.IsEveryday(lw)))) { why = lw + " is real Lao"; return null; }
+                if (!IsEnglishWord(ew)) { why = ew + " isn't English"; return null; }
+                if (!Karaoke.WellFormed(lw) || ew.Trim('\'').Contains('\'')) broken = true; // an apostrophe inside a word (don't) is never Lao
+            }
+            if (!broken) { why = "every word is well-formed Lao"; return null; }
+            return CapitalI(WrongKeyboard.ToEnglish(text));
+        }
+
+        /// <summary>A real English word: common in the word list, or spelled right (also "i" and "don't").</summary>
+        bool IsEnglishWord(string w)
+        {
+            if (w == "i" || w == "a") return true;
+            if (Model.Lex.Frequency(w) >= 30 || speller.IsCorrect(w)) return true;
+            // contractions: the word list and the speller may know them with ’ or without the apostrophe
+            if (w.Contains('\'')) return Model.Lex.Frequency(w.Replace('\'', '’')) >= 30 || speller.IsCorrect(w.Replace('\'', '’')) || Model.Lex.Frequency(w.Replace("'", "")) >= 30;
+            return false;
+        }
+
+        /// <summary>"i" on its own is written "I".</summary>
+        static string CapitalI(string s) { return s == null ? null : System.Text.RegularExpressions.Regex.Replace(s, "(?<![A-Za-z'])i(?![A-Za-z'])", "I"); }
+
+        Suggestion WrongKeyboardItem()
+        {
+            string all = buf.Slice(0);
+            int start = all.Length;
+            while (start > 0 && (all[start - 1] == ' ' || (all[start - 1] >= '຀' && all[start - 1] <= '໿'))) start--;
+            string region = all.Substring(start);
+            if (region.Trim().Length < 2 || Model.Lex == null) return null;
+            // Words from the end back, as long as each reads as English typed on the Lao keys (real Lao before them stays).
+            var words = System.Text.RegularExpressions.Regex.Matches(region, "[^ ]+");
+            bool endsWithSpace = region.EndsWith(" ");
+            int firstKept = words.Count;
+            bool broken = false;
+            for (int i = words.Count - 1; i >= 0; i--)
+            {
+                string lw = words[i].Value;
+                string ew = (WrongKeyboard.ToEnglish(lw) ?? "").ToLowerInvariant();
+                if (ew.Length == 0) break;
+                if (lw.Length >= 2 && (Karaoke.InDictionary(lw) || (karaoke != null && karaoke.Ready && karaoke.IsEveryday(lw)))) break; // real Lao
+                bool lastBeingTyped = i == words.Count - 1 && !endsWithSpace;
+                bool isEnglish = ew.All(c => char.IsLetter(c) || c == '\'') && IsEnglishWord(ew);
+                // the word you're still typing only has to be the start of an English word ("don'" → don't)
+                string stem = ew.TrimEnd('\'');
+                if (!isEnglish && !(lastBeingTyped && stem.Length > 0 && stem.All(char.IsLetter) && (ew.EndsWith("'") || Model.Suggest(stem, null, null, 1).Count > 0))) break;
+                if (lw.Length < 2 && !isEnglish) break;
+                if (!Karaoke.WellFormed(lw) || ew.Trim('\'').Contains('\'')) broken = true; // an apostrophe inside a word (don't) is never Lao
+                firstKept = i;
+            }
+            if (!broken || firstKept >= words.Count) return null;
+            string tail = region.Substring(words[firstKept].Index);
+            string english = WrongKeyboard.ToEnglish(tail);
+            if (english == null) return null;
+            string phrase = CapitalI(english.TrimEnd(' '));
+            string trailing = tail.Substring(tail.TrimEnd(' ').Length);
+            return new Suggestion
+            {
+                Kind = SuggestionKind.Replace, Text = phrase, Value = phrase + trailing, PrefixLength = tail.Length, WrongKeyboard = true,
+            };
+        }
 
         List<Suggestion> Build()
         {
@@ -1200,6 +1543,10 @@ namespace PredictiveText
                     if (list.Count < max && kv.Key.Length > 0 && kv.Key.StartsWith(token, StringComparison.OrdinalIgnoreCase))
                         list.Add(new Suggestion { Kind = SuggestionKind.Snippet, Text = Preview(kv.Value), Value = kv.Value });
 
+            // English typed with the Lao keyboard on ("ໄ້ັະ ັພຳ ິນີ" = what are you): the English first.
+            var wrongKb = WrongKeyboardItem();
+            if (wrongKb != null) { list.Add(wrongKb); return list; } // Lao suggestions for broken Lao would be noise
+
             string run = buf.CurrentRun;
             int runStart = buf.RunStart;
             string p1, p2;
@@ -1210,6 +1557,20 @@ namespace PredictiveText
             // Karaoke chat shorthand: a 2 after a word says it twice, written ໆ (thouk2 = ທຸກໆ, lai2 = ຫຼາຍໆ).
             bool repeat = KaraokeReady && run.Length >= 3 && run[run.Length - 1] == '2'
                           && run.Substring(0, run.Length - 1).All(c => c < 128 && char.IsLetter(c));
+            // The same in Lao: "ລວຍ2" → ລວຍໆ (only the 2 is replaced).
+            string typedSoFar = buf.Slice(0);
+            int n2 = typedSoFar.Length;
+            bool laoRepeat = n2 >= 2 && typedSoFar[n2 - 1] == '2' && typedSoFar[n2 - 2] >= '຀' && typedSoFar[n2 - 2] <= '໿' && typedSoFar[n2 - 2] != 'ໆ';
+            if (laoRepeat)
+            {
+                int ls = n2 - 1;
+                while (ls > 0 && typedSoFar[ls - 1] >= '຀' && typedSoFar[ls - 1] <= '໿') ls--;
+                string laoRun = typedSoFar.Substring(ls, n2 - 1 - ls);
+                var said = Segmenter.Words(laoRun);
+                string last = said.Count > 0 ? said[said.Count - 1] : laoRun;
+                list.Add(new Suggestion { Kind = SuggestionKind.Replace, Text = last + "ໆ", Value = "ໆ", PrefixLength = 1, Complex = true });
+                return list;
+            }
             bool noWords = (finishedWord != null && run.EndsWith(finishedWord, StringComparison.Ordinal) && !laoEnd)
                            || (run.Length > 0 && !afterComplexAccept && run.Any(char.IsDigit) && !repeat);
             if (noWords)
@@ -1244,10 +1605,13 @@ namespace PredictiveText
                     // Right after a Lao word you didn't type letter by letter (converted, picked, or you put the
                     // cursor there): its other tones first, to swap in (ແຮງ → ແຫ່ງ, ແຫ້ງ, ແຮ້ງ).
                     string lastLao = run.Substring(bounds[bounds.Count - 1]);
-                    if (!typedLao && KaraokeReady && !LaoWordOk(lastLao))
+                    if (!typedLao && KaraokeReady)
                     {
                         string last = lastLao;
-                        foreach (string v in karaoke.ToneVariants(last).Take(Math.Max(max, 6)))
+                        // A real word gets the other real words that sound the same (ໄດ້ ↔ ໃດ), so a wrong one is one
+                        // tap to fix (and the fix is learned, see ReplaceWord); a misspelled one gets its other tones.
+                        IEnumerable<string> alts = !LaoWordOk(last) ? karaoke.ToneVariants(last).Take(Math.Max(max, 6)) : SoundAlikes(last);
+                        foreach (string v in alts)
                             list.Add(new Suggestion { Kind = SuggestionKind.Replace, Text = v, Value = v, PrefixLength = last.Length, Complex = true,
                                                       Spelling = karaoke.SpellingOf(last), Swapped = last,
                                                       Prev = bounds.Count > 1 ? run.Substring(bounds[bounds.Count - 2], bounds[bounds.Count - 1] - bounds[bounds.Count - 2]) : null });
@@ -1471,6 +1835,22 @@ namespace PredictiveText
             fix = cachedFix;
             if (fix == null) return null;
             return new Suggestion { Kind = SuggestionKind.Fix, Text = Speller.Label(fix) };
+        }
+
+        /// <summary>The Office add-in's check of a document's text (OfficeServer): the issues, serialized.</summary>
+        public string CheckDocument(string text, string mode)
+        {
+            EnsureKaraoke();
+            return DocChecker.Serialize(DocChecker.Check(LaoCheck, text, mode));
+        }
+
+        /// <summary>--dev-doccheck: the same check, readable.</summary>
+        internal static string DescribeDocCheck(LaoChecker checker, string text, string mode)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var i in DocChecker.Check(checker, text, mode))
+                sb.Append("  [" + i.Original + "] → [" + i.Fix + "] " + (i.Style ? "(style) " : "") + i.Lao + " | " + i.English + (i.Page.Length > 0 ? " · p." + i.Page : "") + "\n");
+            return sb.ToString();
         }
 
         LaoChecker laoChecker;
@@ -1699,6 +2079,45 @@ namespace PredictiveText
             return ctx.Substring(lastScript + 1);
         }
 
+        // ---------- Ctrl+Z after karaoke → Lao ----------
+
+        string undoInserted, undoOld;
+        string[] undoLearned; // spelling, Lao, word before it: what the last pick taught
+
+        /// <summary>Karaoke you typed just became Lao: the next key, if it's Ctrl+Z, puts the karaoke back.</summary>
+        void ArmUndo(string inserted, string old)
+        {
+            if (string.IsNullOrEmpty(inserted) || string.IsNullOrEmpty(old) || inserted == old) return;
+            if (!old.Any(c => c < 128 && char.IsLetter(c)) || !inserted.Any(TextBuffer.IsThaiLao)) return;
+            // Put in as one step (Word, pasted): the app's own Ctrl+Z restores the karaoke exactly; ours would select by
+            // letters the app counts differently (in Word it typed karaoke over half the Lao).
+            if (Keyboard.LastWasOneStep) return;
+            undoInserted = inserted;
+            undoOld = old;
+            undoLearned = null; // set by the caller after it has learned the pick
+            hooks.UndoArmed = true;
+        }
+
+        void UndoConvert()
+        {
+            string inserted = undoInserted, old = undoOld;
+            undoInserted = undoOld = null;
+            if (inserted == null) return;
+            Trace.Log("undo: [" + inserted + "] -> [" + old + "]");
+            // You undid it: that reading was wrong here. Forget the use and the pair it just taught.
+            var l = undoLearned;
+            undoLearned = null;
+            if (l != null && karaoke != null)
+            {
+                LaoMemory.Learned(l[0], l[1], -1);
+                if (l[2] != null) LaoMemory.UnlearnPair(l[2], l[1]);
+            }
+            Hide();
+            Keyboard.SelectBackAndType(new System.Globalization.StringInfo(inserted).LengthInTextElements, old);
+            buf.Reset();
+            buf.Append(old); // typing on continues from the karaoke
+        }
+
         /// <summary>A Lao word picked from the bar: it replaces the karaoke word you typed, or the Lao word before the cursor.</summary>
         void ReplaceWord(Suggestion s)
         {
@@ -1712,7 +2131,17 @@ namespace PredictiveText
             var before = Segmenter.Words(buf.Slice(0).Substring(0, Math.Max(0, buf.Length - old.Length)).TrimEnd());
             string prevWord = before.Count > 0 && Segmenter.IsComplex(before[before.Count - 1]) ? before[before.Count - 1] : null;
             // Shift+Left steps over a whole letter-with-marks in Lao.
+            if (s.WrongKeyboard)
+            {
+                // Broken Lao (marks with no letter under them) is grouped differently by every app: Backspace removes
+                // exactly one letter or mark at a time everywhere.
+                Keyboard.BackspaceAndType(old.Length, s.Value);
+                buf.ReplaceTail(old.Length, s.Value);
+                Hide();
+                return;
+            }
             Keyboard.Send(new System.Globalization.StringInfo(old).LengthInTextElements, s.Value, deleteAfter: s.After, old: old);
+            if (s.After == 0) ArmUndo(s.Value, old);
             if (s.Old == null) buf.ReplaceTail(old.Length, s.Value);
             else buf.Reset(); // clicked into the text: the resync below reads it again
             // Learn the pick: this spelling means this word (and not the one swapped out), and it went with the word before.
@@ -1733,13 +2162,17 @@ namespace PredictiveText
             if (s.Swapped != null)
             {
                 // You fixed a word in context: it goes with the words around it (ກິນ ຫຍັງ ຫັ້ນ, not ກິນ ຍັງ ຫັ້ນ).
+                // And the word it replaced does NOT go with them: a wrong pick you accepted before (ອັນ ໄດ້) stops
+                // pulling against the right one (ອັນ ໃດ).
                 foreach (int pass in new[] { 0, 1 })
                 {
-                    if (s.Prev != null) LaoMemory.LearnedPair(s.Prev, s.Value);
-                    if (s.Next != null) LaoMemory.LearnedPair(s.Value, s.Next);
+                    if (s.Prev != null) { LaoMemory.LearnedPair(s.Prev, s.Value); LaoMemory.UnlearnPair(s.Prev, s.Swapped); }
+                    if (s.Next != null) { LaoMemory.LearnedPair(s.Value, s.Next); LaoMemory.UnlearnPair(s.Swapped, s.Next); }
                 }
             }
             else if (prevWord != null && Segmenter.IsComplex(s.Value)) LaoMemory.LearnedPair(prevWord, s.Value);
+            // If the next key is Ctrl+Z, this pick was wrong: take back what was just learned (see UndoConvert).
+            undoLearned = s.Swapped == null && s.Spelling != null ? new[] { s.Spelling, s.Value, prevWord } : null;
             if (Allowed() && TextBuffer.IsLearnable(s.Value))
             {
                 string p1, p2;
@@ -1813,7 +2246,9 @@ namespace PredictiveText
         static string LaoPreview(string lao, string other)
         {
             const int max = 28;
-            lao = lao.Trim();
+            // Line breaks of a selection showed as □□ in the bar: one line here.
+            lao = System.Text.RegularExpressions.Regex.Replace(lao.Trim(), "[\r\n]+", " ");
+            if (other != null) other = System.Text.RegularExpressions.Regex.Replace(other, "[\r\n]+", " ");
             if (lao.Length <= max) return lao;
             int diff = lao.Length;
             if (other != null)
@@ -2110,8 +2545,12 @@ namespace PredictiveText
             Send(replace, text, deleteSelection, deleteAfter, true, old);
         }
 
+        /// <summary>The last Send put the text in as one step (Word, paste), so the app's own undo removes it whole.</summary>
+        public static bool LastWasOneStep;
+
         static void Send(int replace, string text, bool deleteSelection, int deleteAfter, bool mayPaste, string old = null)
         {
+            LastWasOneStep = false;
             var inputs = new List<INPUT>();
             if (deleteSelection) Key(inputs, VK_DELETE); // removes just the selected (typed-in) suggestion
             for (int i = 0; i < deleteAfter; i++) Key(inputs, VK_DELETE); // the rest of a word you're editing
@@ -2133,6 +2572,7 @@ namespace PredictiveText
             {
                 // Word: straight into its selection (no keys, no clipboard). Only when nothing has to be selected or
                 // deleted first: those keys would still be on their way when Word takes the text.
+                LastWasOneStep = true; // Word / paste: the app's own Ctrl+Z takes it back in one go
                 if (inputs.Count == 0 && ForegroundApp() == "WINWORD" && WordInsert(text.Replace("\r", ""))) return;
                 if (inputs.Count > 0) SendInput((uint)inputs.Count, inputs.ToArray(), Marshal.SizeOf<INPUT>());
                 Paste(text.Replace("\r", ""));
@@ -2290,6 +2730,35 @@ namespace PredictiveText
             }
             pasteRestore.Stop();
             pasteRestore.Start();
+        }
+
+        /// <summary>
+        /// Undo of our karaoke → Lao: select the <paramref name="count"/> letters before the caret and type
+        /// <paramref name="text"/> over them. One Shift+Left at a time, each sent on its own, so apps that drop the
+        /// Shift of a fast burst (Notion) still select instead of only moving the caret.
+        /// </summary>
+        public static void SelectBackAndType(int count, string text)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var step = new List<INPUT>();
+                ShiftDown(step);
+                Key(step, VK_LEFT);
+                ShiftUp(step);
+                SendInput((uint)step.Count, step.ToArray(), Marshal.SizeOf<INPUT>());
+                System.Threading.Thread.Sleep(4);
+            }
+            System.Threading.Thread.Sleep(15);
+            Send(0, text, false, 0, false);
+        }
+
+        /// <summary>Backspace <paramref name="count"/> times, then type <paramref name="text"/>.</summary>
+        public static void BackspaceAndType(int count, string text)
+        {
+            var inputs = new List<INPUT>();
+            for (int i = 0; i < count; i++) Key(inputs, VK_BACK);
+            if (inputs.Count > 0) SendInput((uint)inputs.Count, inputs.ToArray(), Marshal.SizeOf<INPUT>());
+            Send(0, text, false, 0, false);
         }
 
         /// <summary>Type <paramref name="text"/> and select it (Shift+Left over it), all in one burst.</summary>

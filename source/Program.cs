@@ -94,6 +94,7 @@ namespace PredictiveText
                 engine = new Engine(settings);
                 engine.Start();
                 TipServer.Start(engine);
+                OfficeServer.Start(engine);
                 Updater.Start(settings);
                 ApplySelectionColor();
                 settings.PropertyChanged += delegate { applyTimer.Stop(); applyTimer.Start(); };
@@ -483,7 +484,13 @@ namespace PredictiveText
                 {
                     if (!engine.DevReady() && ++waited < 240) return;
                     t.Stop();
-                    foreach (string q in args.Skip(2)) { rows.AddRange(engine.DevType(q)); rows.Add(""); }
+                    // "sel:text" = what selecting that text offers as English-typed-on-the-Lao-keyboard (with the reason)
+                    foreach (string q in args.Skip(2))
+                    {
+                        if (q.StartsWith("sel:")) rows.Add("[sel " + q.Substring(4) + "]  =>  " + engine.DevSelection(q.Substring(4)));
+                        else rows.AddRange(engine.DevType(q));
+                        rows.Add("");
+                    }
                     File.WriteAllLines(args[1], rows, System.Text.Encoding.UTF8);
                     devApp.Shutdown();
                 };
@@ -610,6 +617,32 @@ namespace PredictiveText
                     counts.Words.Count + " words used 3+ times; " + pairs + " word pairs and " + triples + " word triples used 2+ times",
                     "as counts: " + (size / 1024) + " KB",
                 });
+                return;
+            }
+            if (args[0] == "--dev-wrongkb") // --dev-wrongkb out.txt "ໄ້ັະ ັພຳ" ... : the Lao keyboard → English keys
+            {
+                var rows = new System.Collections.Generic.List<string> { WrongKeyboard.Describe() };
+                foreach (string a in args.Skip(2)) rows.Add(a + "  =>  " + (WrongKeyboard.ToEnglish(a) ?? "(no keys)") + "   well-formed Lao: " + string.Join(",", a.Split(' ').Select(w => Karaoke.WellFormed(w) ? "yes" : "no")));
+                File.WriteAllLines(args[1], rows);
+                return;
+            }
+            if (args[0] == "--dev-doccheck") // --dev-doccheck out.txt [--mode=word|excel|powerpoint] "text" | @file.txt ... : the Office add-in's check
+            {
+                var lex = Lexicon.LoadEmbedded();
+                var k = new Karaoke(lex);
+                var checker = new LaoChecker(k);
+                string mode = "word";
+                var rows = new System.Collections.Generic.List<string>();
+                foreach (string a in args.Skip(2))
+                {
+                    if (a.StartsWith("--mode=")) { mode = a.Substring(7); rows.Add("mode: " + mode); continue; }
+                    string text = a.StartsWith("@") ? File.ReadAllText(a.Substring(1)) : a;
+                    var sw = System.Diagnostics.Stopwatch.StartNew();
+                    string found = Engine.DescribeDocCheck(checker, text, mode);
+                    rows.Add(text.Length > 120 ? text.Substring(0, 120) + "… (" + text.Length + " letters, " + sw.ElapsedMilliseconds + " ms)" : text);
+                    rows.Add(found.Length == 0 ? "  (no issues)" : found.TrimEnd('\n'));
+                }
+                File.WriteAllLines(args[1], rows);
                 return;
             }
             if (args[0] == "--dev-maimuan") // --dev-maimuan out.txt ໄຈດີ ໄດ້ຍິນ … : types each letter by letter, as the app would fix ໄ → ໃ
@@ -812,6 +845,31 @@ namespace PredictiveText
                     new Suggestion { Kind = SuggestionKind.Word, Text = "สวัสดีครับ" },
                     new Suggestion { Kind = SuggestionKind.Snippet, Text = "you@example.com" },
                 }, 1);
+                // "measure": the bar's height before and after the tone row opens while it's showing (must grow).
+                if (args.Contains("measure"))
+                {
+                    bar.ShowAtPoint(int.Parse(args[3]), int.Parse(args[4]));
+                    int w1, h1, w2, h2;
+                    bar.Measure(out w1, out h1);
+                    bar.SetGrid(new System.Collections.Generic.List<System.Collections.Generic.IList<string>> { new[] { "ກ່", "ກ້" } }, true, 0, 0, true);
+                    bar.Measure(out w2, out h2);
+                    File.WriteAllText(outPng + ".txt", "before " + w1 + "x" + h1 + ", after " + w2 + "x" + h2);
+                }
+                // "tones": the tone row opened inside the bar; "symbols": the symbols box on its own.
+                if (args.Contains("tones"))
+                {
+                    bar.SetItems(new[] { new Suggestion { Kind = SuggestionKind.Word, Text = "ກັນ" }, new Suggestion { Kind = SuggestionKind.Word, Text = "ກິນ" }, new Suggestion { Kind = SuggestionKind.Word, Text = "ການ" } }, -1);
+                    bar.SetGrid(new System.Collections.Generic.List<System.Collections.Generic.IList<string>> { new[] { "ກ່", "ກ້", "ກ໊", "ກ໋" } }, true, 0, 1, false);
+                }
+                if (args.Contains("symbols"))
+                {
+                    bar.SetItems(new Suggestion[0], -1);
+                    bar.SetGrid(new System.Collections.Generic.List<System.Collections.Generic.IList<string>>
+                    {
+                        "[]{}\\|`~<>^*_=".Select(c => c.ToString()).ToList(), "@#$%&()-+/:;'\"".Select(c => c.ToString()).ToList(),
+                        "1234567890.,?!".Select(c => c.ToString()).ToList(),
+                    }, false, 2, 0, false);
+                }
                 bar.ShowAtPoint(int.Parse(args[3]), int.Parse(args[4]));
                 Later(app, 900, () => Capture(new WindowInteropHelper(bar).Handle, 70, outPng));
             }

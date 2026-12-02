@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ຄໍານໍາ add-in for Word, Excel and PowerPoint: a COM add-in that runs inside Office and asks the running ຄໍານໍາ
+       app (OfficeServer, a private local pipe) to check the text. Office is reached late-bound (dynamic), so no Office
+       files are needed to build or to run it on another PC. Registered per user by the installer (setup\Installer.cs). -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>KhamNamOffice</AssemblyName>
+    <RootNamespace>KhamNam.Office</RootNamespace>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <!-- The registry names this exact version: keep it fixed (the file version follows the app). -->
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>0.38.56.0</FileVersion>
+    <Version>0.38.56</Version>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <EmbeddedResource Include="Ribbon.xml" LogicalName="Ribbon.xml" />
+  </ItemGroup>
+
+</Project>

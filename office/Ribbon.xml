@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="OnRibbonLoad">
+  <ribbon>
+    <tabs>
+      <tab id="KhamNamTab" label="ຄໍານໍາ">
+        <group id="KhamNamCheck" label="ກວດພາສາລາວ">
+          <button id="KhamNamCheckNow" label="ກວດ" screentip="ກວດພາສາລາວ (Check Lao)"
+                  supertip="ກວດການສະກົດ ແລະ ເຄື່ອງໝາຍວັກຕອນ ຕາມປຶ້ມໄວຍາກອນລາວປັດຈຸບັນ (2022). ທຸກຢ່າງຢູ່ໃນຄອມຂອງທ່ານ."
+                  size="large" imageMso="Spelling" onAction="OnCheck"/>
+          <toggleButton id="KhamNamPane" label="ລາຍການ" screentip="ສະແດງ / ເຊື່ອງ ລາຍການບັນຫາ (Show the list)"
+                        size="large" imageMso="Spelling" onAction="OnTogglePane" getPressed="GetPanePressed"/>
+          <button id="KhamNamFixAll" label="ແກ້ທັງໝົດ" screentip="ແກ້ທຸກບັນຫາທີ່ແນ່ນອນ (Fix all sure mistakes)"
+                  onAction="OnFixAll"/>
+          <toggleButton id="KhamNamAuto" label="ກວດເອງ" screentip="ກວດເອງ ເມື່ອທ່ານຢຸດພິມ (Check as you type)"
+                        onAction="OnToggleAuto" getPressed="GetAutoPressed" getVisible="IsWord"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

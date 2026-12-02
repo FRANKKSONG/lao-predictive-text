@@ -1,10 +1,10 @@
-﻿# ຄໍານໍາ - Lao Predictive Text (Beta 0.38.51)
+﻿# ຄໍານໍາ - Lao Predictive Text (Beta 0.38.62)
 
 Word suggestions and inline completion for all of Windows, in English, Thai and Lao. It learns how you write and keeps everything on your PC.
 
 ## Install
 
-1. Run `installer\PredictiveText-Setup-0.38.51-beta.exe` and click **Yes** on the admin prompt (it installs to Program Files).
+1. Run `installer\PredictiveText-Setup-0.38.62-beta.exe` and click **Yes** on the admin prompt (it installs to Program Files).
    If Windows says "Windows protected your PC", click **More info → Run anyway** (the app isn't signed by a known publisher).
    Setup works on any Windows 10/11 PC; if the PC doesn't have Microsoft's .NET 8 Desktop Runtime yet, setup downloads
    it from Microsoft and installs it first (about 55 MB, needs internet once).

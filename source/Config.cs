@@ -187,6 +187,12 @@ namespace PredictiveText
         /// <summary>Typed mode: turn the Windows selection color grey while the app runs (restored on quit).</summary>
         public bool GreySelection { get { return greySelection; } set { Set(ref greySelection, value); } }
 
+        bool laoMarksRow = true, symbolsPalette = true;
+        /// <summary>Lao keyboard: after a consonant, a row of its vowel and tone marks above the bar (ກ່ ກ້ ກິ …).</summary>
+        public bool LaoMarksRow { get { return laoMarksRow; } set { Set(ref laoMarksRow, value); } }
+        /// <summary>Lao keyboard: hold Shift on its own for the English keyboard's symbols (! @ # …).</summary>
+        public bool SymbolsPalette { get { return symbolsPalette; } set { Set(ref symbolsPalette, value); } }
+
         bool checkForUpdates = true;
         /// <summary>Ask GitHub twice a day whether there's a newer version (asks you before updating).</summary>
         public bool CheckForUpdates { get { return checkForUpdates; } set { Set(ref checkForUpdates, value); } }

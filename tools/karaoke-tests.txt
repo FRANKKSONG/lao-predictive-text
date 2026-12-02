@@ -310,3 +310,17 @@ y br hu => ຍັງບໍ່ຮູ້
 kin khao lw br? => ກິນເຂົ້າແລ້ວບໍ?
 mun d thae lw br? => ມັນດີແທ້ແລ້ວບໍ?
 jao khery kin br? => ເຈົ້າເຄີຍກິນບໍ່?
+# Frank 2026-12-02: un dh = ອັນໃດ (which), kun dh = ກັນໄດ້; nae num = ແນະນຳ
+me un dh br thuek lue yark kaeh khai kr samart suay brk nae num kun dh. => ມີອັນໃດບໍ່ຖືກຫຼືຢາກແກ້ໄຂກໍສາມາດຊ່ວຍບອກແນະນຳກັນໄດ້.
+lue thar phai son jai yark suay => ຫຼືຖ້າໃຜສົນໃຈຢາກຊ່ວຍ
+# Frank 2026-12-02: long English words stay English in a Lao sentence
+kh yark haih application nee pen haeng suay nai karn khup khuern karn pherm khuam hu kiow kup phasa lao => ຂ້ອຍຢາກໃຫ້ application ນີ້ເປັນແຮງຊ່ວຍໃນການຂັບເຄື່ອນການເພີ່ມຄວາມຮູ້ກ່ຽວກັບພາສາລາວ
+# Frank 2026-12-02: English next to English stays English; code + Lao adjective = ໂຄດ (super)
+vibe code => vibe code
+kh vibe code app nee => ຂ້ອຍ vibe code app ນີ້
+code sua => ໂຄດຊົ່ວ
+code saep => ໂຄດແຊບ
+source code => source code
+# Frank 2026-12-02: khuen ni = ຄືນນີ້ (tonight), warng = ຫວ່າງ (free) in "are you free?", phalard lom = ພະລາດລົ້ມ, meun = ເໝືອນ (like)
+Tae khuen ni jao warng br, br warng ma tae kh thar yu khue kao => ແຕ່ຄືນນີ້ເຈົ້າຫວ່າງບໍ່, ບໍ່ຫວ່າງມາ ແຕ່ຂ້ອຍຖ້າຢູ່ຄືເກົ່າ
+Khuam hu suek mun meun phalard lom => ຄວາມຮູ້ສຶກມັນເໝືອນພະລາດລົ້ມ

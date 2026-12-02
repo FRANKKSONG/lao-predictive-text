@@ -68,6 +68,20 @@ namespace PredictiveText
             }
             catch { }
             if (b == null || b.BuiltIn <= d.BuiltIn) return false;
+            // Once, for copies that learned these by accepting a wrong conversion (Frank, 2026-12-02): "un dh" is ອັນໃດ,
+            // "nae num" is ແນະນຳ. What you learn afterwards stays.
+            if (d.BuiltIn < 5) { d.UsedPairs.Remove("ຂຶ້ນ|ນີ້"); d.UsedPairs.Remove("ເຈົ້າ|ວາງ"); d.UsedPairs.Remove("ວາງ|ບໍ່"); }
+            if (d.BuiltIn < 4)
+            {
+                d.UsedPairs.Remove("ອັນ|ໄດ້");
+                d.UsedPairs.Remove("ແນ່|ນຳ");
+                foreach (string sp in new[] { "nae num", "naenum" })
+                {
+                    List<string> m;
+                    if (d.Spellings.TryGetValue(sp, out m)) m.Remove("ແນ່ນຳ");
+                    d.Used.Remove(sp + "\tແນ່ນຳ");
+                }
+            }
             foreach (var kv in b.Spellings)
                 if (!d.Spellings.ContainsKey(kv.Key)) d.Spellings[kv.Key] = kv.Value.Where(w => !d.RemovedMeanings.Contains(kv.Key + "\t" + w)).ToList();
             foreach (string p in b.Pairs)

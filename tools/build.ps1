@@ -28,6 +28,8 @@ if ($LASTEXITCODE) { throw "uiAccess build failed" }
 Sign "$root\release\PredictiveText.exe"
 Sign "$root\release\uiaccess\PredictiveText.exe"
 
+# The Office add-in (office\) is on hold: not built into the installer (Frank, 2026-12-02).
+
 $tmp = Join-Path $env:TEMP "pt-setup-build"
 # Setup runs on .NET Framework 4.8 (in every Windows 10/11) and installs .NET 8 for the app when it is missing.
 & $dotnet build "$root\setup\Setup.csproj" -c Release -p:DebugType=none -p:UseSharedCompilation=false -nologo -v q -o $tmp

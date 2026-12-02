@@ -60,6 +60,35 @@ namespace PredictiveText
         public volatile bool BarBelow = true;   // Down enters a bar below the text, Up a bar above it
         public volatile bool GhostShown;
         public volatile bool TypedShown;          // a completion is typed into the app and selected
+        public volatile bool UndoArmed;           // the last thing in the text was our karaoke → Lao: Ctrl+Z calls Undo
+        public Action Undo;
+        // Symbols palette (Lao keyboard): Shift pressed on its own → ShiftHeld; while open, number/symbol keys → SymbolKey.
+        public Action ShiftHeld, CloseSymbols, SymbolsRelease;
+        public Action<int, bool> SymbolKey;
+        public Action<int> SymbolArrow;
+        // The marks row: how many marks, whether the arrows are in it, which one.
+        public volatile int MarksCount, MarksSelected;
+        public volatile bool InMarks;
+        public Action<int> PickMarkAt;
+        public volatile bool SymbolsOpen;
+        volatile bool shiftAlone;
+        /// <summary>Shift is still down and nothing else was pressed since.</summary>
+        public bool ShiftStillAlone { get { return shiftAlone && PhysicalShift; } }
+
+        /// <summary>The keyboard layout (language id) of the last key you typed, 0 before the first.</summary>
+        public static volatile int LastLayout;
+        /// <summary>The keys you typed last came from the Lao keyboard (or nothing typed yet).</summary>
+        public static bool LastKeysLao { get { return LastLayout == 0 || LastLayout == 0x0454; } }
+
+        /// <summary>Is the Lao keyboard on in the app in front (the part you type in)?</summary>
+        public static bool LaoLayoutInFront()
+        {
+            uint pid;
+            uint tid = GetWindowThreadProcessId(GetForegroundWindow(), out pid);
+            var gti = new GUITHREADINFO { cbSize = Marshal.SizeOf<GUITHREADINFO>() };
+            if (GetGUIThreadInfo(tid, ref gti) && gti.hwndFocus != IntPtr.Zero) tid = GetWindowThreadProcessId(gti.hwndFocus, out pid);
+            return ((long)GetKeyboardLayout(tid) & 0xFFFF) == 0x0454;
+        }
         public volatile string AcceptKey = "RightDown"; // see Settings.AcceptKey
         public volatile int Count;
         public Func<POINT, bool> IsOverPopup = delegate { return false; };
@@ -139,7 +168,16 @@ namespace PredictiveText
             if (k.dwExtraInfo != Magic && (k.vkCode == VK_SHIFT || k.vkCode == VK_LSHIFT || k.vkCode == VK_RSHIFT))
             {
                 int m = wParam.ToInt32();
+                bool wasDown = PhysicalShift;
                 PhysicalShift = m == WM_KEYDOWN || m == WM_SYSKEYDOWN; // your own Shift key, not ours
+                // Shift held on its own (the symbols palette for the Lao keyboard, see Engine.ShiftHeld).
+                if (PhysicalShift && !wasDown) { shiftAlone = true; if (ShiftHeld != null) Post(ShiftHeld); }
+                if (!PhysicalShift)
+                {
+                    shiftAlone = false;
+                    // Letting go of Shift closes the symbols (typing the one picked with the arrows, if any).
+                    if (SymbolsOpen) { SymbolsOpen = false; if (SymbolsRelease != null) Post(SymbolsRelease); }
+                }
             }
             if (k.dwExtraInfo == Magic)
             {
@@ -173,10 +211,43 @@ namespace PredictiveText
                 return CallNextHookEx(IntPtr.Zero, nCode, wParam, lParam);
             }
             if (!Enabled || IsModifier(vk)) return CallNextHookEx(IntPtr.Zero, nCode, wParam, lParam);
+            shiftAlone = false;
+            // The symbols palette is open: number and symbol keys type the English keyboard's symbol (Shift+1 = !);
+            // any other key closes it and does what it always does (Esc only closes it).
+            if (SymbolsOpen)
+            {
+                bool symbolKey = (vk >= '0' && vk <= '9') || (vk >= 0xBA && vk <= 0xC0) || (vk >= 0xDB && vk <= 0xDE);
+                if (symbolKey && !IsDown(VK_CONTROL) && !IsDown(VK_MENU))
+                {
+                    bool sh = IsDown(VK_SHIFT);
+                    Post(delegate { if (SymbolKey != null) SymbolKey(vk, sh); });
+                    return Swallow(vk);
+                }
+                // Arrows (Shift still held) move through the symbols.
+                if (vk == VK_LEFT || vk == VK_RIGHT || vk == VK_UP || vk == VK_DOWN)
+                {
+                    Post(delegate { if (SymbolArrow != null) SymbolArrow(vk); });
+                    return Swallow(vk);
+                }
+                SymbolsOpen = false;
+                if (CloseSymbols != null) Post(CloseSymbols);
+                if (vk == VK_ESCAPE) return Swallow(vk);
+            }
 
             bool ctrl = IsDown(VK_CONTROL), alt = IsDown(VK_MENU), shift = IsDown(VK_SHIFT);
             bool win = IsDown(VK_LWIN) || IsDown(VK_RWIN);
             bool plain = !ctrl && !alt && !win && !shift;
+            // Ctrl+Z right after karaoke became Lao: put the karaoke back in one go (the app's own undo would take the
+            // Lao away one letter at a time). Any other key first: the app's undo as usual.
+            if (UndoArmed)
+            {
+                UndoArmed = false;
+                if (ctrl && !alt && !win && !shift && vk == 'Z' && Undo != null)
+                {
+                    Post(Undo);
+                    return Swallow(vk);
+                }
+            }
             // Like the Windows built-in bar: the arrow pointing at the bar enters it, Left/Right pick,
             // Space/Enter insert, the opposite arrow (or Esc) goes back to the text.
             int enterKey = BarBelow ? VK_DOWN : VK_UP;
@@ -196,7 +267,34 @@ namespace PredictiveText
             {
                 if (plain)
                 {
-                    if (vk == enterKey) return Swallow(vk);
+                    // The marks row (ກ່ ກ້ ກິ …) lies one more step the same way: the arrow toward the bar again.
+                    if (InMarks)
+                    {
+                        switch (vk)
+                        {
+                            case VK_LEFT: MarksSelected = Math.Max(0, MarksSelected - 1); Post(SelectionChanged); return Swallow(vk);
+                            case VK_RIGHT: MarksSelected = Math.Min(MarksCount - 1, MarksSelected + 1); Post(SelectionChanged); return Swallow(vk);
+                            case VK_SPACE:
+                            case VK_RETURN:
+                                InMarks = false;
+                                Selecting = false;
+                                int m = MarksSelected;
+                                Post(delegate { if (PickMarkAt != null) PickMarkAt(m); });
+                                return Swallow(vk);
+                            case VK_ESCAPE:
+                                InMarks = false;
+                                Selecting = false;
+                                Post(Escape);
+                                return Swallow(vk);
+                        }
+                        if (vk == exitKey) { InMarks = false; Post(SelectionChanged); return Swallow(vk); }
+                        if (vk == enterKey) return Swallow(vk);
+                    }
+                    else if (vk == enterKey)
+                    {
+                        if (MarksCount > 0) { InMarks = true; MarksSelected = 0; Post(SelectionChanged); }
+                        return Swallow(vk);
+                    }
                     if (vk == exitKey)
                     {
                         Selecting = false;
@@ -226,6 +324,7 @@ namespace PredictiveText
                     }
                 }
                 Selecting = false;
+                InMarks = false;
                 Post(SelectionChanged);
             }
             else if (PopupShown && Count > 0 && plain && vk == enterKey)
@@ -303,6 +402,7 @@ namespace PredictiveText
             if (GetGUIThreadInfo(tid, ref gti) && gti.hwndFocus != IntPtr.Zero)
                 tid = GetWindowThreadProcessId(gti.hwndFocus, out pid);
             IntPtr hkl = GetKeyboardLayout(tid);
+            LastLayout = (int)((long)hkl & 0xFFFF);
             var sb = new StringBuilder(8);
             // Flag 4: don't touch the kernel keyboard state, so dead keys keep working in the target app.
             int n = ToUnicodeEx(k.vkCode, k.scanCode, state, sb, sb.Capacity, 4, hkl);
@@ -318,6 +418,7 @@ namespace PredictiveText
                 {
                     var m = Marshal.PtrToStructure<MSLLHOOKSTRUCT>(lParam);
                     if (m.dwExtraInfo == Magic) return CallNextHookEx(IntPtr.Zero, nCode, wParam, lParam);
+                    if (!IsOverPopup(m.pt)) UndoArmed = false; // you clicked somewhere: Ctrl+Z is the app's again
                     if (TypedShown && !IsOverPopup(m.pt) && (msg == WM_LBUTTONDOWN || msg == WM_RBUTTONDOWN))
                     {
                         // Clicking away would leave the typed-in suggestion in the text: hold the click, take the
@@ -382,6 +483,7 @@ namespace PredictiveText
                 lastFocusChild = idChild;
             }
             Selecting = false;
+            UndoArmed = false;
             Post(FocusChanged);
         }
     }

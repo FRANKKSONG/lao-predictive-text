@@ -33,6 +33,7 @@ namespace PredictiveText
         public string Swapped;   // the Lao word it replaces, for a tone swap
         public string Prev, Next; // the Lao words around it (a swap there teaches which words go together)
         public bool OverSelection; // typed over the text you selected (a rewrite of it)
+        public bool WrongKeyboard; // English typed with the Lao keyboard on: Backspace the Lao letter by letter, type the English
         public bool SpellFix;      // a Lao spelling fix of the words around the caret: nothing to learn from it
         public Speller.Fix FixData; // Fix: the English change(s) this item makes (one mistake, or all of them)
     }
@@ -129,7 +130,14 @@ namespace PredictiveText
         readonly Border tintLayer = new Border();
         readonly Border edge = new Border { BorderThickness = new Thickness(1), IsHitTestVisible = false };
         readonly StackPanel row = new StackPanel { Orientation = Orientation.Horizontal };
+        readonly StackPanel stack = new StackPanel();     // the row, and the grid rows (tone marks, symbols) when shown
         IList<Suggestion> items = new List<Suggestion>();
+        // Grid rows inside the same box: the Lao tone marks under/over the suggestions, or the symbols palette.
+        IList<IList<string>> gridRows;
+        bool gridOnTop;
+        int gridRow = -1, gridCol = -1;
+        FrameworkElement gridView;
+        public Action<int, int> GridClicked;
         int selected = -1;
         int lastCaretBottom;
         double pad;                                       // DIPs around the bar for the soft shadow
@@ -153,7 +161,8 @@ namespace PredictiveText
             face.Children.Add(backdrop);
             face.Children.Add(noise);
             face.Children.Add(tintLayer);
-            face.Children.Add(row);
+            stack.Children.Add(row);
+            face.Children.Add(stack);
             face.Children.Add(edge);
             face.SizeChanged += delegate { ClipFace(); };
             root.Children.Add(face);
@@ -170,6 +179,9 @@ namespace PredictiveText
         {
             return IsShown && p.X >= left && p.X < right && p.Y >= top && p.Y < bottom;
         }
+
+        /// <summary>Where the bar is on screen (pixels).</summary>
+        public RECT Bounds { get { return new RECT { Left = left, Top = top, Right = right, Bottom = bottom }; } }
 
         static SolidColorBrush B(Color c) { var b = new SolidColorBrush(c); b.Freeze(); return b; }
 
@@ -243,7 +255,10 @@ namespace PredictiveText
         void CaptureBehind(int x, int y, int w, int h)
         {
             int m = (int)Math.Round(40 * Scale);
-            var area = new RECT { Left = x - m, Top = y - m, Right = x + Math.Max(w, (int)(900 * Scale)) + m, Bottom = y + h + m };
+            // Extra room above and below: when the bar grows a row (tone marks) it stays inside this copy, so it doesn't
+            // have to hide for a moment to take a new one (that blink made the opening look jittery).
+            int v = (int)Math.Round(140 * Scale);
+            var area = new RECT { Left = x - m, Top = y - v, Right = x + Math.Max(w, (int)(900 * Scale)) + m, Bottom = y + h + v };
             try
             {
                 using (var bmp = new System.Drawing.Bitmap(area.Width, area.Height, System.Drawing.Imaging.PixelFormat.Format32bppRgb))
@@ -326,9 +341,107 @@ namespace PredictiveText
             Rebuild();
         }
 
+        /// <summary>
+        /// Rows of equal cells drawn inside the bar's box, with faint grid lines: on the far side of the suggestions
+        /// (<paramref name="onTop"/>), or alone (no suggestions set). Null removes them. <paramref name="animate"/>: they
+        /// open with a short unfold.
+        /// </summary>
+        public void SetGrid(IList<IList<string>> rows, bool onTop, int selRow, int selCol, bool animate)
+        {
+            gridRows = rows;
+            gridOnTop = onTop;
+            gridRow = selRow;
+            gridCol = selCol;
+            BuildGrid();
+            if (animate && gridView != null)
+            {
+                // A short fade with a small slide toward its place: light to draw (no stretching), so it stays smooth
+                // even on the see-through window, which is drawn without the graphics card.
+                var slide = new TranslateTransform(0, onTop ? 6 : -6);
+                gridView.RenderTransform = slide;
+                gridView.Opacity = 0;
+                var ease = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
+                var time = TimeSpan.FromMilliseconds(140);
+                var fade = new System.Windows.Media.Animation.DoubleAnimation(0, 1, time) { EasingFunction = ease };
+                var move = new System.Windows.Media.Animation.DoubleAnimation(onTop ? 6 : -6, 0, time) { EasingFunction = ease };
+                System.Windows.Media.Animation.Timeline.SetDesiredFrameRate(fade, 60);
+                System.Windows.Media.Animation.Timeline.SetDesiredFrameRate(move, 60);
+                slide.BeginAnimation(TranslateTransform.YProperty, move);
+                gridView.BeginAnimation(OpacityProperty, fade);
+            }
+        }
+
+        public bool HasGrid { get { return gridRows != null && gridRows.Count > 0; } }
+
+        void BuildGrid()
+        {
+            if (gridView != null) { stack.Children.Remove(gridView); gridView = null; InvalidateSize(); }
+            row.Visibility = items.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (theme == null || !HasGrid) return;
+            int cols = gridRows.Max(r => r.Count);
+            var g = new Grid { Margin = new Thickness(4) };
+            for (int c = 0; c < cols; c++) g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            for (int r = 0; r < gridRows.Count; r++) g.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            var line = B(Color.FromArgb((byte)Math.Max(18, theme.Divider.A / 2), theme.Divider.R, theme.Divider.G, theme.Divider.B));
+            var textBrush = B(theme.Text);
+            var selBrush = B(theme.Selected);
+            var hoverBrush = B(Color.FromArgb((byte)(theme.Selected.A * 0.6), theme.Selected.R, theme.Selected.G, theme.Selected.B));
+            var radius = new CornerRadius(Math.Max(0, theme.CornerRadius - 4));
+            for (int r = 0; r < gridRows.Count; r++)
+                for (int c = 0; c < gridRows[r].Count; c++)
+                {
+                    int rr = r, cc = c;
+                    bool isSel = r == gridRow && c == gridCol;
+                    var cell = new Border
+                    {
+                        // barely-visible grid: a hairline on the right and bottom of each cell, none on the outer edge
+                        BorderBrush = line,
+                        BorderThickness = new Thickness(0, 0, c < gridRows[r].Count - 1 ? 0.6 : 0, r < gridRows.Count - 1 ? 0.6 : 0),
+                        Background = Brushes.Transparent,
+                        Cursor = Cursors.Hand,
+                        Child = new Border
+                        {
+                            CornerRadius = radius, Margin = new Thickness(2), Padding = new Thickness(6, 3, 6, 4), MinWidth = 30,
+                            Background = isSel ? selBrush : Brushes.Transparent,
+                            Child = new TextBlock { Text = gridRows[r][c], Foreground = textBrush, HorizontalAlignment = HorizontalAlignment.Center, FontSize = theme.FontSize + 1 },
+                        },
+                    };
+                    var inner = (Border)cell.Child;
+                    cell.MouseEnter += delegate { if (!(rr == gridRow && cc == gridCol)) inner.Background = hoverBrush; };
+                    cell.MouseLeave += delegate { if (!(rr == gridRow && cc == gridCol)) inner.Background = Brushes.Transparent; };
+                    cell.MouseLeftButtonUp += delegate { GridClicked?.Invoke(rr, cc); };
+                    Grid.SetRow(cell, r);
+                    Grid.SetColumn(cell, c);
+                    g.Children.Add(cell);
+                }
+            FrameworkElement view = g;
+            if (items.Count > 0)
+            {
+                // a hairline between the suggestions and the grid: one box, two parts
+                var sep = new Border { BorderBrush = line, BorderThickness = new Thickness(0, gridOnTop ? 0 : 0.8, 0, gridOnTop ? 0.8 : 0), Child = g };
+                view = sep;
+            }
+            gridView = view;
+            if (gridOnTop && items.Count > 0) stack.Children.Insert(0, view); else stack.Children.Add(view);
+            InvalidateSize();
+        }
+
+        /// <summary>
+        /// The content changed size: make the next Measure really measure. Otherwise WPF hands back the size from before
+        /// (the tone row opened, but the bar was placed as one row tall and covered the text box until the next key).
+        /// </summary>
+        void InvalidateSize()
+        {
+            stack.InvalidateMeasure();
+            row.InvalidateMeasure();
+            face.InvalidateMeasure();
+            root.InvalidateMeasure();
+        }
+
         void Rebuild()
         {
             if (theme == null) return;
+            BuildGrid();
             row.Children.Clear();
             // Spacing presets: cell padding, minimum cell width, outer margin, divider inset.
             Thickness pad;
@@ -426,6 +539,7 @@ namespace PredictiveText
                 cell.MouseLeftButtonUp += delegate { if (Clicked != null) Clicked(idx); };
                 row.Children.Add(cell);
             }
+            InvalidateSize();
         }
 
         // ---------- placement ----------
@@ -559,6 +673,51 @@ namespace PredictiveText
             int w, h;
             MeasureBar(out w, out h);
             Place(x, y, w, h);
+        }
+
+        /// <summary>The bar's size for its current items (screen pixels), before showing it.</summary>
+        public void Measure(out int w, out int h) { MeasureBar(out w, out h); }
+
+        int fadeToken;
+
+        /// <summary>
+        /// Shows the box with one short fade of the whole box (not only its contents, which looked like an empty box
+        /// first). It was hidden see-through (HideFaded), so it never shows the old picture from last time.
+        /// </summary>
+        public void ShowAtPointFaded(int x, int y)
+        {
+            fadeToken++;
+            root.BeginAnimation(OpacityProperty, null);
+            root.Opacity = 0;
+            ShowAtPoint(x, y);
+            var fade = new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(110))
+            {
+                EasingFunction = new System.Windows.Media.Animation.QuadraticEase { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }
+            };
+            System.Windows.Media.Animation.Timeline.SetDesiredFrameRate(fade, 60);
+            root.BeginAnimation(OpacityProperty, fade);
+        }
+
+        /// <summary>
+        /// Goes see-through at once, then hides once that has been drawn (two frames later): a window shown again
+        /// starts from its last picture, so the last picture must be an empty one.
+        /// </summary>
+        public void HideFaded()
+        {
+            if (!IsShown) return;
+            int token = ++fadeToken;
+            root.BeginAnimation(OpacityProperty, null);
+            root.Opacity = 0;
+            int frames = 0;
+            EventHandler tick = null;
+            tick = delegate
+            {
+                if (token != fadeToken) { CompositionTarget.Rendering -= tick; return; }   // opened again meanwhile
+                if (++frames < 3) return;
+                CompositionTarget.Rendering -= tick;
+                HideOverlay();
+            };
+            CompositionTarget.Rendering += tick;
         }
     }
 
@@ -948,15 +1107,20 @@ namespace PredictiveText
             // size: size it so its short letters are as tall as yours, and pick the weight whose strokes are as
             // thick as yours, so it reads as the same text.
             bool standIn = !Fonts2.HasExact(at.FontName);
-            if ((standIn || !sizeKnown) && body > 0)
+            // Lao: always from the height of the Lao letters you typed in this box. What the app reports doesn't match
+            // what's on screen (Word at 60% with DokChampa: the grey letters came out 1.5× too tall).
+            bool lao = rest.Any(c => c >= '຀' && c <= '໿');
+            if (lao && known.Bodies.ContainsKey('ກ')) { bodyRef = 'ກ'; body = Mean(known.Bodies, 'ກ'); }
+            if ((standIn || !sizeKnown || (lao && bodyRef == 'ກ')) && body > 0)
             {
                 double perPoint = BodyHeightPerSize(face, bodyRef);
                 if (perPoint > 0)
                 {
                     double measured = body / scale / perPoint;
-                    double lo = sizeKnown ? size * 0.75 : size * 0.5, hi = sizeKnown ? size * 1.35 : size * 2;
+                    double lo = sizeKnown && !lao ? size * 0.75 : size * 0.4, hi = sizeKnown && !lao ? size * 1.35 : size * 2;
                     // Half-steps: tiny measurement wobbles (17.4 vs 17.5) can't nudge the text.
                     if (measured > lo && measured < hi) size = Math.Round(measured * 2) / 2;
+                    Trace.Log("ghost size from typed letters: ref " + bodyRef + " body " + body.ToString("0.0") + "px, per dip " + perPoint.ToString("0.000") + " → " + measured.ToString("0.0"));
                 }
             }
             size = Math.Max(7, Math.Min(72, size));
