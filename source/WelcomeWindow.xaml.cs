@@ -29,7 +29,7 @@ namespace PredictiveText
         bool dark = true;
         // Someone updating (they've seen a welcome before): Skip changes nothing, and Finish only changes what they changed here.
         readonly bool returning;
-        readonly bool startDark, startEn, startLo, startTh;
+        readonly bool startDark, startEn, startLo;
 
         public WelcomeWindow(Settings settings)
         {
@@ -45,12 +45,12 @@ namespace PredictiveText
             {
                 LangEnglish.IsChecked = s.EnglishWords;
                 LangLao.IsChecked = s.LaoWords || s.KaraokeToLao;
-                LangThai.IsChecked = s.ThaiWords;
             }
+            (s.ThaiToLao ? ThaiLao : ThaiThai).IsChecked = true;
             // A new install starts dark; someone updating starts from the look they see now.
             dark = returning ? (s.Mode == "Dark" || (s.Mode != "Light" && Theme.SystemIsDark())) : s.Mode != "Light";
             startDark = dark;
-            startEn = LangEnglish.IsChecked == true; startLo = LangLao.IsChecked == true; startTh = LangThai.IsChecked == true;
+            startEn = LangEnglish.IsChecked == true; startLo = LangLao.IsChecked == true;
             (dark ? LookDark : LookLight).IsChecked = true;
             Paint();
             Localizer.Language = s.UiLanguage;
@@ -211,12 +211,12 @@ namespace PredictiveText
         /// <summary>Apply the look and the languages, remember the welcome was seen, and close.</summary>
         void Finish(bool openSettings)
         {
-            bool en = LangEnglish.IsChecked == true, lo = LangLao.IsChecked == true, th = LangThai.IsChecked == true;
-            if (!en && !lo && !th) en = true; // nothing picked: English, as recommended
+            bool en = LangEnglish.IsChecked == true, lo = LangLao.IsChecked == true;
+            if (!en && !lo) en = true; // nothing picked: English, as recommended
             // Only what was changed here (someone updating keeps their finer choices, like inline completion off).
             if (!returning || en != startEn) { s.EnglishWords = s.EnglishNextWord = s.EnglishInline = en; }
             if (!returning || lo != startLo) { s.LaoWords = s.LaoNextWord = s.LaoInline = lo; s.KaraokeToLao = s.LaoCheck = s.LaoAutoFix = lo; }
-            if (!returning || th != startTh) s.ThaiWords = s.ThaiNextWord = s.ThaiInline = th;
+            if (ThaiThai.IsChecked == true) s.PredictThai(); else s.ThaiMode = "Lao";
             if (!returning || dark != startDark) s.Mode = dark ? "Dark" : "Light";
             Seen();
             Close();

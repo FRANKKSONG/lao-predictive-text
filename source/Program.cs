@@ -60,11 +60,13 @@ namespace PredictiveText
 
             bool background = args.Contains("--background");
             bool quit = args.Contains("--quit");
-            var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "PredictiveText.ShowSettings");
-            var quitEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "PredictiveText.Quit");
+            // A test copy with its own data folder (PT_DEV_DIR) runs beside the installed one and leaves it alone.
+            string copy = Environment.GetEnvironmentVariable("PT_DEV_DIR") == null ? "" : ".Dev";
+            var showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "PredictiveText.ShowSettings" + copy);
+            var quitEvent = new EventWaitHandle(false, EventResetMode.AutoReset, "PredictiveText.Quit" + copy);
 
             bool created;
-            using (var mutex = new Mutex(true, "PredictiveText.SingleInstance", out created))
+            using (var mutex = new Mutex(true, "PredictiveText.SingleInstance" + copy, out created))
             {
                 // Started again by itself (after restoring a backup): wait for the old copy to finish quitting.
                 if (!created && args.Contains("--restarted"))
@@ -96,6 +98,7 @@ namespace PredictiveText
                 TipServer.Start(engine);
                 OfficeServer.Start(engine);
                 Updater.Start(settings);
+                UsageCount.Start(settings);
                 ApplySelectionColor();
                 settings.PropertyChanged += delegate { applyTimer.Stop(); applyTimer.Start(); };
                 settings.PropertyChanged += (o, e) =>
@@ -314,6 +317,34 @@ namespace PredictiveText
                     }
                     rows.Insert(0, pass + " / " + total + " pass");
                     File.WriteAllLines(args[1], rows);
+                    return;
+                }
+                // "--thaitest=thai-tests.txt": lines "thai => ລາວ | also fine" for the first option; "--thai=file": every
+                // line's options.
+                if (args.Length > 2 && (args[2].StartsWith("--thaitest=") || args[2].StartsWith("--thai=") || args[2].StartsWith("--thaibar=")))
+                {
+                    var blank = !args[2].StartsWith("--thaibar=") ? null // "--thaibar=": the whole bar, with the words it may become
+                        : new Model(Path.Combine(Path.GetTempPath(), "pt-dev-model-" + Guid.NewGuid() + ".json")) { Lex = Lexicon.LoadEmbedded() };
+                    bool test = args[2].StartsWith("--thaitest=");
+                    var tl = new ThaiLao(k);
+                    var rows = new System.Collections.Generic.List<string>();
+                    int pass = 0, total = 0;
+                    var time = System.Diagnostics.Stopwatch.StartNew();
+                    foreach (string line in File.ReadAllLines(args[2].Substring(args[2].IndexOf('=') + 1)))
+                    {
+                        int arrow = line.IndexOf("=>");
+                        if (line.TrimStart().StartsWith("#") || line.Trim().Length == 0 || (test && arrow < 0)) continue;
+                        string q = (arrow < 0 ? line : line.Substring(0, arrow)).Trim();
+                        bool sure;
+                        var got = tl.Convert(q, 4, out sure);
+                        if (blank != null) got = tl.Suggest(q, blank, 6);
+                        bool ok = !test || (got.Count > 0 && line.Substring(arrow + 2).Split('|').Select(w => w.Trim()).Contains(got[0]));
+                        total++;
+                        if (ok) pass++;
+                        rows.Add((test ? ok ? "PASS  " : "FAIL  " : "") + q + "  =>  " + string.Join(" | ", got) + (sure ? "" : "  (guess)") + (ok ? "" : "   wanted: " + line.Substring(arrow + 2).Trim()));
+                    }
+                    rows.Insert(0, pass + " / " + total + " pass, " + time.ElapsedMilliseconds + " ms");
+                    File.WriteAllLines(args[1], rows, System.Text.Encoding.UTF8);
                     return;
                 }
                 // "--laotest=laocheck-tests.txt": lines "text => fixed" ("=" = no change); the Lao spelling checker.

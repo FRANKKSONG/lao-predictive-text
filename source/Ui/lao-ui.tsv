@@ -63,6 +63,10 @@ British (colour, organise) or American (color, organize)	ແບບອັງກ�
 British	ອັງກິດ
 American	ອາເມລິກາ
 ไทย · Thai	ไทย · ໄທ
+When you type Thai letters	ເວລາພິມຕົວໜັງສືໄທ
+Turn into Lao	ປ່ຽນເປັນລາວ
+Predict Thai	ແນະນຳຄຳໄທ
+Turn into Lao: อะไร → ຫຍັງ, เฮ็ด → ເຮັດ. Predict Thai: สวัส → สวัสดี	ປ່ຽນເປັນລາວ: อะไร → ຫຍັງ, เฮ็ด → ເຮັດ. ແນະນຳຄຳໄທ: สวัส → สวัสดี
 Words that finish what you are typing (สวัส → สวัสดี)	ຄຳທີ່ຕໍ່ສິ່ງທີ່ທ່ານກຳລັງພິມໃຫ້ຈົບ (สวัส → สวัสดี)
 After a word, what usually comes next (ขอบคุณ → ครับ)	ຫຼັງຄຳໜຶ່ງ ຄຳທີ່ມັກຕາມມາ (ขอบคุณ → ครับ)
 The rest of the word drawn in grey where you type (ขอบ → คุณ)	ສ່ວນທີ່ເຫຼືອຂອງຄຳ ສະແດງເປັນສີເທົາບ່ອນທີ່ທ່ານພິມ (ขอบ → คุณ)
@@ -229,13 +233,12 @@ Welcome to ຄໍານໍາ	ຍິນດີຕ້ອນຮັບສູ່ ຄ�
 ຄໍານໍາ suggests words while you type, in any app. Type a few letters and a small bar shows words that finish it, or the next word. You can even type Lao with English letters (khob jai) and pick the Lao (ຂອບໃຈ).	ຄໍານໍາ ແນະນຳຄຳໃນຂະນະທີ່ທ່ານພິມ ໃນທຸກແອັບ. ພິມສອງສາມຕົວອັກສອນ ແລ້ວແຖບນ້ອຍຈະສະແດງຄຳທີ່ຕໍ່ໃຫ້ຈົບ ຫຼື ຄຳຕໍ່ໄປ. ທ່ານຍັງພິມລາວດ້ວຍຕົວອັກສອນອັງກິດໄດ້ (khob jai) ແລ້ວເລືອກຄຳລາວ (ຂອບໃຈ).
 Works in every app: chats, browsers, Word	ໃຊ້ໄດ້ໃນທຸກແອັບ: ແຊັດ, ບຣາວເຊີ, Word
 Learns the words you use, on this PC only	ຮຽນຮູ້ຄຳທີ່ທ່ານໃຊ້ ຢູ່ໃນ PC ນີ້ເທົ່ານັ້ນ
-Type Lao with English letters (karaoke)	ພິມລາວດ້ວຍຕົວອັກສອນອັງກິດ (ຄາລາໂອເກະ)
+Type Lao with English letters (karaoke) or Thai letters	ພິມລາວດ້ວຍຕົວອັກສອນອັງກິດ (ຄາລາໂອເກະ) ຫຼື ຕົວໜັງສືໄທ
 Which languages do you type?	ທ່ານພິມພາສາໃດແດ່?
 Pick all you use. You can change this any time in Settings → Languages.	ເລືອກທຸກພາສາທີ່ທ່ານໃຊ້. ປ່ຽນໄດ້ທຸກເວລາຢູ່ ການຕັ້ງຄ່າ → ພາສາ.
 Recommended	ແນະນຳ
 Word suggestions, next words and spelling fixes	ແນະນຳຄຳ, ຄຳຕໍ່ໄປ ແລະ ແກ້ຄຳສະກົດ
 Lao words, karaoke → Lao and Lao spelling check	ຄຳລາວ, ຄາລາໂອເກະ → ລາວ ແລະ ກວດການສະກົດລາວ
-Thai words and next words	ຄຳໄທ ແລະ ຄຳຕໍ່ໄປ
 How to use it	ວິທີໃຊ້ງານ
 Just type. A small bar appears near your cursor.	ພິມໄປຕາມປົກກະຕິ. ແຖບນ້ອຍຈະສະແດງໃກ້ຕົວກະພິບ.
 Finish the grey word	ຮັບຄຳສີເທົາ
@@ -275,7 +278,7 @@ Your languages	ພາສາຂອງທ່ານ
 Teach it your words	ສອນຄຳຂອງທ່ານໃຫ້ມັນ
 For the suggestion bar and the settings. You can change it any time in Settings → Appearance.	ສຳລັບແຖບແນະນຳ ແລະ ໜ້າການຕັ້ງຄ່າ. ປ່ຽນໄດ້ທຸກເວລາຢູ່ ການຕັ້ງຄ່າ → ໜ້າຕາ.
 Try it here	ລອງພິມຢູ່ນີ້
-Type hel, or khob jai, and watch the bar.	ພິມ hel ຫຼື khob jai ແລ້ວເບິ່ງແຖບແນະນຳ.
+Type hel, khob jai or สวัสดี, and watch the bar.	ພິມ hel, khob jai ຫຼື สวัสดี ແລ້ວເບິ່ງແຖບແນະນຳ.
 Select	ເລືອກ
 Karaoke → pick the Lao	ຄາລາໂອເກະ → ເລືອກຄຳລາວ
 It learns by itself from what you pick. You can also teach it, in Settings:	ມັນຮຽນຮູ້ເອງຈາກສິ່ງທີ່ທ່ານເລືອກ. ທ່ານຍັງສອນມັນໄດ້ ໃນ ການຕັ້ງຄ່າ:
@@ -285,15 +288,15 @@ A wrong Lao for what you typed? Tell it, and it stops offering it.	ຄຳລາ�
 The word map	ແຜນຜັງຄຳ
 Click a word to see what comes after it. Move words up ▲ or down ▼, or remove them ✕.	ຄລິກຄຳ ເພື່ອເບິ່ງຄຳທີ່ຕາມມາ. ຍ້າຍຄຳຂຶ້ນ ▲ ຫຼື ລົງ ▼ ຫຼື ລຶບອອກ ✕.
 See every word it learned, forget one, or learn from your Messenger or Instagram chats.	ເບິ່ງທຸກຄຳທີ່ມັນຮຽນຮູ້, ລືມຄຳໃດໜຶ່ງ ຫຼື ຮຽນຈາກແຊັດ Messenger ຫຼື Instagram ຂອງທ່ານ.
-It only goes online to check for a new version, and asks before updating.	ມັນເຊື່ອມຕໍ່ອິນເຕີເນັດ ພຽງເພື່ອກວດຫາເວີຊັນໃໝ່ ແລະ ຖາມທ່ານກ່ອນອັບເດດ.
+It only goes online to check for a new version and to count how many PCs use it. You can turn the counting off in Settings → General.	ມັນເຊື່ອມຕໍ່ອິນເຕີເນັດ ພຽງເພື່ອກວດຫາເວີຊັນໃໝ່ ແລະ ນັບວ່າມີຈັກ PC ທີ່ໃຊ້ມັນ. ທ່ານປິດການນັບໄດ້ໃນ ການຕັ້ງຄ່າ → ທົ່ວໄປ.
 Your security comes first	ຄວາມປອດໄພຂອງທ່ານມາກ່ອນ
-ຄໍານໍາ installs nothing else, shows no ads and doesn't track you. What you type never leaves this PC.	ຄໍານໍາ ບໍ່ຕິດຕັ້ງໂປຣແກຣມອື່ນ, ບໍ່ມີໂຄສະນາ ແລະ ບໍ່ຕິດຕາມທ່ານ. ສິ່ງທີ່ທ່ານພິມ ບໍ່ອອກຈາກ PC ນີ້ເລີຍ.
+ຄໍານໍາ installs nothing else and shows no ads. It counts how many PCs use it, not who you are. What you type never leaves this PC.	ຄໍານໍາ ບໍ່ຕິດຕັ້ງໂປຣແກຣມອື່ນ ແລະ ບໍ່ມີໂຄສະນາ. ມັນນັບແຕ່ວ່າມີຈັກ PC ທີ່ໃຊ້, ບໍ່ຮູ້ວ່າທ່ານແມ່ນໃຜ. ສິ່ງທີ່ທ່ານພິມ ບໍ່ອອກຈາກ PC ນີ້ເລີຍ.
 Type it your way	ພິມຕາມແບບຂອງທ່ານ
 Not the Lao you meant?	ບໍ່ແມ່ນຄຳລາວທີ່ທ່ານຕ້ອງການບໍ?
 Teach it once, in Settings	ສອນມັນເທື່ອດຽວ ໃນການຕັ້ງຄ່າ
 Learned	ຈື່ແລ້ວ
 Next time, it comes first	ເທື່ອໜ້າ ມັນຈະຂຶ້ນກ່ອນ
-Something odd? Export a report, then send the file to the developer. The app never sends anything by itself.	ພົບຫຍັງແປກໆບໍ? ສົ່ງອອກລາຍງານ ແລ້ວສົ່ງໄຟລ໌ໃຫ້ຜູ້ພັດທະນາ. ແອັບບໍ່ສົ່ງຫຍັງອອກໄປເອງ.
+Something odd? Export a report, then send the file to the developer. The app never sends the report by itself.	ພົບຫຍັງແປກໆບໍ? ສົ່ງອອກລາຍງານ ແລ້ວສົ່ງໄຟລ໌ໃຫ້ຜູ້ພັດທະນາ. ແອັບບໍ່ສົ່ງລາຍງານອອກໄປເອງ.
 What happened? (optional)	ເກີດຫຍັງຂຶ້ນ? (ບໍ່ຂຽນກໍໄດ້)
 Which app, what you typed, and what you saw	ແອັບໃດ, ທ່ານພິມຫຍັງ ແລະ ເຫັນຫຍັງ
 Export report	ສົ່ງອອກລາຍງານ
@@ -307,6 +310,8 @@ Send the file to anousone.singsouvong@gmail.com.	ສົ່ງໄຟລ໌ໄປ�
 Lao font in the bar	ຟອນລາວໃນແຖບແນະນຳ
 Standard is Windows' own Lao font	ມາດຕະຖານ ແມ່ນຟອນລາວຂອງ Windows
 Updates	ອັບເດດ
+Count this PC	ນັບ PC ນີ້
+Adds one to a counter on GitHub: once when installed, once per version and once a week while you use it. No name, no ID and nothing you type.	ບວກໜຶ່ງໃສ່ຕົວນັບໃນ GitHub: ເທື່ອໜຶ່ງຕອນຕິດຕັ້ງ, ເທື່ອໜຶ່ງຕໍ່ເວີຊັນ ແລະ ອາທິດລະເທື່ອໃນຂະນະທີ່ທ່ານໃຊ້. ບໍ່ມີຊື່, ບໍ່ມີ ID ແລະ ບໍ່ມີສິ່ງທີ່ທ່ານພິມ.
 Check now	ກວດເບິ່ງດຽວນີ້
 Checks for a new version twice a day and asks before updating. Only the version number is sent.	ກວດຫາເວີຊັນໃໝ່ມື້ລະ 2 ເທື່ອ ແລະ ຖາມທ່ານກ່ອນອັບເດດ. ສົ່ງໄປແຕ່ເລກເວີຊັນເທົ່ານັ້ນ.
 Couldn't check for updates. Are you online?	ກວດຫາອັບເດດບໍ່ໄດ້. ທ່ານຕໍ່ອິນເຕີເນັດຢູ່ບໍ່?

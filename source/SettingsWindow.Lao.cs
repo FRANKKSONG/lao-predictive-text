@@ -14,6 +14,8 @@ namespace PredictiveText
     {
         bool mapQueued;
 
+        void PredictThai_Click(object sender, RoutedEventArgs e) { engine.Settings.PredictThai(); }
+
         void InitLaoPage()
         {
             engine.LaoMemory.Changed += OnLaoMemoryChanged;

@@ -372,6 +372,29 @@
                     <TextBlock Style="{StaticResource SectionTitle}" Text="ไทย · Thai"/>
                     <Border Style="{StaticResource Card}">
                         <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8C1;"/>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource SegmentHost}" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="thaimode" Content="Turn into Lao" IsChecked="{Binding ThaiMode, Converter={StaticResource Eq}, ConverterParameter=Lao}"/>
+                                    <RadioButton Style="{StaticResource Segment}" GroupName="thaimode" Content="Predict Thai" Click="PredictThai_Click" IsChecked="{Binding ThaiMode, Converter={StaticResource Eq}, ConverterParameter=Thai}"/>
+                                </StackPanel>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="When you type Thai letters"/>
+                                <TextBlock Style="{StaticResource CardDesc}" Text="Turn into Lao: อะไร → ຫຍັງ, เฮ็ด → ເຮັດ. Predict Thai: สวัส → สวัสดี"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <StackPanel>
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ThaiMode}" Value="Lao"><Setter Property="Visibility" Value="Collapsed"/></DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
                             <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE8D2;"/>
                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding ThaiWords}"/>
                             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
@@ -400,6 +423,7 @@
                             </StackPanel>
                         </DockPanel>
                     </Border>
+                    </StackPanel>
 
                     <TextBlock Style="{StaticResource SectionTitle}" Text="ລາວ · Lao"/>
                     <Border Style="{StaticResource Card}">
@@ -1050,7 +1074,7 @@
             <ScrollViewer x:Name="PageReport" Grid.Column="1" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Margin="24,0,36,36">
                     <TextBlock Style="{StaticResource PageTitle}" Text="Report a problem"/>
-                    <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,0,0,8" Text="Something odd? Export a report, then send the file to the developer. The app never sends anything by itself."/>
+                    <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Margin="0,0,0,8" Text="Something odd? Export a report, then send the file to the developer. The app never sends the report by itself."/>
                     <Border Style="{StaticResource Card}" Padding="16,14">
                         <StackPanel>
                             <TextBlock Style="{StaticResource CardTitle}" Text="What happened? (optional)"/>
@@ -1128,6 +1152,16 @@
                             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
                                 <TextBlock Style="{StaticResource CardTitle}" Text="Updates"/>
                                 <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="Checks for a new version twice a day and asks before updating. Only the version number is sent."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource CardIcon}" Text="&#xE9D9;"/>
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}" IsChecked="{Binding CountUsage}"/>
+                            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Count this PC"/>
+                                <TextBlock Style="{StaticResource CardDesc}" TextWrapping="Wrap" Text="Adds one to a counter on GitHub: once when installed, once per version and once a week while you use it. No name, no ID and nothing you type."/>
                             </StackPanel>
                         </DockPanel>
                     </Border>

@@ -350,6 +350,17 @@ namespace PredictiveText
                 ClientToScreen(gti.hwndCaret, ref b);
                 res.Rect = new RECT { Left = a.X, Top = a.Y, Right = b.X, Bottom = b.Y };
                 res.Exact = true;
+                RECT box, window;
+                if (GetWindowRect(gti.hwndCaret, out box)
+                    && GetWindowRect(GetAncestor(gti.hwndCaret, 2 /* GA_ROOT */), out window)
+                    && FromParkedBox(ref res.Rect, box, window))
+                {
+                    res.Approx = true;
+                    // It says it's empty while you type in it (Quick): believing that forgot the word halfway
+                    // ("sbai" became "i"). Unknown, so go by the keys.
+                    if (string.IsNullOrEmpty(res.TextBefore)) { res.TextBefore = null; res.TextAfter = null; }
+                    Trace.Log("text box parked outside its window: using the window instead");
+                }
                 return res;
             }
 
@@ -378,7 +389,52 @@ namespace PredictiveText
                 return res;
             }
 
+            // Apps drawn with Zed's GPUI (Quiet, Zed) tell Windows nothing: no text cursor, no text box, only the
+            // window. The text cursor is where you last clicked in it, so the bar goes there (like a box we only
+            // know roughly: no grey text).
+            if (cls == "Zed::Window" || ClassName(fg) == "Zed::Window")
+            {
+                var click = lastClick;
+                if (click.Window == fg)
+                {
+                    res.Rect = new RECT { Left = click.Pt.X, Top = click.Pt.Y - 11, Right = click.Pt.X + 1, Bottom = click.Pt.Y + 11 };
+                    res.Exact = true;
+                    res.Approx = true;
+                    return res;
+                }
+            }
+
             return MouseFallback(res);
+        }
+
+        /// <summary>
+        /// Some launchers (Quick) draw the text themselves and keep the real text box just outside their window, where
+        /// you can't see it. Its caret is out there too, so the bar would float beside the window: move the caret the
+        /// same distance into the window itself. Only roughly right (the app may draw the text further in).
+        /// </summary>
+        internal static bool FromParkedBox(ref RECT caret, RECT box, RECT window)
+        {
+            if (window.Right <= window.Left || window.Bottom <= window.Top) return false;
+            bool besides = box.Right <= window.Left || box.Left >= window.Right;
+            bool aboveOrBelow = box.Bottom <= window.Top || box.Top >= window.Bottom;
+            if (!besides && !aboveOrBelow) return false;
+            int w = caret.Right - caret.Left, h = caret.Bottom - caret.Top;
+            int x = besides ? window.Left + (caret.Left - box.Left) : caret.Left;
+            int y = aboveOrBelow ? window.Top + (caret.Top - box.Top) : caret.Top;
+            x = Math.Max(window.Left, Math.Min(x, window.Right - w));
+            y = Math.Max(window.Top, Math.Min(y, window.Bottom - h));
+            caret = new RECT { Left = x, Top = y, Right = x + w, Bottom = y + h };
+            return true;
+        }
+
+        sealed class Click { public POINT Pt; public IntPtr Window; }
+        static Click lastClick = new Click();
+        [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(POINT p);
+
+        /// <summary>A left click by you (not ours): remembered for apps that don't say where their text cursor is.</summary>
+        public static void NoteClick(POINT pt)
+        {
+            lastClick = new Click { Pt = pt, Window = GetAncestor(WindowFromPoint(pt), 2 /* GA_ROOT */) };
         }
 
         /// <summary>
@@ -586,6 +642,18 @@ namespace PredictiveText
             catch { return false; }
         }
 
+        /// <summary>Everything in the text box itself, or null when the app's answer doesn't even contain the caret.</summary>
+        static TextPatternRange BoxRange(TextPattern pattern, TextPatternRange caret)
+        {
+            try
+            {
+                var all = pattern.DocumentRange;
+                return caret.CompareEndpoints(TextPatternRangeEndpoint.Start, all, TextPatternRangeEndpoint.Start) >= 0
+                    && caret.CompareEndpoints(TextPatternRangeEndpoint.End, all, TextPatternRangeEndpoint.End) <= 0 ? all : null;
+            }
+            catch { return null; }
+        }
+
         /// <summary>
         /// From UI Automation: the text before the caret (so we can resync if we missed keys), the screen box
         /// of the word being typed, and its font (so ghost text can match).
@@ -612,6 +680,11 @@ namespace PredictiveText
 
                 var before = caretRange.Clone();
                 before.MoveEndpointByUnit(TextPatternRangeEndpoint.Start, TextUnit.Character, -120);
+                // Chat boxes inside a page (Codex, Claude): the range walks out of the box into the page around it, so
+                // an empty box seemed to say "... Latest response" and "ok" became "responseok". Stop at the box's edges.
+                var box = BoxRange((TextPattern)pat, caretRange);
+                if (box != null && before.CompareEndpoints(TextPatternRangeEndpoint.Start, box, TextPatternRangeEndpoint.Start) < 0)
+                    before.MoveEndpointByRange(TextPatternRangeEndpoint.Start, box, TextPatternRangeEndpoint.Start);
                 string text = before.GetText(240);
                 if (text == null) return;
                 // Browsers report a trailing space as a non-breaking one.
@@ -619,6 +692,8 @@ namespace PredictiveText
 
                 var after = caretRange.Clone();
                 after.MoveEndpointByUnit(TextPatternRangeEndpoint.End, TextUnit.Character, 40);
+                if (box != null && after.CompareEndpoints(TextPatternRangeEndpoint.End, box, TextPatternRangeEndpoint.End) > 0)
+                    after.MoveEndpointByRange(TextPatternRangeEndpoint.End, box, TextPatternRangeEndpoint.End);
                 res.TextAfter = (after.GetText(40) ?? "").Replace("\r\n", "\n").Replace('\r', '\n');
                 if (IsHint(el, res.TextBefore + res.TextAfter)) { res.TextBefore = ""; res.TextAfter = ""; return; }
 

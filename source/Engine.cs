@@ -643,6 +643,12 @@ namespace PredictiveText
             string english = WrongKeyboardSelection(text);
             if (english != null)
                 list.Add(new Suggestion { Kind = SuggestionKind.Word, Text = LaoPreview(english, null), Value = english, OverSelection = true });
+            else if (text.Any(ThaiLao.IsThai) && ThaiToLao != null)
+            {
+                var both = thaiLao.Convert(text, 3);
+                for (int i = 0; i < both.Count; i++)
+                    list.Add(new Suggestion { Kind = SuggestionKind.Lao, Text = LaoPreview(both[i], both[i == 0 ? Math.Min(1, both.Count - 1) : 0]), Value = both[i], OverSelection = true });
+            }
             else
             {
             bool latin = text.Any(c => c < 128 && char.IsLetter(c));
@@ -1204,6 +1210,7 @@ namespace PredictiveText
             tipSeen = Environment.TickCount64;
             if (TipHandles && hooks.GhostShown) { hooks.GhostShown = false; ghost.HideOverlay(); }
             if (!Settings.InlineCompletion || !Allowed() || string.IsNullOrEmpty(textBefore)) return "";
+            if (Settings.ThaiToLao && ThaiLao.IsThai(textBefore[textBefore.Length - 1])) return "";
             var b = new TextBuffer();
             b.ReplaceTail(0, textBefore.Replace('\u00A0', ' '));
             string run = b.CurrentRun;
@@ -1563,6 +1570,40 @@ namespace PredictiveText
             };
         }
 
+        ThaiLao thaiLao; // made from the karaoke converter's word lists, so after it
+
+        ThaiLao ThaiToLao
+        {
+            get
+            {
+                EnsureKaraoke();
+                if (!Settings.ThaiToLao || karaoke == null || !karaoke.Ready) return null;
+                return thaiLao ?? (thaiLao = new ThaiLao(karaoke));
+            }
+        }
+
+        /// <summary>The Thai before the cursor (with the spaces in it) as Lao; a pick replaces all of it.</summary>
+        List<Suggestion> ThaiItems()
+        {
+            var none = new List<Suggestion>();
+            if (!Settings.ThaiToLao) return none;
+            string text = buf.Slice(Math.Max(0, buf.Length - 120));
+            var m = System.Text.RegularExpressions.Regex.Match(text, "[\u0E01-\u0E5B][\u0E01-\u0E5B ]*$");
+            if (!m.Success || ThaiToLao == null) return none;
+            string typed = m.Value;
+            if (typed.Length == 120) // a long text: start at a word, never in the middle of one
+            {
+                int space = typed.IndexOf(' ');
+                var cuts = Segmenter.Boundaries(typed);
+                typed = typed.Substring(space > 0 && space < 100 ? space + 1 : cuts[Math.Min(2, cuts.Count - 1)]).TrimStart(' ');
+            }
+            string body = typed.TrimEnd(' ');
+            if (body.Length == 0) return none;
+            string spaces = typed.Substring(body.Length);
+            return thaiLao.Suggest(body, spaces.Length == 0 ? Model : null, Math.Max(Settings.MaxSuggestions, 6))
+                          .Select(w => new Suggestion { Kind = SuggestionKind.Replace, Text = w, Value = w + spaces, PrefixLength = typed.Length, Complex = true }).ToList();
+        }
+
         List<Suggestion> Build()
         {
             int max = Settings.MaxSuggestions;
@@ -1578,6 +1619,10 @@ namespace PredictiveText
             // English typed with the Lao keyboard on ("ໄ້ັະ ັພຳ ິນີ" = what are you): the English first.
             var wrongKb = WrongKeyboardItem();
             if (wrongKb != null) { list.Add(wrongKb); return list; } // Lao suggestions for broken Lao would be noise
+
+            // Thai letters: their Lao, and no Thai suggestions.
+            var thai = ThaiItems();
+            if (thai.Count > 0) { list.AddRange(thai); return list; }
 
             string run = buf.CurrentRun;
             int runStart = buf.RunStart;
@@ -2225,7 +2270,7 @@ namespace PredictiveText
         /// <summary>Builds the karaoke converter in the background the first time it's needed (about a second).</summary>
         internal void EnsureKaraoke()
         {
-            if (karaoke != null || buildingKaraoke || !Settings.KaraokeToLao) return;
+            if (karaoke != null || buildingKaraoke || !(Settings.KaraokeToLao || Settings.ThaiToLao)) return;
             var lex = Model.Lex;
             if (lex == null) return;
             buildingKaraoke = true;

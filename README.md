@@ -1,10 +1,10 @@
-﻿# ຄໍານໍາ - Lao Predictive Text (Beta 0.38.64)
+# ຄໍານໍາ - Lao Predictive Text (Beta 0.38.72)
 
 Word suggestions and inline completion for all of Windows, in English, Thai and Lao. It learns how you write and keeps everything on your PC.
 
 ## Install
 
-1. Run `installer\PredictiveText-Setup-0.38.64-beta.exe` and click **Yes** on the admin prompt (it installs to Program Files).
+1. Run `installer\PredictiveText-Setup-0.38.72-beta.exe` and click **Yes** on the admin prompt (it installs to Program Files).
    If Windows says "Windows protected your PC", click **More info → Run anyway** (the app isn't signed by a known publisher).
    Setup works on any Windows 10/11 PC; if the PC doesn't have Microsoft's .NET 8 Desktop Runtime yet, setup downloads
    it from Microsoft and installs it first (about 55 MB, needs internet once).
@@ -27,7 +27,7 @@ keys with a **Try it here** box that uses the real suggestions, how to teach it 
 to report problems, with a note on security and privacy. **Settings → General → Show the welcome screen again** reopens it.
 A new install starts with the developer's own learned words (words used 2+ times, with which words follow which) and Lao
 teachings; they show in Learned words and can be forgotten like any other.
-This beta has no AI or online features: it never connects to the internet by itself.
+This beta has no AI features. It goes online for two things only: checking GitHub for a new version, and counting how many PCs use it (see Privacy). Both have a switch in **Settings → General**.
 **Settings → General → App language** switches every screen between English and ລາວ. The Lao texts are in
 `source\Ui\lao-ui.tsv`, one `English<TAB>Lao` line each: fix any of them and rebuild.
 **Settings → Report a problem** has one optional box and **Export report**: it saves a Markdown file in `Documents\ຄໍານໍາ reports` (app version, Windows version, settings without snippets, the app's error log; never typed text) and shows it, to send to anousone.singsouvong@gmail.com. Nothing is sent by the app itself.
@@ -86,6 +86,8 @@ inline word can be turned off per language (the switches in General still turn t
 
 These languages have no spaces between words, so it uses the word breaker built into Windows (ICU) to find words as you type. It ships with a starter list of common words and learns the rest from you. Picking a Thai/Lao word doesn't add a space, and it then guesses the next word.
 
+**Thai to Lao**: Thai letters get Lao in the bar instead of Thai suggestions: the word Lao people say (อะไร → ຫຍັງ), or the same word in Lao spelling (โรงเรียน → ໂຮງຮຽນ, เฮ็ดหยัง → ເຮັດຫຍັງ). Selected Thai text works too. Choose **Turn into Lao** (the default) or **Predict Thai** on the welcome screen or in Settings → **Languages**. The words are in `source\ThaiLao.cs`, the checks in `tools\thai-tests.txt`.
+
 **Karaoke to Lao**: type Lao in English letters ("kh y bah hrd barn"), then select it: the bar offers it in Lao script (ຂ້ອຍຍັງບໍ່ຮອດບ້ານ), plus the next most likely reading. It knows chat shortcuts (kh, ph, br, y, c, kl, hg hn…) and words that go together, keeps English words as typed, and can be turned off in Settings. While you type a karaoke sentence the bar also offers each word in Lao with all its tones (haeng → ແຮງ, ແຫ່ງ, ແຫ້ງ, ແຮ້ງ); right after a Lao word (or when you click or arrow onto one) it offers that word's other tones to swap in.
 
 **Check Lao spelling**: when what you've written in Lao has a mistake, the last item in the bar fixes it (ໃປ → ໄປ, ນ່າຮັກ → ໜ້າຮັກ, ຕົ່ດ → ຕົດ, ມວ່ນ → ມ່ວນ, ຫນ → ໜ, ລາຄາ100ກີບ → ລາຄາ 100 ກີບ). Click a Lao word or select Lao text to fix just that. The rules come from the Ministry of Education textbook ໄວຍາກອນລາວປັດຈຸບັນ (2022): the 30 words with ໃ, tone marks on ກ ດ ບ endings, letters typed in pieces (ເເ, ໍ + າ), its list of common misspellings, spacing around numbers and punctuation, and ບໍ່? / ບໍ? at the end of a question. It can be turned off in Settings.
@@ -106,7 +108,11 @@ Microsoft Office (Word, PowerPoint, Outlook, OneNote, Excel…) and Google Docs/
 - It only learns plain words: anything with digits is skipped.
 - Data lives in `%APPDATA%\PredictiveText\` (`model.json` = learned words, `settings.json`).
 - Setup only installs the app itself (and, if missing, Microsoft's .NET 8 runtime, run only after Windows confirms
-  Microsoft's signature on it). No ads, no tracking: nothing leaves the PC unless you send a report yourself.
+  Microsoft's signature on it). No ads. What you type never leaves the PC.
+- **Counting:** so the developer knows how many PCs use the app, it downloads a tiny file from this GitHub page once when installed,
+  once per version and once a week while it runs, and GitHub's download counter goes up by one. No name, no ID and nothing you
+  type is sent (GitHub sees the internet address of the request, as with any download). Nothing is counted until the welcome
+  screen has told you about it. Turn it off: **Settings → General → Count this PC**. The code is `source\UsageCount.cs`.
 - The built-in word lists are unpacked once into `%LOCALAPPDATA%\PredictiveText\lexicon\` (about 9 MB, rebuilt after each update) and read straight from there (memory-mapped), so they take almost none of the app's own memory. Each file is checked when it's opened; a damaged one is rebuilt.
 
 ## Credits

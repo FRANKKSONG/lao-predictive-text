@@ -77,8 +77,8 @@ namespace PredictiveText.Setup
             Heading.Text = "ຄໍານໍາ - Lao Predictive Text";
             SubHeading.Text = L("Beta ", "ເບຕ້າ ") + Installer.Version + (Installer.IsInstalled ? L(" · already installed", " · ຕິດຕັ້ງແລ້ວ") : "");
             PrimaryButton.Content = Installer.IsInstalled ? L("Update", "ອັບເດດ") : L("Install", "ຕິດຕັ້ງ");
-            IntroText.Text = L("Type Lao in karaoke and get real Lao, with word suggestions and spelling fixes in every app, in Lao, English and Thai. It learns from how you write and keeps everything on this PC.",
-                               "ພິມ karaoke ໄດ້ພາສາລາວ, ແນະນຳຄຳ ແລະ ແກ້ຄຳຜິດໃຫ້ ໃນທຸກແອັບ: ລາວ, English ແລະ ไทย. ມັນຮຽນຮູ້ຈາກວິທີທີ່ທ່ານຂຽນ ແລະ ເກັບທຸກຢ່າງໄວ້ໃນ PC ນີ້.");
+            IntroText.Text = L("Type Lao in karaoke and get real Lao, turn Thai letters into Lao, and get word suggestions and spelling fixes in every app. It learns from how you write and keeps everything on this PC.",
+                               "ພິມ karaoke ໄດ້ພາສາລາວ, ປ່ຽນຕົວໜັງສືໄທເປັນລາວ, ແນະນຳຄຳ ແລະ ແກ້ຄຳຜິດໃຫ້ ໃນທຸກແອັບ. ມັນຮຽນຮູ້ຈາກວິທີທີ່ທ່ານຂຽນ ແລະ ເກັບທຸກຢ່າງໄວ້ໃນ PC ນີ້.");
             StartupTitle.Text = L("Start with Windows", "ເປີດພ້ອມ Windows");
             StartupDesc.Text = L("Runs hidden in the background", "ເຮັດວຽກແບບເຊື່ອງໄວ້ຢູ່ເບື້ອງຫຼັງ");
             OpenTitle.Text = L("Open settings when done", "ເປີດການຕັ້ງຄ່າ ເມື່ອຕິດຕັ້ງແລ້ວ");

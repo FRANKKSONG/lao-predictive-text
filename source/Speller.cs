@@ -8,12 +8,81 @@ using System.Text.RegularExpressions;
 
 namespace PredictiveText
 {
+    /// <summary>One spelling mistake in a text: where it is and what the checker would do about it.</summary>
+    internal struct SpellError
+    {
+        public int Start, Length;
+        public int Action;          // 0 none, 1 get suggestions, 2 replace, 3 delete (a repeated word)
+        public string Replacement;  // for Action 2
+    }
+
+    /// <summary>
+    /// A spell checker for one English: the one built into Windows here; the Mac version plugs in its own
+    /// (set <see cref="Speller.EngineFactory"/> before making a Speller).
+    /// </summary>
+    internal interface ISpellEngine
+    {
+        bool IsCorrect(string word);
+        List<SpellError> Check(string text);
+        List<string> Suggest(string word, int max);
+    }
+
     /// <summary>
     /// English spelling + a few grammar rules, using the spell checker built into Windows
     /// (the same one Edge and the touch keyboard use; offline, Windows 8+).
     /// </summary>
     internal sealed class Speller
     {
+        /// <summary>Makes the spell checker for a language tag (en-US...), or null when there's none.</summary>
+        public static Func<string, ISpellEngine> EngineFactory = WindowsSpellEngine.Create;
+
+        /// <summary>The Windows Spell Checking API behind <see cref="ISpellEngine"/>.</summary>
+        sealed class WindowsSpellEngine : ISpellEngine
+        {
+            readonly ISpellChecker checker;
+            WindowsSpellEngine(ISpellChecker c) { checker = c; }
+
+            public static ISpellEngine Create(string tag)
+            {
+                try
+                {
+                    var factory = (ISpellCheckerFactory)new SpellCheckerFactory();
+                    return factory.IsSupported(tag) ? new WindowsSpellEngine(factory.CreateSpellChecker(tag)) : null;
+                }
+                catch { return null; }
+            }
+
+            public bool IsCorrect(string word)
+            {
+                ISpellingError e;
+                return checker.Check(word).Next(out e) != 0;
+            }
+
+            public List<SpellError> Check(string text)
+            {
+                var list = new List<SpellError>();
+                var en = checker.Check(text);
+                ISpellingError e;
+                while (en.Next(out e) == 0)
+                    list.Add(new SpellError { Start = (int)e.StartIndex, Length = (int)e.Length, Action = e.CorrectiveAction, Replacement = e.CorrectiveAction == 2 ? e.Replacement : null });
+                return list;
+            }
+
+            public List<string> Suggest(string word, int max)
+            {
+                var list = new List<string>();
+                var s = checker.Suggest(word);
+                var buf = new string[1];
+                IntPtr fetched = Marshal.AllocCoTaskMem(4);
+                try
+                {
+                    while (list.Count < max && s.Next(1, buf, fetched) == 0) list.Add(buf[0]);
+                }
+                finally { Marshal.FreeCoTaskMem(fetched); }
+                return list;
+            }
+        }
+
         #region Windows Spell Checking API (spellcheck.h)
         [ComImport, Guid("8E018A9D-2415-4677-BF08-794EA61F94BB"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
         interface ISpellCheckerFactory
@@ -67,7 +136,7 @@ namespace PredictiveText
             public List<KeyValuePair<string, string>> Changes = new List<KeyValuePair<string, string>>();
         }
 
-        readonly ISpellChecker checker;
+        readonly ISpellEngine checker;
         readonly Dictionary<string, bool> wordCache = new Dictionary<string, bool>();
 
         /// <summary>Your own vocabulary: words you've typed often enough are never "misspelled".</summary>
@@ -85,13 +154,11 @@ namespace PredictiveText
         public Speller(string preferred = "en-US")
         {
             Wanted = preferred;
-            try
+            foreach (string tag in new[] { preferred, "en-US", "en-GB", "en-AU", "en-CA" })
             {
-                var factory = (ISpellCheckerFactory)new SpellCheckerFactory();
-                foreach (string tag in new[] { preferred, "en-US", "en-GB", "en-AU", "en-CA" })
-                    if (factory.IsSupported(tag)) { checker = factory.CreateSpellChecker(tag); Language = tag; break; }
+                try { checker = EngineFactory(tag); } catch { checker = null; }
+                if (checker != null) { Language = tag; break; }
             }
-            catch { checker = null; }
         }
 
         /// <summary>
@@ -141,11 +208,7 @@ namespace PredictiveText
             if (checker == null || word.Length < 2 || Segmenter.IsComplex(word)) return true;
             bool ok;
             if (wordCache.TryGetValue(word, out ok)) return ok;
-            try
-            {
-                ISpellingError e;
-                ok = checker.Check(word).Next(out e) != 0;
-            }
+            try { ok = checker.IsCorrect(word); }
             catch { ok = true; }
             if (wordCache.Count > 20000) wordCache.Clear();
             return wordCache[word] = ok;
@@ -161,14 +224,7 @@ namespace PredictiveText
             if (Contractions.TryGetValue(word, out contraction)) list.Add(KeepCase(word, contraction));
             try
             {
-                var s = checker.Suggest(word);
-                var buf = new string[1];
-                IntPtr fetched = Marshal.AllocCoTaskMem(4);
-                try
-                {
-                    while (list.Count < max + 1 && s.Next(1, buf, fetched) == 0) list.Add(KeepCase(word, buf[0]));
-                }
-                finally { Marshal.FreeCoTaskMem(fetched); }
+                foreach (var x in checker.Suggest(word, max + 1 - list.Count)) list.Add(KeepCase(word, x));
             }
             catch { }
             return list.Where(x => !string.Equals(x, word, StringComparison.OrdinalIgnoreCase)).Distinct().Take(max).ToList();
@@ -197,30 +253,27 @@ namespace PredictiveText
         /// </summary>
         public Fix Correct(string text, bool atSentenceStart)
         {
-            if (checker == null || text.Trim().Length == 0 || Segmenter.IsComplex(text)) return null;
+            // With no spell checker (none installed), the spelling step is skipped but the rules below still run.
+            if (text.Trim().Length == 0 || Segmenter.IsComplex(text)) return null;
             var fix = new Fix { Original = text };
             var sb = new StringBuilder(text);
 
             // 1) Spelling, right to left so indexes stay valid.
-            var errors = new List<ISpellingError>();
-            try
+            var errors = new List<SpellError>();
+            if (checker != null)
+                try { errors = checker.Check(text); }
+                catch { }
+            foreach (var e in errors.OrderByDescending(x => x.Start))
             {
-                var en = checker.Check(text);
-                ISpellingError e;
-                while (en.Next(out e) == 0) errors.Add(e);
-            }
-            catch { }
-            foreach (var e in errors.OrderByDescending(x => x.StartIndex))
-            {
-                int start = (int)e.StartIndex, len = (int)e.Length;
+                int start = e.Start, len = e.Length;
                 if (start + len > text.Length) continue;
                 string word = text.Substring(start, len);
                 if (IsKnownWord(word)) continue;
                 string rep = null;
                 string contraction;
                 if (Contractions.TryGetValue(word, out contraction)) rep = KeepCase(word, contraction);
-                else if (e.CorrectiveAction == 2) rep = e.Replacement;
-                else if (e.CorrectiveAction == 3)
+                else if (e.Action == 2) rep = e.Replacement;
+                else if (e.Action == 3)
                 {
                     // Repeated word ("is is"): drop this copy and the space before it.
                     if (start > 0 && text[start - 1] == ' ') { start--; len++; }
@@ -228,20 +281,10 @@ namespace PredictiveText
                     fix.Changes.Insert(0, new KeyValuePair<string, string>(word + " " + word, word));
                     continue;
                 }
-                else if (e.CorrectiveAction == 1)
+                else if (e.Action == 1)
                 {
                     var list = new List<string>();
-                    try
-                    {
-                        var s = checker.Suggest(word);
-                        var buf = new string[1];
-                        IntPtr fetched = Marshal.AllocCoTaskMem(4);
-                        try
-                        {
-                            while (list.Count < 6 && s.Next(1, buf, fetched) == 0) list.Add(buf[0]);
-                        }
-                        finally { Marshal.FreeCoTaskMem(fetched); }
-                    }
+                    try { list = checker.Suggest(word, 6); }
                     catch { }
                     list.RemoveAll(x => string.Equals(x, word, StringComparison.OrdinalIgnoreCase));
                     if (list.Count > 0) rep = KeepCase(word, Prefer(list));

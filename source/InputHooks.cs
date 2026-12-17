@@ -452,6 +452,7 @@ namespace PredictiveText
                                      && Math.Abs(downPt.X - prevDownPt.X) <= 4 && Math.Abs(downPt.Y - prevDownPt.Y) <= 4;
                         LastClickSelects = dragged || multi;
                         LastClickPt = m.pt;
+                        CaretLocator.NoteClick(m.pt);
                         Post(LeftClick);
                     }
                 }

@@ -88,7 +88,31 @@ namespace PredictiveText
                 d = new ModelData();
             }
             Seed();
+            ForgetPageWords();
             Reindex();
+        }
+
+        /// <summary>
+        /// Up to 0.38.69 the page's own words around a chat box ("Latest response", "Add files and more", "Work with
+        /// Codex") were glued to the first word typed in it ("responseok", "morei"). Nobody typed those: forget them.
+        /// </summary>
+        void ForgetPageWords()
+        {
+            foreach (var label in new[] { new[] { "latest", "response" }, new[] { "and", "more" }, new[] { "with", "codex" } })
+            {
+                Dictionary<string, int> after;
+                if (!d.Next.TryGetValue(label[0], out after)) continue;
+                foreach (string w in after.Keys.Where(k => k.Length > label[1].Length && k.StartsWith(label[1], StringComparison.Ordinal)
+                    && k != "moreover" && d.Words.ContainsKey(k.Substring(label[1].Length))).ToList())
+                {
+                    d.Words.Remove(w);
+                    d.Next.Remove(w);
+                    foreach (var m in d.Next.Values) m.Remove(w);
+                    foreach (var m in d.Next2.Values) m.Remove(w);
+                    foreach (string k in d.Next2.Keys.Where(k => k.Split(' ').Contains(w)).ToList()) d.Next2.Remove(k);
+                    dirty = true;
+                }
+            }
         }
 
         static long Now { get { return DateTimeOffset.UtcNow.ToUnixTimeSeconds(); } }

@@ -157,6 +157,17 @@ namespace PredictiveText
         bool thaiInline = true;
         /// <summary>Thai: the grey inline word.</summary>
         public bool ThaiInline { get { return thaiInline; } set { Set(ref thaiInline, value); } }
+        string thaiMode = "Lao";
+        /// <summary>When you type Thai letters: "Lao" = offer the Lao (อะไร → ຫຍັງ, เฮ็ด → ເຮັດ), "Thai" = predict Thai words.</summary>
+        public string ThaiMode { get { return thaiMode; } set { Set(ref thaiMode, value == "Thai" ? "Thai" : "Lao"); } }
+        [JsonIgnore]
+        public bool ThaiToLao { get { return thaiMode != "Thai"; } }
+        /// <summary>Switch to predicting Thai; if every Thai suggestion was off, turns them on (or nothing would show).</summary>
+        public void PredictThai()
+        {
+            ThaiMode = "Thai";
+            if (!ThaiWords && !ThaiNextWord && !ThaiInline) ThaiWords = ThaiNextWord = ThaiInline = true;
+        }
         bool laoWords = true;
         /// <summary>Lao: word suggestions.</summary>
         public bool LaoWords { get { return laoWords; } set { Set(ref laoWords, value); } }
@@ -180,9 +191,9 @@ namespace PredictiveText
             }
             return 'e';
         }
-        public bool WordsFor(char lang) { return lang == 'l' ? LaoWords : lang == 't' ? ThaiWords : EnglishWords; }
-        public bool NextWordFor(char lang) { return PredictNextWord && (lang == 'l' ? LaoNextWord : lang == 't' ? ThaiNextWord : EnglishNextWord); }
-        public bool InlineFor(char lang) { return InlineCompletion && (lang == 'l' ? LaoInline : lang == 't' ? ThaiInline : EnglishInline); }
+        public bool WordsFor(char lang) { return lang == 'l' ? LaoWords : lang == 't' ? ThaiWords && !ThaiToLao : EnglishWords; }
+        public bool NextWordFor(char lang) { return PredictNextWord && (lang == 'l' ? LaoNextWord : lang == 't' ? ThaiNextWord && !ThaiToLao : EnglishNextWord); }
+        public bool InlineFor(char lang) { return InlineCompletion && (lang == 'l' ? LaoInline : lang == 't' ? ThaiInline && !ThaiToLao : EnglishInline); }
         bool greySelection = true;
         /// <summary>Typed mode: turn the Windows selection color grey while the app runs (restored on quit).</summary>
         public bool GreySelection { get { return greySelection; } set { Set(ref greySelection, value); } }
@@ -196,6 +207,14 @@ namespace PredictiveText
         bool checkForUpdates = true;
         /// <summary>Ask GitHub twice a day whether there's a newer version (asks you before updating).</summary>
         public bool CheckForUpdates { get { return checkForUpdates; } set { Set(ref checkForUpdates, value); } }
+
+        bool countUsage = true;
+        /// <summary>Count this PC (once per install, version and week; no name or ID, see UsageCount).</summary>
+        public bool CountUsage { get { return countUsage; } set { Set(ref countUsage, value); } }
+        /// <summary>What has been counted already, so this PC counts once.</summary>
+        public bool CountedInstall { get; set; }
+        public string CountedVersion { get; set; }
+        public string CountedWeek { get; set; }
 
         bool aiEnabled;
         string aiScope = "ThaiLao";

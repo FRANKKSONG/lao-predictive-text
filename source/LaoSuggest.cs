@@ -17,7 +17,7 @@ namespace PredictiveText
         static HashSet<string> thaiWords;
 
         /// <summary>In the Thai word list (PyThaiNLP, about 62,000 words): a real Thai word.</summary>
-        static bool InThaiDictionary(string w)
+        internal static bool InThaiDictionary(string w)
         {
             if (thaiWords == null)
             {

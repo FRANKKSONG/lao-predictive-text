@@ -22,8 +22,12 @@ namespace PredictiveText
     /// </summary>
     internal static class Updater
     {
-        /// <summary>owner/repo on GitHub. Empty = updates off (a build made before the project was on GitHub).</summary>
-        public const string Repo = "FRANKKSONG/lao-predictive-text";
+        /// <summary>
+        /// owner/repo on GitHub, checked in this order; the newest release found wins. The first is a public repo that
+        /// only holds installers (so the code repo can go private later); the second is the code repo, where releases
+        /// were published before. A repo that doesn't exist (yet) or is private just answers "not found" and is skipped.
+        /// </summary>
+        public static readonly string[] Repos = { "FRANKKSONG/lao-predictive-text-releases", "FRANKKSONG/lao-predictive-text" };
 
         public static Version Current { get { return Assembly.GetExecutingAssembly().GetName().Version; } }
 
@@ -33,7 +37,7 @@ namespace PredictiveText
 
         public static void Start(Settings settings)
         {
-            if (string.IsNullOrEmpty(Repo)) return;
+            if (Repos.Length == 0) return;
             timer = new DispatcherTimer { Interval = TimeSpan.FromMinutes(2) };
             timer.Tick += async delegate
             {
@@ -45,13 +49,34 @@ namespace PredictiveText
 
         sealed class Release { public Version Version; public string Url, Name, Notes; }
 
+        /// <summary>The newest release in any of <see cref="Repos"/>. Throws only when none could be asked (offline).</summary>
         static async Task<Release> LatestAsync()
+        {
+            Release best = null;
+            Exception last = null;
+            bool any = false;
+            foreach (string repo in Repos)
+            {
+                try
+                {
+                    var r = await LatestAsync(repo);
+                    any = true;
+                    if (r != null && (best == null || r.Version > best.Version)) best = r;
+                }
+                catch (HttpRequestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound) { any = true; }
+                catch (Exception ex) { last = ex; Trace.Log("update check (" + repo + ") failed: " + ex.Message); }
+            }
+            if (!any && last != null) throw last;
+            return best;
+        }
+
+        static async Task<Release> LatestAsync(string repo)
         {
             using (var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) })
             {
                 http.DefaultRequestHeaders.UserAgent.ParseAdd("PredictiveText-Updater/" + Current.ToString(3));
                 http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
-                string json = await http.GetStringAsync("https://api.github.com/repos/" + Repo + "/releases/latest");
+                string json = await http.GetStringAsync("https://api.github.com/repos/" + repo + "/releases/latest");
                 using (var doc = JsonDocument.Parse(json))
                 {
                     var root = doc.RootElement;
@@ -76,7 +101,7 @@ namespace PredictiveText
         /// <summary>Look for a newer version. <paramref name="manual"/>: you asked (Settings), so also say when there's none.</summary>
         public static async Task CheckAsync(bool manual)
         {
-            if (busy || string.IsNullOrEmpty(Repo)) return;
+            if (busy || Repos.Length == 0) return;
             busy = true;
             try
             {

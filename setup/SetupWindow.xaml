@@ -41,7 +41,7 @@
             <!-- Install -->
             <StackPanel x:Name="InstallPage" Grid.Row="1" Margin="0,22,0,0">
                 <TextBlock x:Name="IntroText" Style="{StaticResource CardTitle}" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"
-                           Text="Word suggestions and inline completion in every app, in English, Thai and Lao. It learns from how you write and keeps everything on this PC."/>
+                           Text="Type Lao in karaoke and get real Lao, turn Thai letters into Lao, and get word suggestions and spelling fixes in every app. It learns from how you write and keeps everything on this PC."/>
                 <Border Style="{StaticResource Card}" Margin="0,18,0,4" MinHeight="60">
                     <DockPanel>
                         <CheckBox x:Name="StartupToggle" DockPanel.Dock="Right" Style="{StaticResource ToggleSwitch}"/>

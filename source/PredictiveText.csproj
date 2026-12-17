@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -15,8 +15,8 @@
     <!-- -p:UiAccess=true: may draw above Start/Search. Windows only runs it signed (trusted) and from Program Files. -->
     <ApplicationManifest Condition="'$(UiAccess)' == 'true'">app.uiaccess.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>0.38.64</Version>
-    <InformationalVersion>0.38.64-beta</InformationalVersion>
+    <Version>0.38.72</Version>
+    <InformationalVersion>0.38.72-beta</InformationalVersion>
     <Product>ຄໍານໍາ - Lao Predictive Text</Product>
     <StartupObject>PredictiveText.Program</StartupObject>
     <TieredPGO>true</TieredPGO>
